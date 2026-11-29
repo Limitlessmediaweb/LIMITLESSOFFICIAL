@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MQ, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, MQ, SplitText, useGSAP, isTouch, revealTouch } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -31,6 +31,16 @@ export function SplitReveal({ children, as: Tag = "h2", className, by = "lines",
       mm.add(MQ.motion, () => {
         const el = ref.current!;
         let split: SplitText | null = null;
+
+        // Touch: niente SplitText (spezzare in righe cambia l'altezza del titolo di qualche px
+        // mentre si scorre e Safari sposta la pagina). Solo comparsa con opacità e spostamento.
+        if (isTouch()) {
+          if (immediate) {
+            gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", delay, clearProps: "transform" });
+            return;
+          }
+          return revealTouch(el, [el], { y: 20, delay });
+        }
 
         const play = () => {
           gsap.set(el, { opacity: 1 });

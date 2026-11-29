@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, isTouch, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 /**
@@ -36,6 +36,8 @@ export function PinnedSteps({
       });
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        // touch: i passi scorrono normali, senza scrub
+        if (isTouch()) return;
         els.forEach((el, i) => {
           const next = els[i + 1];
           if (!next) return;
@@ -57,10 +59,10 @@ export function PinnedSteps({
         <div
           key={i}
           data-step
-          className={cn("motion-safe:sticky motion-safe:top-0 relative min-h-[100dvh]", stepClassName)}
+          className={cn("motion-safe:pointer-fine:sticky motion-safe:pointer-fine:top-0 relative min-h-[100svh]", stepClassName)}
           style={{ zIndex: i + 1 }}
         >
-          <div className="min-h-[100dvh] origin-top will-change-transform">{s}</div>
+          <div className="min-h-[100svh] origin-top pointer-fine:will-change-transform">{s}</div>
         </div>
       ))}
     </div>

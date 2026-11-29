@@ -42,7 +42,7 @@ export function ProgettoChapter({
   const nome = p.nome;
 
   return (
-    <article className="flex min-h-[100dvh] flex-col justify-center bg-bg pb-24 pt-20 lg:pb-10" aria-labelledby={`cap-${p.slug}`}>
+    <article className="flex min-h-[100svh] flex-col justify-center bg-bg pb-24 pt-20 lg:pb-10" aria-labelledby={`cap-${p.slug}`}>
       <div className="wrap grid items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)] lg:gap-14">
         {/* testo */}
         <div className="flex flex-col gap-4 lg:gap-6">

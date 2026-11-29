@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MQ, useGSAP } from "@/lib/gsap";
+import { gsap, isTouch, MQ, revealTouch, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -24,6 +24,7 @@ export function Reveal({ children, className, as: Tag = "div", y = 32, delay = 0
       mm.add(MQ.motion, () => {
         const el = ref.current!;
         const targets = stagger ? Array.from(el.children) : [el];
+        if (isTouch()) return revealTouch(el, targets, { y: Math.min(y, 24), delay, stagger: stagger ?? 0 });
         gsap.set(el, { opacity: 1 });
         gsap.from(targets, {
           opacity: 0,

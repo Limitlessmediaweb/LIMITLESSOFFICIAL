@@ -23,7 +23,8 @@ const archivo = localFont({
   display: "swap",
   fallback: ["Arial Narrow", "sans-serif"],
 });
-const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap", preload: false });
+// Inter Tight precaricato: senza, il testo arriva col font di riserva e i paragrafi si spostano (CLS 0,1 su /termini)
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
