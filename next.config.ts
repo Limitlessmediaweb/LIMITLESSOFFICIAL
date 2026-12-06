@@ -38,6 +38,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // non dichiarare la tecnologia usata
   poweredByHeader: false,
+  // la cookie policy è dentro la privacy
+  async redirects() {
+    return [{ source: "/cookie", destination: "/privacy#cookie", permanent: true }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

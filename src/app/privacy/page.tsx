@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   const mail = <a href={`mailto:${azienda.email}`}>{azienda.email}</a>;
   const pec = <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a>;
   return (
-    <LegalPage title="Privacy" updated="5 ottobre 2026">
+    <LegalPage title="Privacy" updated="6 dicembre 2026">
       <h2>1. Titolare del trattamento</h2>
       <p>
         Il titolare del trattamento è <strong>{azienda.ragioneSociale}</strong>, P.IVA {azienda.piva}, con sede a {azienda.sede.comune} (
@@ -82,10 +82,14 @@ export default function PrivacyPage() {
         <li>
           <strong>Google (Gmail)</strong>: gestisce la nostra casella email.
         </li>
+        <li>
+          <strong>Aruba PEC S.p.A.</strong>: gestisce la nostra casella PEC, server in Italia.
+        </li>
       </ul>
       <p>
-        Alcuni di questi fornitori possono trasferire dati fuori dall&apos;Unione Europea, sulla base di decisioni di adeguatezza o clausole
-        contrattuali standard.
+        Vercel, Google, Meta e TikTok sono società con sede o server negli Stati Uniti o comunque fuori dall&apos;Unione Europea. Il trasferimento
+        avviene sulla base del Data Privacy Framework UE-USA, per le società che vi aderiscono, e delle clausole contrattuali standard approvate
+        dalla Commissione europea.
       </p>
 
       <h2>8. I tuoi diritti</h2>

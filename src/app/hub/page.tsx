@@ -194,7 +194,7 @@ export default function HubPage() {
                     <h3 id={`pk-${p.nome}`} className="text-2xl font-extrabold">
                       {p.nome}
                     </h3>
-                    {consigliato && <span className="bg-accent px-2 py-1 text-xs font-bold uppercase tracking-wide text-accent-ink">Il più scelto</span>}
+                    {consigliato && <span className="bg-accent px-2 py-1 text-xs font-bold uppercase tracking-wide text-accent-ink">Consigliato</span>}
                   </div>
                   <p className="mono mt-6 text-fg-muted">{p.limiti}</p>
                   <p className="mt-4 text-fg-muted">{p.perChi}</p>
