@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, freq: "weekly" },
     { path: "/lavori", priority: 0.9, freq: "weekly" },
     { path: "/servizi", priority: 0.9, freq: "monthly" },
+    { path: "/analisi-gratuita", priority: 0.9, freq: "monthly" },
     { path: "/hub", priority: 0.8, freq: "monthly" },
     { path: "/impianti", priority: 0.8, freq: "monthly" },
     { path: "/reparto", priority: 0.8, freq: "monthly" },

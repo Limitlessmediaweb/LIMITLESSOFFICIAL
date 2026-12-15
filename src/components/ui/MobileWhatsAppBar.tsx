@@ -16,7 +16,8 @@ export function MobileWhatsAppBar() {
   const path = usePathname();
   const impianti = path === "/impianti";
   // su /reparto la barra non c'è: la pagina ha un'unica chiamata all'azione, in chiusura, e la teca usa tutto lo schermo
-  const reparto = path === "/reparto";
+  // su /analisi-gratuita c'è già il modulo: la barra coprirebbe il suo pulsante
+  const reparto = path === "/reparto" || path === "/analisi-gratuita";
   useGSAP(() => {
     const el = ref.current!;
     let hidden = false;

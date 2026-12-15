@@ -204,6 +204,29 @@ export function Lavori() {
 }
 
 /** 6 · Come si parte, in tre passi. */
+export function AnalisiGratuita() {
+  return (
+    <section id="analisi" aria-labelledby="analisi-title" className="scroll-mt-16 bg-accent text-accent-ink">
+      <div className="wrap grid gap-8 py-16 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-20">
+        <div className="min-w-0">
+          <p className="mono">Analisi gratuita</p>
+          <h2 id="analisi-title" className="mt-4 max-w-[14ch] text-title">
+            Cosa vede un cliente quando ti cerca?
+          </h2>
+        </div>
+        <div className="min-w-0">
+          <p className="max-w-[42ch] text-lead">Guardiamo sito, Google e social come farebbe lui e ti diciamo cosa sistemare per primo. Senza impegno.</p>
+          <Link href="/analisi-gratuita" className="btn mt-6 w-full bg-accent-ink text-accent outline-offset-4 focus-visible:outline-accent-ink sm:w-auto">
+            Chiedi la tua analisi
+            <ArrowRight size={18} aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** 6 · Come si parte. */
 export function ComeSiParte() {
   return (
     <section id="come-si-parte" aria-labelledby="parte-title" className="wrap scroll-mt-16 py-20 md:py-28">

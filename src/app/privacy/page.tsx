@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         <li>su Instagram o TikTok: nome utente e contenuto dei messaggi.</li>
       </ul>
       <p>
-        Il configuratore &ldquo;Cosa ti serve?&rdquo; prepara solo il testo di un messaggio WhatsApp sul tuo dispositivo: non salva e non invia niente
+        Il configuratore &ldquo;Cosa ti serve?&rdquo; e il modulo &ldquo;Analisi gratuita&rdquo; preparano solo il testo di un messaggio WhatsApp sul tuo dispositivo: non salvano e non inviano niente
         finché non decidi tu di inviarlo.
       </p>
 

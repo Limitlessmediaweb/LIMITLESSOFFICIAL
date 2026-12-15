@@ -7,7 +7,7 @@ export const NAV = [
   { href: "/#lavori", label: "Lavori" },
   { href: "/hub", label: "HUB" },
   { href: "/reparto", label: "Hub Reparto" },
-  { href: "/#come-si-parte", label: "Come si parte" },
+  { href: "/analisi-gratuita", label: "Analisi gratuita" },
   { href: "/#contatti", label: "Contatti" },
 ];
 

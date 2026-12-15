@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./caos.css";
 import { HashScroll } from "@/components/caos/HashScroll";
 import { HeroCaos } from "@/components/caos/HeroCaos";
-import { ComeSiParte, Contatti, DueLati, HubBreve, Lavori, Prodotti, QuizSezione } from "@/components/caos/SezioniHome";
+import { AnalisiGratuita, ComeSiParte, Contatti, DueLati, HubBreve, Lavori, Prodotti, QuizSezione } from "@/components/caos/SezioniHome";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,6 +25,7 @@ export default function Home() {
       <Prodotti />
       <HubBreve />
       <Lavori />
+      <AnalisiGratuita />
       <ComeSiParte />
       <QuizSezione />
       <Contatti />
