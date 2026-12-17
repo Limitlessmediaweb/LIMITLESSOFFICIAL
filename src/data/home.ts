@@ -130,7 +130,7 @@ export const prodotti: Prodotto[] = [
     nome: "Automazioni",
     lato: "Dentro",
     perChi: "Per chi lavora con le mani e il telefono squilla.",
-    risolve: "Chiamate perse, promemoria e preventivi in sospeso: ci pensa il sistema.",
+    risolve: "Chiamate perse, risposte, promemoria, recensioni e scadenze: ci pensa il sistema.",
     da: null,
     href: "/servizi#automazioni",
     linkLabel: "Vedi le automazioni",

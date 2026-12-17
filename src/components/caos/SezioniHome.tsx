@@ -5,6 +5,7 @@ import { PrenotaLink } from "@/components/ui/PrenotaLink";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { azienda } from "@/data/azienda";
 import { coppie, lati, passi, prodotti } from "@/data/home";
+import { SU_RICHIESTA_HOME } from "@/data/extra";
 import { HUB_DA } from "@/data/hub";
 import { PORTFOLIO_URL } from "@/data/nav";
 import { cn } from "@/lib/cn";
@@ -90,6 +91,20 @@ export function Prodotti() {
             </li>
           ))}
         </ul>
+        <div className="mt-4 border border-line-strong p-5 md:p-6">
+          <h3 className="font-sans text-xl font-bold tracking-normal">Anche su richiesta</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {SU_RICHIESTA_HOME.map((x) => (
+              <li key={x} className="border border-line bg-bg px-3 py-2 font-medium">
+                {x}
+              </li>
+            ))}
+          </ul>
+          <Link href="/servizi#su-richiesta" className="link-line mt-4 inline-flex min-h-11 items-center gap-2 font-semibold">
+            Vedi tutto l&apos;elenco
+            <ArrowRight size={16} aria-hidden />
+          </Link>
+        </div>
       </div>
     </section>
   );

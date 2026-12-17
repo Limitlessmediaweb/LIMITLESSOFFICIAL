@@ -10,6 +10,7 @@ import { T } from "@/components/ui/T";
 import { BadgeConsulenza, ConsulenzaButton } from "@/components/ui/ConsulenzaButton";
 import { NotaPrezzo, Prezzo, VociPrezzo } from "@/components/ui/Prezzo";
 import { mensili, prezzoMinimo, REGOLE, servizi, SITO_MANUTENZIONE_DA, type Voce } from "@/data/servizi";
+import { AUTOMAZIONI, DEMO_FIDELITY_URL, SU_RICHIESTA } from "@/data/extra";
 import { HUB_DA, HUB_DEMO_COME, HUB_PROVA } from "@/data/hub";
 import { DemoHubButton } from "@/components/ui/DemoHubButton";
 import Link from "next/link";
@@ -21,17 +22,9 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = pageMetadata({
   title: "Siti web, spot, automazioni e gestionali | LIMITLESS",
   description:
-    "Siti web da 490 €, spot da 119 €, video tour da 190 €, gestionale HUB da 190 €/mese e automazioni su misura. Preventivo gratuito, online in tutta Italia.",
+    "Siti web da 490 €, spot da 119 €, video tour da 190 €, gestionale da 190 €/mese, automazioni, fidelity card e prenotazioni. Online in tutta Italia.",
   path: "/servizi",
 });
-
-/** Esempi di automazioni, detti come li direbbe un titolare. */
-const AUTOMAZIONI = [
-  { t: "Chiamata persa", d: "Chi ti ha chiamato mentre lavoravi riceve subito un messaggio, e tu trovi il numero da richiamare." },
-  { t: "Promemoria dell'appuntamento", d: "Il cliente riceve un messaggio il giorno prima. Meno appuntamenti dimenticati." },
-  { t: "Preventivo senza risposta", d: "Dopo qualche giorno il sistema ti ricorda chi non ha risposto, con il messaggio già pronto." },
-  { t: "Recensione dopo il lavoro", d: "A lavoro finito il cliente riceve il link per lasciare una recensione." },
-];
 
 /** Offerta schema.org di un servizio: solo il prezzo di partenza. */
 function offerta(servizio: string, v: Voce) {
@@ -61,6 +54,10 @@ export default function ServiziPage() {
       ...servizi.map((s) => offerta(s.nome, { nome: s.nome, prezzo: prezzoMinimo(s.voci) })),
       ...mensili.map((m) => offerta(m.nome, { nome: m.nome, prezzo: prezzoMinimo(m.voci), mese: true })),
       offerta("LIMITLESS HUB", { nome: "Da", prezzo: HUB_DA, mese: true }),
+      ...["Automazioni", ...SU_RICHIESTA.flatMap((g) => g.voci.map((x) => x.t))].map((name) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, provider: { "@id": `${SITE_URL}/#organization` } },
+      })),
     ],
   };
 
@@ -91,6 +88,9 @@ export default function ServiziPage() {
               {s.nome}
             </a>
           ))}
+          <a href="#su-richiesta" className="min-h-11 border border-line px-4 py-2.5 font-semibold hover:border-line-strong">
+            Su richiesta
+          </a>
         </nav>
       </section>
 
@@ -264,6 +264,46 @@ export default function ServiziPage() {
           </div>
         </section>
       ))}
+
+      {/* Su richiesta: tutto il resto, a preventivo */}
+      <section id="su-richiesta" aria-labelledby="t-su-richiesta" className="scroll-mt-20 border-t border-line bg-bg-raised">
+        <div className="wrap py-20 md:py-28">
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <div>
+              <p className="mono text-accent-text">Su richiesta</p>
+              <h2 id="t-su-richiesta" className="mt-3 max-w-[16ch] text-title">
+                Serve altro? Probabilmente lo facciamo.
+              </h2>
+            </div>
+            <p className="max-w-[48ch] text-lead text-fg-muted">
+              Si aggiungono a un sito o a un gestionale, oppure si fanno da soli. Scegli quello che ti serve: il prezzo te lo diciamo nel preventivo, gratuito.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {SU_RICHIESTA.map((g) => (
+              <div key={g.titolo}>
+                <h3 className="font-sans text-xl font-bold tracking-normal">{g.titolo}</h3>
+                <ul className="mt-4 border-t border-line-strong">
+                  {g.voci.map((x) => (
+                    <li key={x.t} className="border-b border-line py-4">
+                      <p className="font-semibold">{x.t}</p>
+                      <p className="mt-1 text-fg-muted">{x.d}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="flex flex-col items-start border border-line-strong bg-bg p-6">
+              <h3 className="font-sans text-xl font-bold tracking-normal">Non lo trovi nell&apos;elenco?</h3>
+              <p className="mb-6 mt-3 text-fg-muted">Scrivici cosa ti serve, anche in due righe. Ti diciamo se si può fare, in quanto tempo e a che prezzo.</p>
+              <ConsulenzaButton posizione="servizi_su_richiesta" sezione="Servizi su richiesta della pagina Servizi" />
+              <a href={DEMO_FIDELITY_URL} target="_blank" rel="noopener" className="link-line mt-4 inline-flex min-h-11 items-center font-semibold">
+                Prova una fidelity card d&apos;esempio
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="regole-title" className="wrap border-t border-line py-16">
         <h2 id="regole-title" className="font-sans text-lg font-semibold tracking-normal">
