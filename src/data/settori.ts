@@ -21,7 +21,7 @@ export type Settore = {
   problemi: string[];
   /** Cosa facciamo, in 3-4 punti. */
   cosa: { t: string; d: string }[];
-  caso: { titolo: string; testo: string; concept: boolean; link?: string };
+  caso: { titolo: string; testo: string; concept: boolean; link?: string; video?: { src: string; poster: string; alt: string }; immagine?: { src: string; alt: string } };
   prezzo: { da: number; unita?: string; nota?: string };
   zona: string;
   faq: { q: string; a: string }[];
@@ -68,12 +68,12 @@ export const settori: Settore[] = [
   },
   {
     slug: "video-cantine-oltrepo-pavese",
-    pubblica: false,
+    pubblica: true,
     title: "Video e spot per cantine dell'Oltrepò Pavese",
     description:
       "Spot verticali per cantine dell'Oltrepò Pavese: vendemmia, bottiglia, territorio. Pensati per Instagram, TikTok e annunci, consegnati pronti da pubblicare.",
     etichetta: "Video e spot · Cantine",
-    h1: "Spot per le cantine dell'Oltrepò, fatti per essere guardati fino alla fine.",
+    h1: "Video e spot per le cantine dell'Oltrepò Pavese.",
     intro:
       "Il vino si vende con quello che succede prima del bicchiere: le vigne, le mani, la cantina. Lo raccontiamo in 20-30 secondi verticali, pronti per Instagram, TikTok e gli annunci.",
     problemi: [
@@ -89,8 +89,9 @@ export const settori: Settore[] = [
     caso: {
       titolo: "Tenuta Ombralta · Il regalo di Natale di una cantina",
       testo:
-        "Spot di Natale per una cantina: botti in penombra, grappoli e un calice di rosso, con la bottiglia come regalo nei primi secondi.",
+        "Spot di Natale per una cantina: botti in penombra, grappoli e un calice di rosso, con la bottiglia come regalo nei primi secondi. La cantina è inventata: serve a farti vedere lo stile.",
       concept: true,
+      video: { src: "/media/home/ombralta.mp4", poster: "/media/home/ombralta.jpg", alt: "Spot di una cantina: botti in penombra, grappoli e un calice di vino rosso" },
     },
     prezzo: { da: SPOT_DA },
     zona: "Giriamo in cantina in tutto l'Oltrepò Pavese, da Casteggio a Santa Maria della Versa, e nelle zone vicine di Piacenza e Lodi.",
@@ -138,14 +139,14 @@ export const settori: Settore[] = [
   },
   {
     slug: "siti-web-attivita-locali-pavia",
-    pubblica: false,
+    pubblica: true,
     title: "Siti web per attività locali a Pavia, Lodi e Piacenza",
     description:
       "Siti per ristoranti, negozi, studi e artigiani di Pavia, Lodi e Piacenza: veloci dal telefono, con WhatsApp, chiamata, mappa e testi per farsi trovare.",
     etichetta: "Siti web · Attività locali",
-    h1: "Siti per attività locali: chi ti cerca ti trova, e ti chiama.",
+    h1: "Siti web per attività di Pavia, Lodi e Piacenza.",
     intro:
-      "Ristoranti, negozi, studi, artigiani: il cliente ti cerca su Google dal telefono e decide in pochi secondi. Il sito deve dire subito cosa fai, dove sei e come contattarti.",
+      "Chi ti cerca lo fa dal telefono e decide in pochi secondi. Un sito fatto bene dice subito cosa fai, dove sei e come contattarti. Per ristoranti, negozi, studi e artigiani.",
     problemi: [
       "Il sito è vecchio, lento o non si legge dal telefono.",
       "C'è solo la pagina Facebook, e su Google compari dopo i concorrenti.",
@@ -162,6 +163,7 @@ export const settori: Settore[] = [
         "Il sito di un'officina di precisione: scorrendo, un mandrino si smonta pezzo per pezzo e mostra cosa sanno fare. Sito dimostrativo, per far vedere come si racconta un lavoro tecnico.",
       concept: true,
       link: "https://quotazero-demo.vercel.app",
+      immagine: { src: "/media/home/quotazero.jpg", alt: "Il sito di Meccanica Quotazero: un mandrino in 3D su fondo scuro" },
     },
     prezzo: { da: SITO_DA, nota: "manutenzione a parte, da 19 €/mese" },
     zona: "Siamo in provincia di Pavia e lavoriamo con attività di Pavia, Lodi, Piacenza e Milano sud; per i siti anche online in tutta Italia.",

@@ -19,5 +19,7 @@ export const PAGINE = [
   { href: "/servizi", label: "Servizi" },
   { href: "/lavori", label: "Tutti i lavori" },
   { href: "/reparto", label: "Hub Reparto" },
+  { href: "/settori/siti-web-attivita-locali-pavia", label: "Siti per attività di Pavia, Lodi e Piacenza" },
+  { href: "/settori/video-cantine-oltrepo-pavese", label: "Spot per cantine dell'Oltrepò" },
   { href: "/contatti", label: "Pagina contatti" },
 ];

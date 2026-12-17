@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { PrenotaLink } from "@/components/ui/PrenotaLink";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { azienda } from "@/data/azienda";
 import { getSettore, settori } from "@/data/settori";
+import { cn } from "@/lib/cn";
 import { clean, hasPlaceholder } from "@/lib/placeholder";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -59,6 +61,7 @@ export default async function SettorePage({ params }: { params: Promise<{ slug: 
         <p className="mt-6 max-w-[56ch] text-lead text-fg-muted">{s.intro}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <WhatsAppButton sezione={s.sezioneWa} posizione={`settore_${s.slug}_hero`} className="w-full sm:w-auto" />
+          <PrenotaLink className="btn btn-ghost w-full sm:w-auto" />
           <span className="text-fg-muted">
             da <strong className="text-fg">{euro(s.prezzo.da)}</strong>
             {s.prezzo.unita}
@@ -67,34 +70,10 @@ export default async function SettorePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section aria-labelledby="problemi-title" className="border-t border-line bg-bg-raised">
-        <div className="wrap py-16 md:py-24">
-          <h2 id="problemi-title" className="max-w-[18ch] text-title">Ti suona familiare?</h2>
-          <ul className="mt-8 grid gap-3 md:grid-cols-2">
-            {s.problemi.map((p) => (
-              <li key={p} className="border border-line bg-bg p-5">
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="cosa-title" className="wrap py-16 md:py-24">
-        <h2 id="cosa-title" className="max-w-[18ch] text-title">Cosa facciamo</h2>
-        <div className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2">
-          {s.cosa.map((c) => (
-            <div key={c.t} className="bg-bg p-6 md:p-8">
-              <h3 className="text-2xl leading-none">{c.t}</h3>
-              <p className="mt-3 text-fg-muted">{c.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section aria-labelledby="caso-title" className="border-t border-line bg-bg-raised">
-        <div className="wrap py-16 md:py-24">
-          <p className="mono text-accent-text">Un lavoro</p>
+        <div className={s.caso.video || s.caso.immagine ? "wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20" : "wrap py-16 md:py-24"}>
+          <div>
+          <p className="mono text-accent-text">Guarda un lavoro</p>
           <h2 id="caso-title" className="mt-4 max-w-[24ch] text-title">
             <Testo>{s.caso.titolo}</Testo>
           </h2>
@@ -109,6 +88,47 @@ export default async function SettorePage({ params }: { params: Promise<{ slug: 
               <span className="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           )}
+          </div>
+          {s.caso.video && (
+            <video
+              src={s.caso.video.src}
+              poster={s.caso.video.poster}
+              aria-label={s.caso.video.alt}
+              controls
+              playsInline
+              preload="none"
+              className="mx-auto w-full max-w-[340px] border border-line-strong bg-black"
+            />
+          )}
+          {s.caso.immagine && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.caso.immagine.src} alt={s.caso.immagine.alt} width={1200} height={750} loading="lazy" decoding="async" className="w-full border border-line-strong" />
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="problemi-title" className="border-t border-line bg-bg-raised">
+        <div className="wrap py-16 md:py-24">
+          <h2 id="problemi-title" className="max-w-[18ch] text-title">Ti suona familiare?</h2>
+          <ul className={cn("mt-8 grid gap-3", s.problemi.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+            {s.problemi.map((p) => (
+              <li key={p} className="border border-line bg-bg p-5">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="cosa-title" className="wrap py-16 md:py-24">
+        <h2 id="cosa-title" className="max-w-[18ch] text-title">Cosa facciamo</h2>
+        <div className={cn("mt-8 grid gap-px border border-line bg-line", s.cosa.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+          {s.cosa.map((c) => (
+            <div key={c.t} className="bg-bg p-6 md:p-8">
+              <h3 className="text-2xl leading-none">{c.t}</h3>
+              <p className="mt-3 text-fg-muted">{c.d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
