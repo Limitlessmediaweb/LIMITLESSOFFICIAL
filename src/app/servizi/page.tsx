@@ -19,9 +19,9 @@ import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Servizi | LIMITLESS",
+  title: "Siti web, spot e gestionali: servizi e prezzi | LIMITLESS",
   description:
-    "Gestionale HUB da 190 €/mese, spot da 99 € fino al 30/11, walk tour da 190 €, siti da 490 €. Ogni proposta si adatta alla tua attività. Consulenza e preventivo gratuiti.",
+    "Spot da 119 €, siti web da 490 €, video tour da 190 €, gestionale HUB da 190 €/mese. Ogni proposta si adatta alla tua attività. Preventivo gratuito.",
   path: "/servizi",
 });
 

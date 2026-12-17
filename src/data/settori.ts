@@ -1,5 +1,5 @@
 import { HUB_DA } from "@/data/hub";
-import { SITO_DA, SPOT_LANCIO, SPOT_NOTA } from "@/data/servizi";
+import { SITO_DA, SPOT_DA } from "@/data/servizi";
 
 /**
  * Pagine SERVIZIO + SETTORE (bozze del 16/11/2026, da approvare da Riccardo).
@@ -79,7 +79,7 @@ export const settori: Settore[] = [
     problemi: [
       "Le foto delle bottiglie sono belle, ma sul telefono scorrono via in un attimo.",
       "I video girati in vendemmia restano nel telefono e nessuno li monta.",
-      "Per Natale, fiere e cantine aperte serve qualcosa di nuovo da pubblicare.",
+      "Per le feste, le fiere e le cantine aperte serve qualcosa di nuovo da pubblicare.",
     ],
     cosa: [
       { t: "Primi 2 secondi", d: "Si capisce subito di chi è il vino e perché fermarsi a guardare." },
@@ -89,10 +89,10 @@ export const settori: Settore[] = [
     caso: {
       titolo: "Tenuta Ombralta · Il regalo di Natale di una cantina",
       testo:
-        "Spot di Natale per una cantina: botti in penombra, grappoli e un calice di rosso, con la bottiglia come regalo nei primi secondi. [DA COMPLETARE: sostituire con una cantina vera appena c'è un lavoro consegnato]",
+        "Spot di Natale per una cantina: botti in penombra, grappoli e un calice di rosso, con la bottiglia come regalo nei primi secondi.",
       concept: true,
     },
-    prezzo: { da: SPOT_LANCIO, nota: SPOT_NOTA },
+    prezzo: { da: SPOT_DA },
     zona: "Giriamo in cantina in tutto l'Oltrepò Pavese, da Casteggio a Santa Maria della Versa, e nelle zone vicine di Piacenza e Lodi.",
     faq: [
       { q: "Dovete venire in cantina?", a: "Di solito sì, per riprendere vigne, cantina e persone. Se avete già del materiale buono, possiamo partire da quello." },

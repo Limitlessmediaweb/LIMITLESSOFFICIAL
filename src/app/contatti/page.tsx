@@ -7,9 +7,10 @@ import { BadgeConsulenza, ConsulenzaButton } from "@/components/ui/ConsulenzaBut
 import { SocialIcon, SocialLink } from "@/components/ui/Social";
 import { azienda, telHref } from "@/data/azienda";
 import { pageMetadata } from "@/lib/seo";
+import { PrenotaLink } from "@/components/ui/PrenotaLink";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contatti | LIMITLESS",
+  title: "Contatti: siti, video e gestionali a Pavia | LIMITLESS",
   description:
     "Scrivici su WhatsApp al 350 070 4573 o via email: ci racconti cosa fai e ti diciamo da dove partiremmo. Consulenza e preventivo gratuiti.",
   path: "/contatti",
@@ -29,8 +30,9 @@ export default function ContattiPage() {
           Il modo più veloce è WhatsApp. Raccontaci cosa fai e cosa non gira: ti diciamo da dove partiremmo, e quanto costa.
         </p>
         <BadgeConsulenza className="mt-8" />
-        <div className="mt-6">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <ConsulenzaButton posizione="contatti_hero" messaggio="Ciao, vengo dalla pagina Contatti del sito e vorrei sapere di più." className="w-full sm:w-auto" />
+          <PrenotaLink className="btn btn-ghost w-full sm:w-auto" />
         </div>
 
         <div className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">

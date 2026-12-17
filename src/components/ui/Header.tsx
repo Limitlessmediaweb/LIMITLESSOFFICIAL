@@ -11,6 +11,7 @@ import { WhatsAppButton } from "./WhatsAppButton";
 import { SocialIcons } from "./Social";
 import { cn } from "@/lib/cn";
 import { NAV } from "@/data/nav";
+import { NavLink } from "./NavLink";
 
 
 export function Header() {
@@ -50,7 +51,7 @@ export function Header() {
 
         <nav aria-label="Principale" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
-            <Link
+            <NavLink
               key={n.href}
               href={n.href}
               aria-current={!n.href.includes("#") && path.startsWith(n.href) ? "page" : undefined}
@@ -59,7 +60,7 @@ export function Header() {
               )}
             >
               {n.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -89,7 +90,7 @@ export function Header() {
             Home
           </Link>
           {NAV.map((n) => (
-            <Link
+            <NavLink
               key={n.href}
               href={n.href}
               aria-current={!n.href.includes("#") && path.startsWith(n.href) ? "page" : undefined}
@@ -97,7 +98,7 @@ export function Header() {
               className="border-b border-line py-3.5 font-display text-[2.6rem] font-extrabold leading-none aria-[current=page]:text-accent-text"
             >
               {n.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
         <SocialIcons posizione="menu_mobile" className="mt-6" />

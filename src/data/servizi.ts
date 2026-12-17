@@ -16,7 +16,7 @@ export type Voce = {
   fino?: number;
   /** Prezzo di listino barrato, quando c'è un prezzo di lancio. */
   listino?: number;
-  /** Nota sotto il prezzo (es. "fino al 30/11"). */
+  /** Nota sotto il prezzo. */
   nota?: string;
   /** Prezzo al mese. */
   mese?: boolean;
@@ -51,12 +51,8 @@ export type Mensile = {
   extra?: string[];
 };
 
-/** Spot: sul sito «da 99 € fino al 30/11, poi da 119 €» (confermato da Riccardo il 13/11). */
-export const SPOT_LISTINO = 119;
-export const SPOT_LANCIO = 99;
-export const SPOT_LANCIO_FINE = "30/11";
-/** Riga sotto il prezzo dello spot. */
-export const SPOT_NOTA = `fino al ${SPOT_LANCIO_FINE}, poi da ${SPOT_LISTINO} €`;
+/** Spot: da 119 €. Il lancio a 99 € è finito il 30/11 (tolto dal sito il 17/12). */
+export const SPOT_DA = 119;
 
 /**
  * Siti (confermato da Riccardo il 13/11): si parte da 490 €, Premium da 750 € (dipende da cosa c'è dentro),
@@ -80,19 +76,18 @@ export const servizi: Servizio[] = [
     nome: "Spot video promo",
     titolo: "Uno spot che ferma lo scroll.",
     ottieni:
-      "Un video verticale di 20-30 secondi pronto per Instagram, TikTok e WhatsApp. Fino al 30/11 anche in versione natalizia, per cantine, birrifici, moto e artigiani.",
+      "Un video verticale di 20-30 secondi pronto per Instagram, TikTok e WhatsApp. Per piccoli produttori, cantine, negozi, locali e artigiani.",
     include: [
       "Formato 9:16, 20-30 secondi, per Reels, TikTok e Stories",
       "Idea, montaggio, testi e musica",
-      "Versione natalizia per vino, birra, moto e artigiani",
+      "Per un prodotto, un locale o un lancio",
       "Consegna in alta qualità, pronta da pubblicare",
     ],
     voci: [
       {
         nome: "Spot 20-30 secondi",
-        dettaglio: "Verticale 9:16, anche in versione natalizia",
-        prezzo: SPOT_LANCIO,
-        nota: SPOT_NOTA,
+        dettaglio: "Verticale 9:16, pronto per i social e per WhatsApp",
+        prezzo: SPOT_DA,
       },
     ],
     video: { kind: "spot", slug: "saetta" },
@@ -101,11 +96,11 @@ export const servizi: Servizio[] = [
     faq: [
       {
         q: "Quanto costa uno spot?",
-        a: `Da ${SPOT_LANCIO} € fino al ${SPOT_LANCIO_FINE}, poi da ${SPOT_LISTINO} €. Lo spot dura 20-30 secondi e comprende 2 revisioni: il prezzo preciso dipende da cosa serve e te lo diciamo nel preventivo.`,
+        a: `Da ${SPOT_DA} €. Lo spot dura 20-30 secondi e comprende 2 revisioni: il prezzo preciso dipende da cosa serve e te lo diciamo nel preventivo.`,
       },
       {
-        q: "Fate anche lo spot di Natale?",
-        a: `Sì, da ${SPOT_LANCIO} € fino al ${SPOT_LANCIO_FINE}: è pensato per chi produce e vende, come cantine, birrifici, moto e artigiani.`,
+        q: "Va bene anche per un piccolo produttore?",
+        a: "Sì. Lo spot è pensato proprio per chi produce e vende: cantine, birrifici, aziende agricole, laboratori e artigiani.",
       },
       {
         q: "Serve girare un video?",

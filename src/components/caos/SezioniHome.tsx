@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
+import { PrenotaLink } from "@/components/ui/PrenotaLink";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { azienda } from "@/data/azienda";
 import { coppie, lati, passi, prodotti } from "@/data/home";
@@ -248,6 +249,36 @@ export function ComeSiParte() {
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <WhatsAppButton sezione="Come si parte" posizione="come_si_parte" className="w-full sm:w-auto" />
         <p className="font-semibold">Consulenza e preventivo gratuiti.</p>
+      </div>
+    </section>
+  );
+}
+
+/** Prenota: il calendario delle chiamate gratuite. */
+const MODI = [
+  { t: "Chiamata", d: "Ti chiamiamo noi al numero che lasci. 10-15 minuti." },
+  { t: "Videochiamata", d: "Ti mandiamo il link su WhatsApp. 10-15 minuti." },
+  { t: "Visita da te", d: "Tra Pavia, Lodi e Piacenza. Circa 45 minuti." },
+];
+
+export function Prenota() {
+  return (
+    <section id="prenota" aria-labelledby="prenota-title" className="scroll-mt-16 border-t border-line">
+      <div className="wrap py-20 md:py-28">
+        <p className="mono text-accent-text">Prenota</p>
+        <h2 id="prenota-title" className="mt-4 max-w-[16ch] text-title">
+          Scegli tu quando sentirci.
+        </h2>
+        <p className="mt-5 max-w-[48ch] text-lead text-fg-muted">Vediamo insieme cosa si può migliorare. È gratuito e non ti impegna a niente.</p>
+        <ul className="mt-10 grid gap-px border border-line-strong bg-line-strong md:grid-cols-3">
+          {MODI.map((m) => (
+            <li key={m.t} className="bg-bg p-6">
+              <h3 className="font-sans text-xl font-bold tracking-normal">{m.t}</h3>
+              <p className="mt-2 text-fg-muted">{m.d}</p>
+            </li>
+          ))}
+        </ul>
+        <PrenotaLink label="Scegli giorno e ora" className="btn btn-accent mt-8 w-full sm:w-auto" />
       </div>
     </section>
   );

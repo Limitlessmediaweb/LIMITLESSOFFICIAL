@@ -27,9 +27,9 @@ const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tig
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "LIMITLESS – Gestionali, siti web e video per aziende | Pavia e tutta Italia", template: "%s | LIMITLESS" },
+  title: { default: "LIMITLESS | Siti web, spot video e gestionali a Pavia", template: "%s | LIMITLESS" },
   description:
-    "Gestionali su misura, siti web, video e spot per aziende in tutta Italia. Di persona a Pavia, Lodi, Piacenza e Milano sud. Consulenza gratuita su WhatsApp al 350 070 4573.",
+    "Siti web, spot video e gestionali su misura per piccole attività e aziende. Di persona a Pavia, Lodi e Piacenza, online in tutta Italia. Analisi gratuita.",
   applicationName: "LIMITLESS",
   robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: false },

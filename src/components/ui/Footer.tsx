@@ -2,6 +2,7 @@ import Link from "next/link";
 import { azienda, rigaLegale, telHref } from "@/data/azienda";
 import { NAV, PAGINE, PORTFOLIO_URL } from "@/data/nav";
 import { Logo } from "./Logo";
+import { NavLink } from "./NavLink";
 import { SocialIcons } from "./Social";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -26,7 +27,7 @@ export function Footer() {
             </li>
             {[...NAV, ...PAGINE].map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="link-line">{n.label}</Link>
+                <NavLink href={n.href} className="link-line">{n.label}</NavLink>
               </li>
             ))}
             <li>

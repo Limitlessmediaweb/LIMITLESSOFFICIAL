@@ -9,7 +9,7 @@ import { PORTFOLIO_URL } from "@/data/nav";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Lavori | LIMITLESS",
+  title: "Lavori: siti web, spot e video tour | LIMITLESS",
   description:
     "Siti web, spot video e walk tour di LIMITLESS per profumi, ristoranti, artigiani, immobili e brand. I concept sono progetti nostri per attività inventate.",
   path: "/lavori",

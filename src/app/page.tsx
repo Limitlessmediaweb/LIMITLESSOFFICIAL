@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./caos.css";
 import { HashScroll } from "@/components/caos/HashScroll";
 import { HeroCaos } from "@/components/caos/HeroCaos";
-import { AnalisiGratuita, ComeSiParte, Contatti, DueLati, HubBreve, Lavori, Prodotti, QuizSezione } from "@/components/caos/SezioniHome";
+import { AnalisiGratuita, ComeSiParte, Contatti, DueLati, HubBreve, Lavori, Prenota, Prodotti, QuizSezione } from "@/components/caos/SezioniHome";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "LIMITLESS – Gestionali, siti web e video per aziende | Pavia e tutta Italia",
+  title: "LIMITLESS | Siti web, spot video e gestionali a Pavia",
   description:
-    "Gestionali su misura, siti web, video e spot per aziende in tutta Italia. Di persona a Pavia, Lodi, Piacenza e Milano sud. Consulenza gratuita su WhatsApp al 350 070 4573.",
+    "Siti web, spot video e gestionali su misura per piccole attività e aziende. Di persona a Pavia, Lodi e Piacenza, online in tutta Italia. Analisi gratuita.",
   path: "/",
 });
 
@@ -27,6 +27,7 @@ export default function Home() {
       <Lavori />
       <AnalisiGratuita />
       <ComeSiParte />
+      <Prenota />
       <QuizSezione />
       <Contatti />
     </>

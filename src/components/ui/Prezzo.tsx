@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 export function Prezzo({ voci, className, onMedia = false }: { voci: Voce[]; className?: string; onMedia?: boolean }) {
   const muted = onMedia ? "text-white/75" : "text-fg-muted";
   const mese = voci.every((v) => v.mese);
-  // nota della voce più economica (es. spot: «fino al 30/11, poi da 119 €»)
+  // nota della voce più economica (se c'è)
   const nota = voci.find((v) => v.prezzo === prezzoMinimo(voci))?.nota;
   return (
     <p className={cn("font-display text-5xl font-extrabold leading-none md:text-6xl", className)}>
