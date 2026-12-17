@@ -19,11 +19,19 @@ import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Siti web, spot e gestionali: servizi e prezzi | LIMITLESS",
+  title: "Siti web, spot, automazioni e gestionali | LIMITLESS",
   description:
-    "Spot da 119 €, siti web da 490 €, video tour da 190 €, gestionale HUB da 190 €/mese. Ogni proposta si adatta alla tua attività. Preventivo gratuito.",
+    "Siti web da 490 €, spot da 119 €, video tour da 190 €, gestionale HUB da 190 €/mese e automazioni su misura. Preventivo gratuito, online in tutta Italia.",
   path: "/servizi",
 });
+
+/** Esempi di automazioni, detti come li direbbe un titolare. */
+const AUTOMAZIONI = [
+  { t: "Chiamata persa", d: "Chi ti ha chiamato mentre lavoravi riceve subito un messaggio, e tu trovi il numero da richiamare." },
+  { t: "Promemoria dell'appuntamento", d: "Il cliente riceve un messaggio il giorno prima. Meno appuntamenti dimenticati." },
+  { t: "Preventivo senza risposta", d: "Dopo qualche giorno il sistema ti ricorda chi non ha risposto, con il messaggio già pronto." },
+  { t: "Recensione dopo il lavoro", d: "A lavoro finito il cliente riceve il link per lasciare una recensione." },
+];
 
 /** Offerta schema.org di un servizio: solo il prezzo di partenza. */
 function offerta(servizio: string, v: Voce) {
@@ -63,7 +71,7 @@ export default function ServiziPage() {
           Servizi
         </SplitReveal>
         <p className="mt-6 max-w-[52ch] text-lead text-fg-muted">
-          Dentro: il gestionale HUB e il software su misura. Fuori: siti, video e spot. Per ognuno trovi il prezzo di partenza: quello preciso dipende da
+          Dentro: il gestionale HUB, le automazioni e il software su misura. Fuori: siti, video e spot. Per ognuno trovi il prezzo di partenza: quello preciso dipende da
           cosa ti serve. Ci adattiamo a te, non il contrario.
         </p>
         <NotaPrezzo className="mt-5 max-w-[60ch] text-base" />
@@ -71,6 +79,9 @@ export default function ServiziPage() {
         <nav aria-label="Vai al servizio" className="mt-10 flex flex-wrap gap-2">
           <a href="#hub" className="min-h-11 border border-accent px-4 py-2.5 font-semibold hover:border-line-strong">
             Gestionale HUB
+          </a>
+          <a href="#automazioni" className="min-h-11 border border-line px-4 py-2.5 font-semibold hover:border-line-strong">
+            Automazioni
           </a>
           <a href="#su-misura" className="min-h-11 border border-line px-4 py-2.5 font-semibold hover:border-line-strong">
             Sviluppi su misura
@@ -112,6 +123,33 @@ export default function ServiziPage() {
             </p>
             <p className="mt-4 text-fg-muted">Tablet su richiesta. Non sostituisce il programma delle fatture: mette in ordine il lavoro.</p>
           </div>
+        </div>
+      </section>
+
+      {/* Dentro: automazioni */}
+      <section id="automazioni" aria-labelledby="t-automazioni" className="scroll-mt-20 border-t border-line">
+        <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <div>
+            <p className="mono text-fg-muted">Dentro · Automazioni</p>
+            <h2 id="t-automazioni" className="mt-3 max-w-[14ch] text-title">
+              Le cose che si ripetono, si fanno da sole.
+            </h2>
+            <p className="mt-5 max-w-[50ch] text-lead text-fg-muted">
+              Messaggi, promemoria e richiami che oggi fai a mano, o che ti dimentichi. Decidi tu cosa parte, quando e con che parole.
+            </p>
+            <div className="mt-8">
+              <ConsulenzaButton posizione="servizi_automazioni" sezione="Automazioni della pagina Servizi" />
+              <p className="mt-3 text-sm text-fg-muted">A preventivo. Consulenza gratuita, online in tutta Italia.</p>
+            </div>
+          </div>
+          <ul className="border-t border-line lg:mt-8">
+            {AUTOMAZIONI.map((a) => (
+              <li key={a.t} className="border-b border-line py-5">
+                <h3 className="font-sans text-xl font-bold tracking-normal">{a.t}</h3>
+                <p className="mt-1 text-fg-muted">{a.d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

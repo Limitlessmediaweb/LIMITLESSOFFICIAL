@@ -6,9 +6,9 @@ import { AnalisiGratuita, ComeSiParte, Contatti, DueLati, HubBreve, Lavori, Pren
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "LIMITLESS | Siti web, spot video e gestionali a Pavia",
+  title: "LIMITLESS | Siti web, video e automazioni a Pavia e Milano",
   description:
-    "Siti web, spot video e gestionali su misura per piccole attività e aziende. Di persona a Pavia, Lodi e Piacenza, online in tutta Italia. Analisi gratuita.",
+    "Siti web, video, automazioni e gestionali per piccole attività. Di persona a Pavia, Lodi, Piacenza e Milano, online in tutta Italia. Analisi gratuita.",
   path: "/",
 });
 

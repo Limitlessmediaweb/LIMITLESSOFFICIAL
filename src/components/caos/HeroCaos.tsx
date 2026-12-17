@@ -477,7 +477,7 @@ export function HeroCaos() {
             </h1>
             <p className="max-w-[40ch] text-lead text-fg-muted">
               <strong className="font-semibold text-fg">Dentro</strong> mettiamo ordine nel lavoro. <strong className="font-semibold text-fg">Fuori</strong> facciamo vedere la
-              tua attività come merita. Demo gratuita di 10 minuti su WhatsApp.<span className="caos-zone"> Di persona tra Pavia, Lodi, Piacenza e Milano sud; online ovunque.</span>
+              tua attività come merita. Demo gratuita di 10 minuti su WhatsApp.<span className="caos-zone"> Di persona tra Pavia, Lodi, Piacenza e Milano, online in tutta Italia.</span>
             </p>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
               {/* su telefono il pulsante è la barra fissa in basso: qui non si ripete */}

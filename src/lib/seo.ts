@@ -82,7 +82,7 @@ export function organizationJsonLd() {
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
         description:
-          "Gestionali su misura (HUB), siti web, video e spot per aziende e attività di Pavia, Lodi, Piacenza e Milano sud; online in tutta Italia. Consulenza e preventivo gratuiti.",
+          "Siti web, video e spot, automazioni e gestionali su misura (HUB) per aziende e attività di Pavia, Lodi, Piacenza e Milano; online in tutta Italia. Consulenza e preventivo gratuiti.",
         telephone,
         email: azienda.email,
         address,
@@ -90,11 +90,11 @@ export function organizationJsonLd() {
           ...azienda.zoneServite.map((name) => ({ "@type": "AdministrativeArea", name })),
           { "@type": "Country", name: azienda.areaServed },
         ],
-        knowsAbout: ["Gestionale su misura", "Realizzazione siti web", "Video aziendali", "Spot pubblicitari", "Video tour immobiliari"],
+        knowsAbout: ["Gestionale su misura", "Realizzazione siti web", "Video aziendali", "Spot pubblicitari", "Video tour immobiliari", "Automazioni per piccole attività"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Servizi",
-          itemListElement: ["Gestionale HUB", "Siti web", "Video e spot", "Software su misura"].map((name) => ({
+          itemListElement: ["Gestionale HUB", "Siti web", "Video e spot", "Automazioni", "Software su misura"].map((name) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },
           })),

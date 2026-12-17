@@ -56,7 +56,7 @@ export const lati = [
     etichetta: "Dentro",
     titolo: "Lavorare meglio.",
     frase: "Mettiamo ordine nel lavoro: ogni cosa ha un nome, una persona e uno stato.",
-    prodotti: ["Gestionale HUB", "Sviluppi su misura"],
+    prodotti: ["Gestionale HUB", "Automazioni", "Sviluppi su misura"],
   },
   {
     id: "fuori",
@@ -124,6 +124,17 @@ export const prodotti: Prodotto[] = [
     href: "/servizi#spot",
     linkLabel: "Vedi video e spot",
     sezione: "Video e spot",
+  },
+  {
+    id: "automazioni",
+    nome: "Automazioni",
+    lato: "Dentro",
+    perChi: "Per chi lavora con le mani e il telefono squilla.",
+    risolve: "Chiamate perse, promemoria e preventivi in sospeso: ci pensa il sistema.",
+    da: null,
+    href: "/servizi#automazioni",
+    linkLabel: "Vedi le automazioni",
+    sezione: "Automazioni",
   },
   {
     id: "su-misura",

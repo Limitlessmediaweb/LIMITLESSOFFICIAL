@@ -14,7 +14,7 @@ export function Footer() {
         <div className="flex flex-col gap-6">
           <Logo className="text-3xl" />
           <p className="max-w-[34ch] text-fg-muted">
-            Lavorare meglio. Farsi vedere meglio. Gestionale HUB, software su misura, siti web, video e spot.
+            Lavorare meglio. Farsi vedere meglio. Siti web, video e spot, automazioni, gestionale HUB e software su misura.
           </p>
           <WhatsAppButton sezione="piè di pagina" posizione="footer" variant="ghost" className="self-start" />
         </div>

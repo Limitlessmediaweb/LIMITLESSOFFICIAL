@@ -27,7 +27,7 @@ export const azienda = {
   zona: "Disponibile online in tutta Italia",
   areaServed: "Italia",
   /** Zone servite di persona (SEO locale, JSON-LD). Online si lavora in tutta Italia. */
-  zoneServite: ["Pavia", "Provincia di Pavia", "Lodi", "Provincia di Lodi", "Piacenza", "Provincia di Piacenza", "Milano sud"],
+  zoneServite: ["Pavia", "Provincia di Pavia", "Lodi", "Provincia di Lodi", "Piacenza", "Provincia di Piacenza", "Milano", "Provincia di Milano"],
   orari: "[DA COMPLETARE: orari di risposta]",
 } as const;
 

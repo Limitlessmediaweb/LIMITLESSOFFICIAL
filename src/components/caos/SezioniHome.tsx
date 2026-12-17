@@ -52,14 +52,14 @@ export function Prodotti() {
           <div>
             <p className="mono text-accent-text">Prodotti</p>
             <h2 id="prodotti-title" className="mt-4 max-w-[14ch] text-title">
-              Quattro modi di lavorare con noi.
+              Cinque modi di lavorare con noi.
             </h2>
           </div>
           <p className="max-w-[48ch] text-lead text-fg-muted">
             Niente pacchetti standard: ogni proposta parte da come lavori tu. <strong className="font-semibold text-fg">Ci adattiamo a te, non il contrario.</strong>
           </p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3">
           {prodotti.map((p) => (
             <li key={p.id} className="flex flex-col border border-line-strong bg-bg p-5 md:p-6">
               <p className="mono text-fg-muted">{p.lato}</p>
@@ -258,7 +258,7 @@ export function ComeSiParte() {
 const MODI = [
   { t: "Chiamata", d: "Ti chiamiamo noi al numero che lasci. 10-15 minuti." },
   { t: "Videochiamata", d: "Ti mandiamo il link su WhatsApp. 10-15 minuti." },
-  { t: "Visita da te", d: "Tra Pavia, Lodi e Piacenza. Circa 45 minuti." },
+  { t: "Visita da te", d: "Tra Pavia, Lodi, Piacenza e Milano. Circa 45 minuti." },
 ];
 
 export function Prenota() {
