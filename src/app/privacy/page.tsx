@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/ui/LegalPage";
 import { azienda } from "@/data/azienda";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy | LIMITLESS",
@@ -14,6 +15,7 @@ export default function PrivacyPage() {
   const mail = <a href={`mailto:${azienda.email}`}>{azienda.email}</a>;
   const pec = <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a>;
   return (
+    <>
     <LegalPage title="Privacy" updated="6 dicembre 2026">
       <h2>1. Titolare del trattamento</h2>
       <p>
@@ -102,5 +104,7 @@ export default function PrivacyPage() {
       <h2>9. Modifiche</h2>
       <p>Se cambiamo questa informativa, aggiorniamo la data in alto. Le modifiche importanti saranno segnalate in questa pagina.</p>
     </LegalPage>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Privacy", path: "/privacy" }])} />
+    </>
   );
 }

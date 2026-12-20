@@ -11,13 +11,13 @@ import { domandeHub } from "@/data/home";
 import { clean } from "@/lib/placeholder";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { HUB_DA, HUB_DEMO_COME, HUB_PROVA, hubEsempi, hubPacchetti, hubSpot, hubSuMisura, hubSuMisuraLink } from "@/data/hub";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({
   title: "LIMITLESS HUB | Il gestionale su misura per la tua attività",
   description:
-    "Lavori, ordini e clienti in un posto solo, fase per fase, da tablet, telefono o PC. Gestionale su misura per aziende, negozi, studi e laboratori. Da 190 €/mese, prova di 30 giorni a prezzo convenzionato.",
+    "Lavori, ordini e clienti in un posto solo, da tablet, telefono o PC. Il gestionale su misura per la tua attività, da 190 €/mese, in tutta Italia.",
   path: "/hub",
 });
 
@@ -265,6 +265,7 @@ export default function HubPage() {
       </section>
       <JsonLd data={jsonLd} />
       <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "HUB", path: "/hub" }])} />
     </>
   );
 }

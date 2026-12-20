@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/ui/LegalPage";
 import { azienda } from "@/data/azienda";
 import { HUB_DISDETTA_GIORNI, HUB_MINIMO_MESI } from "@/data/hub";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Termini d'uso | LIMITLESS",
@@ -13,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TerminiPage() {
   return (
+    <>
     <LegalPage title="Termini d'uso" updated="6 dicembre 2026">
       <h2>1. Chi siamo</h2>
       <p>
@@ -75,5 +77,7 @@ export default function TerminiPage() {
         <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a>.
       </p>
     </LegalPage>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Termini d'uso", path: "/termini" }])} />
+    </>
   );
 }

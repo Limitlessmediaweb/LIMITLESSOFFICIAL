@@ -16,7 +16,7 @@ import { DemoHubButton } from "@/components/ui/DemoHubButton";
 import Link from "next/link";
 import { media } from "@/lib/media";
 import { clean } from "@/lib/placeholder";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({
@@ -331,6 +331,7 @@ export default function ServiziPage() {
           mainEntity: servizi.flatMap((s) => s.faq).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: clean(f.a) } })),
         }}
       />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Servizi", path: "/servizi" }])} />
     </>
   );
 }

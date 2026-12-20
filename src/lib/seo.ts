@@ -39,8 +39,40 @@ export function pageMetadata({
   };
 }
 
+/** Servizi principali (JSON-LD): nome e pagina di riferimento. Niente prezzi qui: stanno in /servizi. */
+const SERVIZI_PRINCIPALI = [
+  { name: "Siti web", path: "/settori/siti-web-attivita-locali-pavia" },
+  { name: "Spot e video promozionali", path: "/servizi" },
+  { name: "Video walk tour", path: "/servizi" },
+  { name: "Gestionali su misura (HUB)", path: "/hub" },
+  { name: "Automazioni", path: "/servizi" },
+];
+
+/** Zone servite di persona, come le cerca la gente; online tutta Italia. */
+const AREA_SERVED = [
+  ...["Pavia", "Lodi", "Piacenza", "Milano"].map((name) => ({ "@type": "City", name })),
+  ...["Provincia di Pavia", "Provincia di Lodi", "Provincia di Piacenza", "Città metropolitana di Milano"].map((name) => ({ "@type": "AdministrativeArea", name })),
+  { "@type": "Country", name: "Italia" },
+];
+
+/** Briciole di pane (BreadcrumbList) di una sottopagina: Home > ... > pagina. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const all = [{ name: "Home", path: "/" }, ...items];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.path === "/" ? "" : it.path}`,
+    })),
+  };
+}
+
 /** JSON-LD dell'organizzazione: Organization + WebSite + ProfessionalService (indirizzo: solo comune e provincia). */
 export function organizationJsonLd() {
+  // solo i profili linkati nel sito (Instagram e TikTok, sezione contatti della home)
   const sameAs = [azienda.instagram.url, azienda.tiktok.url];
   const telephone = azienda.telefono.replace(/\s/g, "");
   const address = {
@@ -49,6 +81,7 @@ export function organizationJsonLd() {
     addressRegion: azienda.sede.provincia,
     addressCountry: azienda.sede.paese,
   };
+  const logo = { "@type": "ImageObject", url: `${SITE_URL}/brand/logo.png` };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -59,7 +92,7 @@ export function organizationJsonLd() {
         legalName: azienda.ragioneSociale,
         vatID: azienda.vatID,
         url: SITE_URL,
-        logo: `${SITE_URL}/brand/logo.png`,
+        logo: { ...logo, width: 512, height: 512 },
         email: azienda.email,
         telephone,
         address,
@@ -80,23 +113,21 @@ export function organizationJsonLd() {
         legalName: azienda.ragioneSociale,
         vatID: azienda.vatID,
         url: SITE_URL,
+        logo,
         image: `${SITE_URL}/opengraph-image`,
         description:
-          "Siti web, video e spot, automazioni e gestionali su misura (HUB) per aziende e attività di Pavia, Lodi, Piacenza e Milano; online in tutta Italia. Consulenza e preventivo gratuiti.",
+          "Siti web, spot e video promozionali, video walk tour, automazioni e gestionali su misura (HUB) per aziende e attività di Pavia, Lodi, Piacenza e Milano; online in tutta Italia. Consulenza e preventivo gratuiti.",
         telephone,
         email: azienda.email,
         address,
-        areaServed: [
-          ...azienda.zoneServite.map((name) => ({ "@type": "AdministrativeArea", name })),
-          { "@type": "Country", name: azienda.areaServed },
-        ],
-        knowsAbout: ["Gestionale su misura", "Realizzazione siti web", "Video aziendali", "Spot pubblicitari", "Video tour immobiliari", "Automazioni per piccole attività"],
+        areaServed: AREA_SERVED,
+        knowsAbout: ["Gestionale su misura", "Realizzazione siti web", "Video aziendali", "Spot pubblicitari", "Video walk tour", "Video tour immobiliari", "Automazioni per piccole attività"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Servizi",
-          itemListElement: ["Gestionale HUB", "Siti web", "Video e spot", "Automazioni", "Software su misura"].map((name) => ({
+          itemListElement: SERVIZI_PRINCIPALI.map((s) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name },
+            itemOffered: { "@type": "Service", name: s.name, url: `${SITE_URL}${s.path}`, provider: { "@id": `${SITE_URL}/#organization` } },
           })),
         },
         contactPoint: { "@type": "ContactPoint", telephone, contactType: "customer service", availableLanguage: "Italian" },

@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ModuloAnalisi } from "@/components/sections/ModuloAnalisi";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { cosaGuardiamo, domandeAnalisi, passiAnalisi } from "@/data/analisi";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Analisi gratuita della tua attività online | LIMITLESS",
@@ -99,6 +99,7 @@ export default function AnalisiGratuitaPage() {
         </div>
       </section>
       <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Analisi gratuita", path: "/analisi-gratuita" }])} />
     </>
   );
 }

@@ -3,7 +3,7 @@ import "./reparto.css";
 import { Esperienza } from "@/components/reparto/Esperienza";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { REPARTO_DESCRIPTION, REPARTO_TITLE } from "@/data/reparto";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: REPARTO_TITLE,
@@ -36,6 +36,7 @@ export default function RepartoPage() {
       <Esperienza />
       <script dangerouslySetInnerHTML={{ __html: primaDelDisegno }} />
       <JsonLd data={serviceJsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Hub Reparto", path: "/reparto" }])} />
     </>
   );
 }

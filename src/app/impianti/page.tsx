@@ -17,12 +17,12 @@ import {
   impiantiSuMisura,
   waImpianti,
 } from "@/data/impianti";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Planning interventi termoidraulici e caldaisti – Pavia, Lodi, Piacenza",
+  title: "Planning interventi per termoidraulici e caldaisti | Pavia",
   description:
-    "Interventi tra WhatsApp, Excel e telefonate? Un planning unico per ufficio e tecnici, dal telefono. Per termoidraulici e caldaisti. Prova di 30 giorni.",
+    "Interventi tra WhatsApp, Excel e telefonate? Un planning unico per ufficio e tecnici. Per termoidraulici e caldaisti di Pavia, Lodi e Piacenza.",
   path: "/impianti",
 });
 
@@ -197,6 +197,7 @@ export default function ImpiantiPage() {
       </section>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Planning per impianti", path: "/impianti" }])} />
     </>
   );
 }

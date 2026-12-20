@@ -6,7 +6,8 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { mediaProgetto, progettiConMedia } from "@/lib/media";
 import { ArrowUpRight } from "lucide-react";
 import { PORTFOLIO_URL } from "@/data/nav";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Lavori: siti web, spot e video tour | LIMITLESS",
@@ -46,6 +47,7 @@ export default function LavoriPage() {
         </p>
       </section>
       <CtaFinale sezione="finale della pagina Lavori" />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Lavori", path: "/lavori" }])} />
     </>
   );
 }

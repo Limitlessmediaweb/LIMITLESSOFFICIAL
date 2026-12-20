@@ -17,12 +17,19 @@ import { CropMarks } from "@/components/ui/Viewfinder";
 import { getProgetto, sitoSpot } from "@/data/progetti";
 import { mediaProgetto } from "@/lib/media";
 import { clean } from "@/lib/placeholder";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return sitoSpot.map((p) => ({ slug: p.slug }));
+}
+
+/** Description entro i 155 caratteri, tagliata a parola intera. */
+function taglia(s: string, max = 155) {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,:;–-]+$/, "") + "…";
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -31,7 +38,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return pageMetadata({
     title: `${p.nome} – Sito e spot | LIMITLESS`,
-    description: `${clean(p.frase)} Progetto concept di LIMITLESS: guarda il sito animato e lo spot per ${clean(p.settore).toLowerCase()}.`.slice(0, 155),
+    description: taglia(
+      `${clean(p.frase)} Progetto concept di LIMITLESS: guarda il sito animato e lo spot per ${clean(p.settore).toLowerCase()}.`,
+    ),
     path: `/lavori/${p.slug}`,
   });
 }
@@ -184,6 +193,7 @@ export default async function ProgettoPage({ params }: { params: Promise<{ slug:
         </Link>
       )}
       {videoJsonLd && <JsonLd data={videoJsonLd} />}
+      <JsonLd data={breadcrumbJsonLd([{ name: "Lavori", path: "/lavori" }, { name: nome, path: `/lavori/${p.slug}` }])} />
     </>
   );
 }

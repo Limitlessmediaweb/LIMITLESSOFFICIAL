@@ -9,7 +9,7 @@ import { azienda } from "@/data/azienda";
 import { getSettore, settori } from "@/data/settori";
 import { cn } from "@/lib/cn";
 import { clean, hasPlaceholder } from "@/lib/placeholder";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -158,6 +158,7 @@ export default async function SettorePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: clean(s.etichetta), path: `/settori/${s.slug}` }])} />
     </>
   );
 }

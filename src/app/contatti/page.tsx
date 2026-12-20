@@ -6,7 +6,8 @@ import { T } from "@/components/ui/T";
 import { BadgeConsulenza, ConsulenzaButton } from "@/components/ui/ConsulenzaButton";
 import { SocialIcon, SocialLink } from "@/components/ui/Social";
 import { azienda, telHref } from "@/data/azienda";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { PrenotaLink } from "@/components/ui/PrenotaLink";
 
 export const metadata: Metadata = pageMetadata({
@@ -85,6 +86,7 @@ export default function ContattiPage() {
         </dl>
       </section>
       <Configuratore />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Contatti", path: "/contatti" }])} />
     </>
   );
 }
