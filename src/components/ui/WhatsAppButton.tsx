@@ -6,7 +6,7 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 /**
- * Scrivere su WhatsApp: l'invito di scorta, uguale in tutto il sito.
+ * Scrivere su WhatsApp: l’invito di scorta, uguale in tutto il sito.
  * Il messaggio precompilato cambia con la sezione («Ciao, vengo dalla sezione Siti del sito…»),
  * così si sa da dove arriva ogni contatto. `href` permette un messaggio del tutto diverso (quiz).
  */

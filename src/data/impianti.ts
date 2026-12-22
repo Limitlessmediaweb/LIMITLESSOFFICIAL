@@ -22,70 +22,119 @@ export const impiantiDemo: MediaSource = {
   vertical: true,
 };
 
+/** Apertura della pagina /impianti. */
+export const impiantiApertura = {
+  attacco:
+    "Per termoidraulici e caldaisti che oggi tengono gli interventi tra WhatsApp, Excel e telefonate. L’ufficio inserisce l’intervento, il tecnico lo vede sul telefono e tu sai a che punto è la giornata.",
+  demo: {
+    descrizione:
+      "Demo di 39 secondi con dati di prova: il planning del giorno in ufficio, l’ufficio sposta un intervento e sul telefono del tecnico arriva il nuovo orario con il tasto Letto; il tecnico segnala un ritardo di 30 minuti, poi chiude l’intervento e in ufficio arriva l’avviso; infine il monitor dell’ufficio con la giornata della squadra.",
+    didascalia: "Demo del planning, 39 secondi, con dati di prova. Parte quando la tocchi.",
+  },
+};
+
+/** Didascalia unica di tutte le schermate (BRAND.md 3.6). */
+export const DIDASCALIA_DEMO_IMPIANTI = "Schermata della demo, con dati di prova.";
+
+/** I tre passi sono una sequenza vera: sulla pagina hanno il numero. */
 export const impiantiPassi = [
   {
-    n: "01",
-    titolo: "L'ufficio inserisce",
-    testo: "Cliente, indirizzo, caldaia e orario: l'intervento va nella colonna del tecnico. Se cambia qualcosa, lo spostate in un attimo.",
+    titolo: "L’ufficio inserisce",
+    testo: "Cliente, indirizzo, caldaia e orario: l’intervento va nella colonna del tecnico. Se cambia qualcosa, lo sposti da lì.",
+    schermate: [
+      {
+        src: "/media/impianti/ufficio-giorno.webp",
+        w: 1600,
+        h: 1000,
+        alt: "Il planning del giorno in ufficio: una colonna per ogni tecnico con orari, clienti, caldaie e indirizzi (dati di prova)",
+      },
+    ],
+    telefono: false,
   },
   {
-    n: "02",
     titolo: "Il tecnico riceve",
-    testo: "Sul telefono vede il suo programma. Se l'orario cambia gli arriva subito, con il vecchio e il nuovo, e tocca Letto. Imprevisto? Ritardo in due tocchi.",
+    testo: "Sul telefono vede il suo programma. Se cambi un orario gli arrivano il vecchio e il nuovo, e lui tocca Letto. Per un imprevisto segnala il ritardo con due tocchi.",
+    schermate: [
+      {
+        src: "/media/impianti/telefono-letto.webp",
+        w: 600,
+        h: 1298,
+        alt: "Sul telefono del tecnico: orario cambiato dalle 14:00 alle 14:30, con il tasto Letto (dati di prova)",
+      },
+      {
+        src: "/media/impianti/telefono-ritardo.webp",
+        w: 600,
+        h: 1298,
+        alt: "Sul telefono del tecnico: Imprevisto, Ritardo con la scelta 15, 30, 45 o 60 minuti (dati di prova)",
+      },
+    ],
+    telefono: true,
   },
   {
-    n: "03",
-    titolo: "L'ufficio vede tutto in diretta",
-    testo: "Chi ha letto, chi è in ritardo, chi ha chiuso. E sul monitor dell'ufficio c'è la giornata di tutta la squadra.",
+    titolo: "L’ufficio vede la giornata",
+    testo: "Chi ha letto, chi è in ritardo, chi ha chiuso. Sul monitor dell’ufficio c’è la giornata di tutta la squadra.",
+    schermate: [
+      {
+        src: "/media/impianti/monitor.webp",
+        w: 1600,
+        h: 900,
+        alt: "Il monitor dell'ufficio: la giornata di cinque tecnici e l'avviso grande «Luca B. ha chiuso» (dati di prova)",
+      },
+    ],
+    telefono: false,
   },
 ] as const;
 
 export const impiantiRisultati = [
   {
     titolo: "Meno telefonate",
-    testo: "I cambi arrivano da soli sul telefono del tecnico. Per sapere se li ha visti non serve chiamarlo: c'è il tasto Letto.",
+    testo: "I cambi arrivano sul telefono del tecnico. Per sapere se li ha visti guardi il tasto Letto, senza chiamarlo.",
   },
   {
-    titolo: "Tecnici sempre aggiornati",
-    testo: "Sul telefono c'è sempre il programma giusto, anche se lo cambiate cinque minuti prima di partire.",
+    titolo: "Tecnici aggiornati",
+    testo: "Sul telefono c’è il programma giusto, anche se lo cambi cinque minuti prima che partano.",
   },
   {
     titolo: "Clienti avvisati",
-    testo: "Se un tecnico è in ritardo l'ufficio lo sa subito e può avvisare il cliente prima che sia lui a chiamare.",
+    testo: "Se un tecnico è in ritardo l’ufficio lo vede e avvisa il cliente prima che chiami lui.",
   },
 ] as const;
 
 export const impiantiScadenzario = {
-  titolo: "Su richiesta: lo scadenzario delle caldaie",
-  testo: "Se vi serve, lo aggiungiamo: le manutenzioni in scadenza in un elenco, con il promemoria al cliente quando si avvicina il controllo.",
+  titolo: "Lo scadenzario delle caldaie, su richiesta",
+  testo: "Se ti serve lo aggiungiamo: un elenco delle manutenzioni in scadenza, con il promemoria al cliente quando si avvicina il controllo.",
 };
 
 export const impiantiSuMisura = [
   "Riparazioni e manutenzioni con colori diversi",
-  "Le vostre fasce orarie e le vostre sigle",
+  "Le tue fasce orarie e le tue sigle",
   "I fogli da stampare, se in ufficio servono ancora",
   "Il resoconto degli incassi del giorno",
 ] as const;
 
+/** La prova: 30 giorni. Nessuna cifra e mai «gratuita»: il prezzo sta nel preventivo. */
+export const impiantiProva =
+  "Prepariamo il planning sulla tua azienda e lo usi per 30 giorni con i tuoi tecnici. Poi decidi tu. Il prezzo lo sai prima di partire: è scritto nel preventivo.";
+
 export const impiantiDomande: Faq[] = [
   {
     q: "Devo cambiare il programma che uso?",
-    a: "No. Il planning organizza gli interventi della giornata: fatture e contabilità restano dove sono adesso. Se lavorate con Excel, partiamo dai vostri file.",
+    a: "No. Il planning organizza gli interventi della giornata: fatture e contabilità restano dove sono adesso. Se lavori con Excel, partiamo dai tuoi file.",
   },
   {
     q: "I tecnici devono imparare qualcosa?",
-    a: "Molto poco. Aprono il loro link sul telefono e vedono il programma, con pochi tasti grandi: Letto, Fatto, Imprevisto. Niente password da ricordare.",
+    a: "Poco. Aprono il loro link sul telefono e vedono il programma, con tre tasti grandi: Letto, Fatto, Imprevisto. Non hanno password da ricordare.",
   },
   {
     q: "Funziona da telefono?",
-    a: "Sì. I tecnici lo usano dal telefono, l'ufficio dal PC o anche dal telefono. Si installa come un'app, senza passare dagli store.",
+    a: "Sì. I tecnici lo usano dal telefono, l’ufficio dal computer o dal telefono. Si installa come un’app, senza passare dagli store.",
   },
   {
     q: "I dati dove sono?",
-    a: "Su server in Europa. Ogni azienda vede solo i suoi dati e i dati restano vostri.",
+    a: "Su server in Europa. Ogni azienda vede solo i suoi dati, e i dati restano tuoi.",
   },
   {
     q: "Quanto ci vuole per partire?",
-    a: "Dipende da quanti tecnici avete e da come lavorate oggi. Scriveteci su WhatsApp: ve lo diciamo dopo una breve chiamata, e poi si parte con la prova di 30 giorni.",
+    a: "Dipende da quanti tecnici hai e da come lavori oggi. Scrivici su WhatsApp: te lo diciamo dopo una breve chiamata, poi parte la prova di 30 giorni.",
   },
 ];

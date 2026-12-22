@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <Apertura
       titolo="Questa pagina non esiste."
-      attacco="Il link è vecchio, oppure c'è un errore nell'indirizzo. Da qui puoi tornare all'inizio o guardare i lavori."
+      attacco="Il link è vecchio, oppure c’è un errore nell’indirizzo. Da qui puoi tornare all’inizio o guardare i lavori."
     >
       <Link href="/" className="btn btn-accent">
         Torna alla home

@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Apertura } from "@/components/brand/Apertura";
+import { Figura, VideoTocco } from "@/components/brand/Figura";
+import { PrezzoDa } from "@/components/brand/PrezzoDa";
+import { BottoneAnalisi } from "@/components/brand/Pulsanti";
+import { Sezione, Voce } from "@/components/brand/Sezione";
+import { FaqList } from "@/components/sections/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { PrenotaLink } from "@/components/ui/PrenotaLink";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { azienda } from "@/data/azienda";
+import { TEMPI } from "@/data/servizi";
 import { getSettore, settori } from "@/data/settori";
-import { cn } from "@/lib/cn";
 import { clean, hasPlaceholder } from "@/lib/placeholder";
 import { pageMetadata, SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 
@@ -32,7 +36,14 @@ function Testo({ children }: { children: string }) {
   return <mark className="todo">{children}</mark>;
 }
 
-const euro = (n: number) => `${n.toLocaleString("it-IT")} €`;
+/** «/mese» dei dati diventa «al mese» in pagina. */
+const unitaInChiaro = (u?: string) => (u === "/mese" ? "al mese" : undefined);
+
+/** Prima lettera maiuscola e punto finale, per le note scritte nei dati come incisi. */
+const frase = (t: string) => {
+  const x = t.replace("/mese", "\u00a0al mese");
+  return `${x.charAt(0).toUpperCase()}${x.slice(1)}${/[.!?]$/.test(x) ? "" : "."}`;
+};
 
 export default async function SettorePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -50,113 +61,102 @@ export default async function SettorePage({ params }: { params: Promise<{ slug: 
     offers: { "@type": "Offer", priceCurrency: "EUR", price: s.prezzo.da, description: `da ${s.prezzo.da} €${s.prezzo.unita ?? ""}` },
   };
 
+  const testoCaso = (
+    <>
+      <h3 className="font-display text-voce font-medium">
+        <Testo>{s.caso.titolo}</Testo>
+      </h3>
+      <p className="lettura mt-3 text-fg-muted">
+        <Testo>{s.caso.testo}</Testo>
+      </p>
+      {s.caso.link && (
+        <p className="mt-4">
+          <a href={s.caso.link} target="_blank" rel="noopener" className="link text-fg">
+            Apri il sito
+            <span className="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
+        </p>
+      )}
+    </>
+  );
+
   return (
     <>
       {!s.pubblica && (
-        <p className="mono fixed inset-x-0 top-16 z-40 bg-accent px-4 py-2 text-center text-accent-ink">Bozza da approvare · non indicizzata</p>
+        <p className="bg-nebbia">
+          <span className="wrap block py-3 text-sm text-fg-muted">Bozza da approvare: questa pagina non è ancora visibile su Google.</span>
+        </p>
       )}
-      <section className="wrap pb-16 pt-32 md:pt-40">
-        <p className="mono text-accent-text">{s.etichetta}</p>
-        <h1 className="mt-4 max-w-[22ch] text-[clamp(2.2rem,1rem+4vw,4.6rem)] leading-[0.95]">{s.h1}</h1>
-        <p className="mt-6 max-w-[56ch] text-lead text-fg-muted">{s.intro}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <WhatsAppButton sezione={s.sezioneWa} posizione={`settore_${s.slug}_hero`} className="w-full sm:w-auto" />
-          <PrenotaLink className="btn btn-ghost w-full sm:w-auto" />
-          <span className="text-fg-muted">
-            da <strong className="text-fg">{euro(s.prezzo.da)}</strong>
-            {s.prezzo.unita}
-            {s.prezzo.nota && <span className="block text-sm">{s.prezzo.nota}</span>}
-          </span>
-        </div>
-      </section>
+      <Apertura
+        largo
+        titolo={s.h1}
+        attacco={s.intro}
+        nota={`Ti risponde ${azienda.titolare}, il titolare.`}
+      >
+        <BottoneAnalisi />
+        <WhatsAppButton sezione={s.sezioneWa} posizione={`settore_${s.slug}_hero`} variant="ghost" />
+      </Apertura>
 
-      <section aria-labelledby="caso-title" className="border-t border-line bg-bg-raised">
-        <div className={s.caso.video || s.caso.immagine ? "wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20" : "wrap py-16 md:py-24"}>
-          <div>
-          <p className="mono text-accent-text">Guarda un lavoro</p>
-          <h2 id="caso-title" className="mt-4 max-w-[24ch] text-title">
-            <Testo>{s.caso.titolo}</Testo>
-          </h2>
-          {s.caso.concept && <span className="tag-concept mt-4 inline-block">Concept</span>}
-          <p className="mt-4 max-w-[60ch] text-fg-muted">
-            <Testo>{s.caso.testo}</Testo>
-          </p>
-          {s.caso.link && (
-            <a href={s.caso.link} target="_blank" rel="noopener" className="link-line mt-6 inline-flex min-h-11 items-center gap-2 font-semibold">
-              Apri il sito
-              <ArrowUpRight size={17} aria-hidden />
-              <span className="sr-only"> (si apre in una nuova scheda)</span>
-            </a>
-          )}
+      <Sezione
+        id="lavoro"
+        tono="nebbia"
+        titolo="Un lavoro da guardare."
+        intro={s.caso.concept ? "L’attività di questo esempio l’abbiamo inventata noi, per mostrarti come lavoriamo. Il lavoro è nostro." : undefined}
+      >
+        {s.caso.video ? (
+          <div className="grid gap-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:items-end">
+            <VideoTocco src={s.caso.video.src} poster={s.caso.video.poster} descrizione={s.caso.video.alt} />
+            <div>{testoCaso}</div>
           </div>
-          {s.caso.video && (
-            <video
-              src={s.caso.video.src}
-              poster={s.caso.video.poster}
-              aria-label={s.caso.video.alt}
-              controls
-              playsInline
-              preload="none"
-              className="mx-auto w-full max-w-[340px] border border-line-strong bg-black"
-            />
-          )}
-          {s.caso.immagine && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={s.caso.immagine.src} alt={s.caso.immagine.alt} width={1200} height={750} loading="lazy" decoding="async" className="w-full border border-line-strong" />
-          )}
-        </div>
-      </section>
+        ) : (
+          <>
+            {s.caso.immagine && (
+              <Figura src={s.caso.immagine.src} alt={s.caso.immagine.alt} w={1200} h={750} inquadrata sizes="(min-width: 1024px) 680px, 100vw" className="mb-8" />
+            )}
+            {testoCaso}
+          </>
+        )}
+      </Sezione>
 
-      <section aria-labelledby="problemi-title" className="border-t border-line bg-bg-raised">
-        <div className="wrap py-16 md:py-24">
-          <h2 id="problemi-title" className="max-w-[18ch] text-title">Ti suona familiare?</h2>
-          <ul className={cn("mt-8 grid gap-3", s.problemi.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
-            {s.problemi.map((p) => (
-              <li key={p} className="border border-line bg-bg p-5">
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Sezione id="problemi" titolo="Forse succede anche a te.">
+        <ul className="righe">
+          {s.problemi.map((p) => (
+            <li key={p} className="text-lead">
+              {p}
+            </li>
+          ))}
+        </ul>
+      </Sezione>
 
-      <section aria-labelledby="cosa-title" className="wrap py-16 md:py-24">
-        <h2 id="cosa-title" className="max-w-[18ch] text-title">Cosa facciamo</h2>
-        <div className={cn("mt-8 grid gap-px border border-line bg-line", s.cosa.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+      <Sezione id="cosa-facciamo" titolo="Cosa facciamo.">
+        <div className="righe">
           {s.cosa.map((c) => (
-            <div key={c.t} className="bg-bg p-6 md:p-8">
-              <h3 className="text-2xl leading-none">{c.t}</h3>
-              <p className="mt-3 text-fg-muted">{c.d}</p>
-            </div>
+            <Voce key={c.t} nome={c.t}>
+              <p>{c.d}</p>
+            </Voce>
           ))}
         </div>
-      </section>
+      </Sezione>
 
-      <section aria-labelledby="faq-title" className="wrap py-16 md:py-24">
-        <h2 id="faq-title" className="text-title">Domande</h2>
-        <dl className="mt-8 grid gap-6 md:grid-cols-3">
-          {s.faq.map((f) => (
-            <div key={f.q}>
-              <dt className="font-semibold">{f.q}</dt>
-              <dd className="mt-2 text-fg-muted">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <FaqList items={s.faq} title="Domande." tono="nebbia" />
 
-      <section aria-labelledby="zona-title" className="border-t border-line">
-        <div className="wrap flex flex-col gap-6 py-16 md:py-24">
-          <h2 id="zona-title" className="max-w-[20ch] text-title">Dove lavoriamo</h2>
-          <p className="max-w-[60ch] text-lead text-fg-muted">{s.zona}</p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <WhatsAppButton sezione={s.sezioneWa} posizione={`settore_${s.slug}_fine`} className="w-full sm:w-auto" />
-            <Link href="/servizi" className="link-line inline-flex min-h-11 items-center gap-2 font-semibold">
-              Tutti i servizi
-              <ArrowRight size={17} aria-hidden />
-            </Link>
-          </div>
+      <Sezione id="zona" titolo="Dove lavoriamo e da quanto si parte.">
+        <div className="righe">
+          <Voce nome="Dove">
+            <p>{s.zona}</p>
+          </Voce>
+          <Voce nome="Il prezzo">
+            <PrezzoDa da={s.prezzo.da} unita={unitaInChiaro(s.prezzo.unita)} nota={s.prezzo.nota && frase(s.prezzo.nota)} />
+            <p>Il prezzo preciso dipende da cosa ti serve, e lo leggi nel preventivo. {TEMPI}</p>
+          </Voce>
         </div>
-      </section>
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <BottoneAnalisi />
+          <Link href="/servizi" className="btn btn-ghost">
+            Guarda tutti i servizi
+          </Link>
+        </div>
+      </Sezione>
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbJsonLd([{ name: clean(s.etichetta), path: `/settori/${s.slug}` }])} />
     </>

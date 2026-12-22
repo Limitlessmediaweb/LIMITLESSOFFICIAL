@@ -23,7 +23,7 @@ export function SocialIcon({ rete, size = 18 }: { rete: Rete; size?: number }) {
   );
 }
 
-/** Link a un social, tracciato con l'evento social_click. */
+/** Link a un social, tracciato con l’evento social_click. */
 export function SocialLink({
   rete,
   posizione,

@@ -1,33 +1,40 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
 import { waLink } from "@/data/azienda";
 import { messaggioAnalisi, obiettivi } from "@/data/analisi";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
-const campo =
-  "mt-2 block min-h-12 w-full border border-line-strong bg-bg px-4 py-3 text-base text-fg placeholder:text-fg-faint focus:border-accent-text aria-[invalid=true]:border-rec";
+const etichetta = "block font-semibold";
+const errore = "mt-2 font-semibold";
 
-/** Modulo «Analisi gratuita»: prepara il messaggio e apre WhatsApp. Non salva e non invia niente al sito. */
-export function ModuloAnalisi() {
+/**
+ * Modulo «Analisi gratuita»: prepara il messaggio e apre WhatsApp. Non salva e non invia niente al sito.
+ * Il titolo lo dà la sezione che lo contiene: `etichettaDa` è l’id di quel titolo.
+ */
+export function ModuloAnalisi({ etichettaDa }: { etichettaDa?: string }) {
   const [d, setD] = useState({ nome: "", attivita: "", link: "", obiettivo: "" });
   const [provato, setProvato] = useState(false);
   const manca = { nome: !d.nome.trim(), attivita: !d.attivita.trim() };
   const set = (k: keyof typeof d) => (e: React.ChangeEvent<HTMLInputElement>) => setD({ ...d, [k]: e.target.value });
   const href = waLink(messaggioAnalisi(d));
+  const errNome = provato && manca.nome;
+  const errAttivita = provato && manca.attivita;
 
   return (
     <form
-      id="modulo"
+      id="modulo-analisi"
       noValidate
-      aria-labelledby="modulo-title"
-      className="min-w-0 scroll-mt-24 border border-line-strong bg-bg-raised p-5 sm:p-8"
+      aria-labelledby={etichettaDa}
+      aria-label={etichettaDa ? undefined : "Chiedi l’analisi gratuita"}
+      className="max-w-[36rem]"
       onSubmit={(e) => {
         e.preventDefault();
-        setProvato(true);
+        // i messaggi d’errore devono essere in pagina prima di spostare il fuoco, così vengono letti insieme al campo
+        flushSync(() => setProvato(true));
         if (manca.nome || manca.attivita) {
           document.getElementById(manca.nome ? "an-nome" : "an-attivita")?.focus();
           return;
@@ -39,43 +46,85 @@ export function ModuloAnalisi() {
         else window.location.href = href;
       }}
     >
-      <h2 id="modulo-title" className="text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] leading-tight">
-        Chiedi la tua analisi
-      </h2>
-      <p className="mt-2 text-fg-muted">Meno di un minuto. Poi ci mandi il messaggio su WhatsApp.</p>
-
-      <div className="mt-6 grid gap-5">
+      <div className="grid gap-6">
         <div>
-          <label htmlFor="an-nome" className="font-semibold">
+          <label htmlFor="an-nome" className={etichetta}>
             Come ti chiami?
           </label>
-          <input id="an-nome" name="nome" autoComplete="given-name" maxLength={60} value={d.nome} onChange={set("nome")} className={campo} aria-invalid={provato && manca.nome} aria-describedby={provato && manca.nome ? "err-nome" : undefined} />
-          {provato && manca.nome && (
-            <p id="err-nome" className="mt-2 text-sm font-semibold">
+          <input
+            id="an-nome"
+            name="nome"
+            type="text"
+            autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
+            required
+            maxLength={60}
+            value={d.nome}
+            onChange={set("nome")}
+            className="campo py-3"
+            aria-invalid={errNome}
+            aria-describedby={errNome ? "err-nome" : undefined}
+          />
+          {errNome && (
+            <p id="err-nome" className={errore}>
               Scrivi il tuo nome, così sappiamo con chi parliamo.
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="an-attivita" className="font-semibold">
-            Attività e comune
+          <label htmlFor="an-attivita" className={etichetta}>
+            Nome dell&rsquo;attività e comune
           </label>
-          <input id="an-attivita" name="attivita" placeholder="Es. Trattoria da Gino, Pavia" maxLength={120} value={d.attivita} onChange={set("attivita")} className={campo} aria-invalid={provato && manca.attivita} aria-describedby={provato && manca.attivita ? "err-attivita" : undefined} />
-          {provato && manca.attivita && (
-            <p id="err-attivita" className="mt-2 text-sm font-semibold">
-              Scrivi il nome dell&apos;attività e il comune: ci servono per trovarti.
+          <input
+            id="an-attivita"
+            name="attivita"
+            type="text"
+            autoComplete="organization"
+            enterKeyHint="next"
+            required
+            maxLength={120}
+            value={d.attivita}
+            onChange={set("attivita")}
+            className="campo py-3"
+            aria-invalid={errAttivita}
+            aria-describedby={errAttivita ? "err-attivita" : "aiuto-attivita"}
+          />
+          {errAttivita ? (
+            <p id="err-attivita" className={errore}>
+              Scrivi il nome dell&rsquo;attività e il comune: ci servono per trovarti. Per esempio: Trattoria da Gino, Pavia.
+            </p>
+          ) : (
+            <p id="aiuto-attivita" className="mt-2 text-sm text-fg-muted">
+              Per esempio: Trattoria da Gino, Pavia.
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="an-link" className="font-semibold">
-            Sito o profilo Instagram <span className="font-normal text-fg-muted">(se ce l&apos;hai)</span>
+          <label htmlFor="an-link" className={etichetta}>
+            Sito o profilo Instagram <span className="font-normal text-fg-muted">(se ce l&rsquo;hai)</span>
           </label>
-          <input id="an-link" name="link" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={200} value={d.link} onChange={set("link")} className={campo} />
+          <input
+            id="an-link"
+            name="link"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            maxLength={200}
+            value={d.link}
+            onChange={set("link")}
+            className="campo py-3"
+          />
         </div>
         <fieldset>
-          <legend className="font-semibold">Cosa vorresti migliorare?</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <legend className={etichetta}>
+            Cosa vorresti migliorare? <span className="font-normal text-fg-muted">(se vuoi)</span>
+          </legend>
+          <div className="mt-2 flex flex-wrap gap-2">
             {obiettivi.map((o) => {
               const on = d.obiettivo === o;
               return (
@@ -84,7 +133,10 @@ export function ModuloAnalisi() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setD({ ...d, obiettivo: on ? "" : o })}
-                  className={cn("min-h-11 border px-4 text-[0.95rem] font-medium transition-colors", on ? "border-accent bg-accent text-accent-ink" : "border-line-strong hover:border-fg")}
+                  className={cn(
+                    "min-h-14 rounded-[2px] border px-4 transition-colors duration-150",
+                    on ? "border-fg bg-fg font-semibold text-bg" : "border-fg-muted bg-bg text-fg hover:border-fg",
+                  )}
                 >
                   {o}
                 </button>
@@ -94,15 +146,16 @@ export function ModuloAnalisi() {
         </fieldset>
       </div>
 
-      <button type="submit" className="btn btn-accent mt-7 w-full">
-        <MessageCircle size={18} strokeWidth={2} aria-hidden />
-        <span>Manda su WhatsApp</span>
+      <button type="submit" className="btn btn-accent mt-8 w-full sm:w-auto">
+        Chiedi l&rsquo;analisi gratuita
       </button>
-      <p className="mt-4 text-sm text-fg-muted">
-        Gratuita e senza impegno. Il modulo non salva niente: prepara solo il messaggio.{" "}
-        <Link href="/privacy" className="underline underline-offset-4">
-          Privacy
+      <p className="mt-4 text-fg-muted">Si apre WhatsApp con il messaggio già scritto. Lo mandi tu.</p>
+      <p className="mt-2 text-sm text-fg-muted">
+        Il modulo non salva niente: prepara solo il messaggio. Come trattiamo i dati lo trovi nella{" "}
+        <Link href="/privacy" className="link text-fg">
+          pagina sulla privacy
         </Link>
+        .
       </p>
     </form>
   );

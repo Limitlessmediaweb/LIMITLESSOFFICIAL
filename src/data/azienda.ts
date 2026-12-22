@@ -1,5 +1,5 @@
 /**
- * Dati dell'azienda: unica fonte per footer, contatti, pagine legali, JSON-LD e link WhatsApp.
+ * Dati dell’azienda: unica fonte per footer, contatti, pagine legali, JSON-LD e link WhatsApp.
  * Regime fiscale: dal 12/11 sul sito non si indica (decisione di Riccardo).
  * Il comune compare solo nel footer e nelle pagine legali: nelle sezioni commerciali
  * si usa `disponibilita` ("Disponibile online in tutta Italia").

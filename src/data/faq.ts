@@ -1,15 +1,15 @@
-import { SITO_DA, SITO_MANUTENZIONE_DA, SPOT_DA } from "./servizi";
+import { SITO_DA, SITO_MANUTENZIONE_DA, SPOT_DA, TEMPI } from "./servizi";
 
 export type Faq = { q: string; a: string };
 
 export const faq: Faq[] = [
   {
-    q: "Cos'è LIMITLESS HUB?",
-    a: "È il gestionale su misura per qualsiasi attività: lavori, ordini e clienti in un posto solo, fase per fase, da telefono, tablet o PC. Si parte da 190 €/mese, con una prova di 30 giorni. La demo dura 10 minuti, su WhatsApp o in chiamata.",
+    q: "Cos’è LIMITLESS HUB?",
+    a: "È il gestionale su misura per qualsiasi attività: lavori, ordini e clienti in un posto solo, fase per fase, da telefono, tablet o PC. Si parte da 190 €/mese, con una prova di 30 giorni a prezzo convenzionato. La demo dura 10 minuti, su WhatsApp o in chiamata.",
   },
   {
     q: "La consulenza è davvero gratuita?",
-    a: "Sì. Ci racconti la tua attività, ti mostriamo i lavori già fatti e ti diciamo quanto costa. Decidi tu se partire, senza nessun obbligo.",
+    a: "Sì. Ci racconti la tua attività, ti mostriamo i lavori fatti e ti diciamo quanto costa. Poi decidi tu se partire.",
   },
   {
     q: "Quanto costano spot, walk tour e sito?",
@@ -21,7 +21,7 @@ export const faq: Faq[] = [
   },
   {
     q: "In quanto tempo è pronto?",
-    a: "Spot e walk tour in 72 ore dalle riprese o dall'invio delle foto. Il sito Easy in 7-10 giorni, il Premium in 2-3 settimane.",
+    a: `Dipende dal lavoro e da quando ci mandi il materiale. ${TEMPI}`,
   },
   {
     q: "Cosa vi devo mandare?",
@@ -29,11 +29,11 @@ export const faq: Faq[] = [
   },
   {
     q: "Servono foto professionali?",
-    a: "No. Per i walk tour partiamo dalle foto dell'annuncio o da quelle che hai già. Per siti e spot lavoriamo anche con le foto del telefono.",
+    a: "No. Per i walk tour partiamo dalle foto dell’annuncio o da quelle che hai già. Per siti e spot lavoriamo anche con le foto del telefono.",
   },
   {
     q: "Posso vedere un esempio prima di decidere?",
-    a: "Sì, nella consulenza gratuita ti mostriamo i lavori già fatti per attività simili alla tua. Il lavoro parte con l'acconto del 50%.",
+    a: "Sì. I lavori sono nella pagina Lavori: sono dimostrativi, su attività inventate da noi. Il tuo lavoro parte con l’acconto del 50%.",
   },
   {
     q: "Come funziona il pagamento?",
@@ -41,7 +41,7 @@ export const faq: Faq[] = [
   },
   {
     q: "Quante modifiche sono incluse?",
-    a: "Due revisioni sono sempre incluse. Di solito bastano e avanzano.",
+    a: "Due giri di modifiche sono compresi nel prezzo.",
   },
   {
     q: "Ci sono costi mensili?",
@@ -53,6 +53,6 @@ export const faq: Faq[] = [
   },
   {
     q: "Lavorate anche fuori zona?",
-    a: "Sì. Facciamo tutto online: ci scrivi, ci mandi il materiale e ricevi il lavoro finito, ovunque tu sia in Italia.",
+    a: "Sì. Tra Pavia, Lodi, Piacenza e Milano veniamo anche di persona. Con il resto d’Italia lavoriamo online: ci scrivi, ci mandi il materiale e ricevi il lavoro finito.",
   },
 ];

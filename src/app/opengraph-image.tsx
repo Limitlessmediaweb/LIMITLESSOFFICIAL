@@ -1,9 +1,9 @@
 import { ogImage, OG_SIZE } from "@/lib/og";
 
-export const alt = "LIMITLESS HUB, il gestionale su misura per la tua attività. E poi spot video e siti web";
+export const alt = "LIMITLESS: spot, siti e gestionali per chi ha un'attività tra Pavia, Lodi, Piacenza e Milano";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: "Lavorare meglio. Farsi vedere meglio.", kicker: "LIMITLESS · gestionale, siti, video", image: "/media/hub/titolare.jpg", imageWide: true });
+  return ogImage({ title: "Il tuo lavoro è buono. Facciamo che ti trovino.", kicker: "Spot, siti e gestionali", image: "/media/siti/osteria-del-borgo-hero.jpg", imageWide: true });
 }

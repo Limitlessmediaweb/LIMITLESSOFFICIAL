@@ -1,6 +1,7 @@
 import { cn } from "@/lib/cn";
 
-const RAPPORTO = { "16/10": "16 / 10", "4/5": "4 / 5" } as const;
+/** 16/10 e 4/5 sono i formati delle file di lavori; 9/16 serve solo ai video verticali mostrati interi, da soli. */
+const RAPPORTO = { "16/10": "16 / 10", "4/5": "4 / 5", "9/16": "9 / 16" } as const;
 
 /**
  * Immagine di un lavoro: intera, senza cornici finte, in uno dei due formati fissi.

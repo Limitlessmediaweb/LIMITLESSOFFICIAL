@@ -5,7 +5,7 @@
  *  1. metti il video in materiali/spot/<slug>.mp4 (o materiali/walktour/<slug>.mp4)
  *  2. aggiungi qui una voce con lo stesso slug
  *  3. lancia `npm run media` (e `npm run media:siti` se ha un sito live)
- * Se il video non c'è ancora, il sito lo salta senza errori.
+ * Se il video non c’è ancora, il sito lo salta senza errori.
  *
  * I testi tra [DA COMPLETARE] / [DA CONFERMARE] vengono evidenziati in sviluppo
  * ed elencati da `npm run check:placeholders`.
@@ -18,9 +18,9 @@ export type Progetto = {
   nome: string;
   tipo: TipoLavoro;
   settore: string;
-  /** Una riga: l'idea. */
+  /** Una riga: l’idea. */
   frase: string;
-  /** Solo Sito + Spot: l'idea in 3 righe, per la pagina progetto. */
+  /** Solo Sito + Spot: l’idea in 3 righe, per la pagina progetto. */
   idea?: [string, string, string];
   /** Solo Sito + Spot: URL del sito live. */
   sitoUrl?: string;
@@ -51,8 +51,8 @@ export const progetti: Progetto[] = [
     settore: "Abbigliamento tecnico-urbano",
     frase: "“Ogni capo inizia da un filo”: la giacca si scompone allo scroll e mostra come è fatta.",
     idea: [
-      "Un capo tecnico si vende spiegando com'è fatto.",
-      "Scorrendo, la giacca si apre strato per strato.",
+      "Un capo tecnico si vende spiegando com’è fatto.",
+      "Scorrendo il sito, la giacca si apre strato per strato.",
       "Chi guarda capisce la qualità senza leggere una scheda tecnica.",
     ],
     sitoUrl: "https://ordito-flame.vercel.app/",
@@ -63,11 +63,11 @@ export const progetti: Progetto[] = [
     nome: "Osteria del Borgo",
     tipo: "sito-spot",
     settore: "Ristorazione",
-    frase: "Un'osteria di paese con un sito che fa venire fame. [DA CONFERMARE]",
+    frase: "Un’osteria di paese con un sito che fa venire fame. [DA CONFERMARE]",
     idea: [
       "Chi cerca dove mangiare decide in pochi secondi, dal telefono.",
       "Menù con i prezzi, foto dei piatti e prenotazione a portata di pollice.",
-      "Lo spot mostra il risultato: più tavoli prenotati. [DA CONFERMARE]",
+      "Lo spot presenta l’osteria su Instagram e TikTok. [DA CONFERMARE]",
     ],
     sitoUrl: "https://osteria-del-borgo-virid.vercel.app/",
     concept: true,
@@ -80,7 +80,7 @@ export const progetti: Progetto[] = [
     frase: "Anche un elettricista può avere un sito che si ricorda. [DA CONFERMARE]",
     idea: [
       "Gli artigiani hanno spesso siti tutti uguali, o nessun sito.",
-      "VOLTA accende la casa stanza per stanza e spiega ogni servizio.",
+      "Il sito accende la casa stanza per stanza e spiega ogni servizio.",
       "Il cliente capisce cosa fai e ti chiama. [DA CONFERMARE]",
     ],
     sitoUrl: "https://volta-puce.vercel.app/",
@@ -94,8 +94,8 @@ export const progetti: Progetto[] = [
     frase: "Un idraulico con un sito da brand: chiaro, veloce, fatto per farsi chiamare. [DA CONFERMARE]",
     idea: [
       "Quando si rompe un tubo, nessuno ha tempo di leggere.",
-      "FLUSSO segue il percorso dell'acqua e porta dritto al pulsante per chiamare.",
-      "Chiaro su telefono, curato su desktop. [DA CONFERMARE]",
+      "Il sito segue il percorso dell’acqua e porta dritto al pulsante per chiamare.",
+      "Si legge bene dal telefono e dal computer. [DA CONFERMARE]",
     ],
     sitoUrl: "https://flusso-six.vercel.app/",
     concept: true,
@@ -103,7 +103,7 @@ export const progetti: Progetto[] = [
 
   // ── Spot e video promo ──────────────────────────────────────────────────
   { slug: "meridia", nome: "Meridia", tipo: "spot", settore: "Orologi", frase: "[DA COMPLETARE]", concept: true },
-  { slug: "saetta", nome: "Saetta", tipo: "spot", settore: "Cerchi racing", frase: "[DA COMPLETARE]", concept: true },
+  { slug: "saetta", nome: "Saetta", tipo: "spot", settore: "Cerchi da corsa", frase: "[DA COMPLETARE]", concept: true },
   {
     slug: "villa-lume",
     nome: "Villa Lume",

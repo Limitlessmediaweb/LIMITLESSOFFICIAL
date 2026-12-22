@@ -5,7 +5,7 @@ import { prezzoMinimo, servizi, SITO_DA, SITO_MANUTENZIONE_DA } from "@/data/ser
 /**
  * Testi e dati della home (riorganizzata il 12/11/2026).
  * Identità: «Lavorare meglio. Farsi vedere meglio.» Dentro mettiamo ordine nel lavoro (HUB e software su misura),
- * fuori facciamo vedere l'attività come merita (siti, video e spot). L'HUB è uno dei prodotti, non il centro.
+ * fuori facciamo vedere l’attività come merita (siti, video e spot). L’HUB è uno dei prodotti, non il centro.
  * Sul sito non si nominano mai strumenti o tecnologie usate per i lavori, né il regime fiscale.
  * I prezzi vengono sempre da data/hub.ts e data/servizi.ts, mai scritti a mano qui.
  */
@@ -22,7 +22,7 @@ export type Cosa = {
   k: "chat" | "postit" | "xls" | "paper" | "call";
   /** Riga piccola sopra (mittente, nome del file…). */
   s?: string;
-  /** Testo dell'oggetto in disordine. */
+  /** Testo dell’oggetto in disordine. */
   m?: string;
   /** Solo per il foglio Excel: righe nome/stato. */
   rows?: [string, string][];
@@ -39,7 +39,7 @@ export const cose: Cosa[] = [
   { k: "paper", s: "Foglio sul bancone", m: "Consegna venerdì (forse)", t: "Consegna Verdi · venerdì", who: "Luca", st: "Confermata", c: "ok" },
   { k: "call", s: "Chiamate perse", m: "3 dallo stesso cliente", t: "Cliente Ferri richiamato", who: "Sara", st: "Fatto", c: "ok" },
   { k: "xls", s: "ordini_DEFINITIVO_v7.xlsx", rows: [["Bianchi", "???"], ["Verdi", "chiedere"], ["Rossi", "boh"]], t: "Elenco ordini", who: "Ufficio", st: "Aggiornato", c: "ok" },
-  { k: "paper", s: "Preventivo", m: "Dove l'ho messo?", t: "Materiale in arrivo", who: "Luca", st: "Problema", c: "ko" },
+  { k: "paper", s: "Preventivo", m: "Dove l’ho messo?", t: "Materiale in arrivo", who: "Luca", st: "Problema", c: "ko" },
   { k: "chat", s: "Vocale · 2:14", m: "«Chi lo sta facendo, quello?»", t: "Preventivo Colombo", who: "Sara", st: "Inviato" },
   { k: "postit", m: "Manca il materiale?", t: "Ordine Galli", who: "Marco", st: "In corso" },
   { k: "chat", s: "WhatsApp · gruppo", m: "«Ma quello di ieri è partito?»", t: "Spedizione Riva", who: "Luca", st: "Partita", c: "ok" },
@@ -99,7 +99,7 @@ export const prodotti: Prodotto[] = [
     da: HUB_DA,
     unita: "/mese",
     href: "/hub",
-    linkLabel: "Scopri l'HUB",
+    linkLabel: "Scopri l’HUB",
     sezione: "Gestionale HUB",
   },
   {
@@ -160,7 +160,7 @@ export const coppie = [
 export const tasti = [
   { nome: "Inizio", d: "«Ho cominciato.» Tu lo vedi subito.", stato: "In corso", tono: "neutro" },
   { nome: "Fatto", d: "«Finito.» Passa a chi viene dopo.", stato: "Fatto", tono: "ok" },
-  { nome: "Problema", d: "«C'è un intoppo.» Lo sai adesso.", stato: "Problema · manca il materiale", tono: "ko" },
+  { nome: "Problema", d: "«C’è un intoppo.» Lo sai adesso.", stato: "Problema · manca il materiale", tono: "ko" },
 ] as const;
 
 /* ── 5 · Lavori: quattro, i migliori (un gestionale, un sito, due spot) ───────── */
@@ -215,12 +215,12 @@ export const lavoriHome: LavoroHome[] = [
 /* ── 6 · Come si parte ────────────────────────────────────────────────────────── */
 
 export const passi = [
-  { t: "Un messaggio, o una demo di 10 minuti.", d: "Ci racconti cosa fai e cosa non gira. Per l'HUB ti facciamo vedere come funziona, in chat o in chiamata." },
+  { t: "Un messaggio, o una demo di 10 minuti.", d: "Ci racconti cosa fai e cosa non gira. Per l’HUB ti facciamo vedere come funziona, in chat o in chiamata." },
   { t: "Una proposta su misura.", d: "Ti diciamo cosa faremmo, in quanto tempo e a che prezzo. Niente pacchetti standard: parte da come lavori tu." },
   { t: "Si parte.", d: "Confermi e cominciamo. Parli sempre con chi fa il lavoro." },
 ];
 
-/* ── Domande sull'HUB (mostrate su /hub) ──────────────────────────────────────── */
+/* ── Domande sull’HUB (mostrate su /hub) ──────────────────────────────────────── */
 
 /** Le risposte ancora [DA COMPLETARE] non vengono mostrate finché Riccardo non dà il dato vero. */
 export const domandeHub = [
@@ -228,7 +228,7 @@ export const domandeHub = [
   { q: "I miei non sono pratici di computer.", a: "Tre tasti: Inizio, Fatto, Problema. Chi sa usare WhatsApp sa usare questo." },
   { q: "Va bene per la mia attività?", a: "Aziende, laboratori, negozi, e-commerce, studi, attività di servizi. Lo adattiamo a come lavori tu." },
   { q: "E se dopo la prova non mi convince?", a: "Ti fermi. Non devi altro e ricevi i tuoi dati in Excel." },
-  { q: "C'è un vincolo?", a: "Dopo la prova, tre mesi. Poi mese per mese: disdici per iscritto 7 giorni prima, anche via email." },
+  { q: "C’è un vincolo?", a: "Dopo la prova, tre mesi. Poi mese per mese: disdici per iscritto 7 giorni prima, anche via email." },
   { q: "Si paga per ogni persona che lo usa?", a: "No. Il prezzo è fisso, fino al numero di utenti del tuo pacchetto." },
   { q: "Quanto ci vuole per partire?", a: "[DA COMPLETARE: tempi veri di attivazione]" },
   { q: "Dove stanno i miei dati?", a: "[DA COMPLETARE: frase verificata su server in Europa e copie di sicurezza]" },
@@ -243,12 +243,12 @@ export const quizDomande: { q: string; r: [string, string, string] }[] = [
   { q: "Dove sono scritti i lavori da fare?", r: ["In un posto solo, che vedono tutti.", "Un po' su Excel, un po' su WhatsApp, un po' su carta.", "Soprattutto nella mia testa."] },
   { q: "Se manchi tre giorni, cosa succede?", r: ["Il lavoro va avanti.", "Va avanti, ma mi chiamano dieci volte.", "Qualcosa si ferma."] },
   { q: "Quante volte al giorno ti chiedono «cosa faccio adesso?»", r: ["Quasi mai.", "Qualche volta.", "Di continuo."] },
-  { q: "Manca il materiale, c'è un errore, un ritardo. Quando lo vieni a sapere?", r: ["Subito.", "A fine giornata.", "Quando chiama il cliente."] },
-  { q: "L'ultima volta che è saltata una consegna o un appuntamento, perché?", r: ["Non ricordo che sia successo.", "Un imprevisto vero.", "Qualcuno non lo sapeva, o se n'è dimenticato."] },
+  { q: "Manca il materiale, c’è un errore, un ritardo. Quando lo vieni a sapere?", r: ["Subito.", "A fine giornata.", "Quando chiama il cliente."] },
+  { q: "L’ultima volta che è saltata una consegna o un appuntamento, perché?", r: ["Non ricordo che sia successo.", "Un imprevisto vero.", "Qualcuno non lo sapeva, o se n’è dimenticato."] },
   { q: "A fine mese sai quanti lavori avete chiuso e quanti sono fermi?", r: ["Sì, con i numeri.", "A occhio.", "No."] },
 ];
 
-/** Ultima domanda, senza punti: finisce nel messaggio WhatsApp, così sappiamo quanto è grande l'attività. */
+/** Ultima domanda, senza punti: finisce nel messaggio WhatsApp, così sappiamo quanto è grande l’attività. */
 export const quizPersone = {
   q: "In quanti lavorate, te compreso?",
   r: [

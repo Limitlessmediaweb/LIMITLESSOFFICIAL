@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: "Guarda cosa possiamo fare per te.", kicker: "Lavori", image: "/media/spot/nottea.jpg", imageWide: false });
+  return ogImage({ title: "Lavori da guardare.", kicker: "Lavori", image: "/media/spot/nottea.jpg", imageWide: false });
 }

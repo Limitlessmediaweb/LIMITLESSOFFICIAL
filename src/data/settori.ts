@@ -1,11 +1,12 @@
 import { HUB_DA } from "@/data/hub";
-import { SITO_DA, SPOT_DA } from "@/data/servizi";
+import { SITO_DA, SITO_MANUTENZIONE_DA, SPOT_DA, TEMPI } from "@/data/servizi";
 
 /**
  * Pagine SERVIZIO + SETTORE (bozze del 16/11/2026, da approvare da Riccardo).
  * Finché `pubblica` è false la pagina ha noindex e non entra nella sitemap.
  * Regole: testo diverso per ogni pagina (niente copia-incolla con la sola città cambiata),
- * un caso vero, un pulsante WhatsApp, prezzi solo «da», mai nominare strumenti.
+ * un lavoro da guardare (se è dimostrativo, `concept: true` e la pagina lo dice una volta), prezzi solo «da»,
+ * mai nominare strumenti, mai tempi di consegna (si usa la frase TEMPI).
  */
 export type Settore = {
   slug: string;
@@ -46,23 +47,23 @@ export const settori: Settore[] = [
       "Preparare le fatture vuol dire rimettere insieme fogli, foto e messaggi.",
     ],
     cosa: [
-      { t: "Impianti e scadenze", d: "Ogni cliente con il suo impianto, lo storico degli interventi e la prossima manutenzione: l'elenco di chi richiamare è pronto ogni mese." },
-      { t: "Rapportino dal telefono", d: "Il tecnico chiude l'intervento sul posto con foto, materiali e firma del cliente. In ufficio lo vedi subito." },
-      { t: "Agenda della squadra", d: "Chi va dove, oggi e domani, con l'indirizzo già pronto per il navigatore." },
+      { t: "Impianti e scadenze", d: "Ogni cliente con il suo impianto, lo storico degli interventi e la prossima manutenzione: l’elenco di chi richiamare è pronto ogni mese." },
+      { t: "Rapportino dal telefono", d: "Il tecnico chiude l’intervento sul posto con foto, materiali e firma del cliente. In ufficio lo vedi subito." },
+      { t: "Agenda della squadra", d: "Chi va dove, oggi e domani, con l’indirizzo già pronto per il navigatore." },
       { t: "Pronto per fatturare", d: "Gli interventi chiusi finiscono in un elenco «da fatturare», senza ricopiare niente." },
     ],
     caso: {
-      titolo: "[DA COMPLETARE: caso vero di un'azienda di impianti, con il suo permesso a nominarla]",
+      titolo: "[DA COMPLETARE: caso vero di un’azienda di impianti, con il suo permesso a nominarla]",
       testo:
-        "Un'azienda di impianti della zona usa l'HUB per ordini, lavori e squadra: dal foglio sul bancone alla schermata sul telefono di ognuno. [DA COMPLETARE: 2 numeri prima/dopo, es. ore risparmiate a settimana]",
+        "Un’azienda di impianti della zona usa l’HUB per ordini, lavori e squadra: dal foglio sul bancone alla schermata sul telefono di ognuno. [DA COMPLETARE: 2 numeri prima/dopo, es. ore risparmiate a settimana]",
       concept: false,
     },
     prezzo: { da: HUB_DA, unita: "/mese", nota: "pacchetti in base al numero di persone, senza costi per utente" },
     zona: "Lavoriamo di persona tra Pavia, Lodi, Piacenza e Milano: veniamo in azienda per la demo e per la partenza. Fuori zona facciamo tutto online, in tutta Italia.",
     faq: [
-      { q: "Funziona anche se i tecnici non sono pratici di computer?", a: "Sì: dal telefono vedono solo i loro interventi e chiudono il rapportino con pochi tocchi. Alla partenza lo proviamo insieme a loro." },
+      { q: "Funziona anche se i tecnici non sono pratici di computer?", a: "Sì. Dal telefono vedono solo i loro interventi e chiudono il rapportino con pochi tocchi. Alla partenza lo proviamo insieme a loro." },
       { q: "Posso tenere i dati che ho già su Excel?", a: "Sì, li importiamo noi: clienti, impianti e scadenze ripartono da lì." },
-      { q: "Quanto ci vuole per partire?", a: "Dipende da quante cose servono. Nella demo di 10 minuti ti diciamo tempi e prezzo precisi." },
+      { q: "Quanto ci vuole per partire?", a: `Dipende da quante cose ti servono. ${TEMPI}` },
     ],
     sezioneWa: "Gestionale per caldaie e impianti",
   },
@@ -73,32 +74,32 @@ export const settori: Settore[] = [
     description:
       "Spot verticali per cantine dell'Oltrepò Pavese: vendemmia, bottiglia, territorio. Pensati per Instagram, TikTok e annunci, consegnati pronti da pubblicare.",
     etichetta: "Video e spot · Cantine",
-    h1: "Video e spot per le cantine dell'Oltrepò Pavese.",
+    h1: "Video e spot per le cantine dell’Oltrepò Pavese.",
     intro:
-      "Il vino si vende con quello che succede prima del bicchiere: le vigne, le mani, la cantina. Lo raccontiamo in 20-30 secondi verticali, pronti per Instagram, TikTok e gli annunci.",
+      "Chi compra il tuo vino vuole vedere da dove arriva: le vigne, le mani, la cantina. Lo mostriamo in uno spot verticale di 20-30 secondi, già nel formato di Instagram, TikTok e degli annunci.",
     problemi: [
-      "Le foto delle bottiglie sono belle, ma sul telefono scorrono via in un attimo.",
+      "Le foto delle bottiglie sono belle, ma sul telefono chi scorre non si ferma.",
       "I video girati in vendemmia restano nel telefono e nessuno li monta.",
       "Per le feste, le fiere e le cantine aperte serve qualcosa di nuovo da pubblicare.",
     ],
     cosa: [
-      { t: "Primi 2 secondi", d: "Si capisce subito di chi è il vino e perché fermarsi a guardare." },
-      { t: "Territorio vero", d: "Vigne, cantina e persone: il vostro Oltrepò, non immagini di repertorio." },
-      { t: "Pronto da pubblicare", d: "Formato verticale, sottotitoli e versione per gli annunci, con 2 revisioni comprese." },
+      { t: "I primi due secondi", d: "Mostrano di chi è il vino. Chi scorre decide lì se fermarsi a guardare." },
+      { t: "Le tue vigne", d: "Riprendiamo le tue vigne, la tua cantina e chi ci lavora. Niente immagini di repertorio." },
+      { t: "Pronto da pubblicare", d: "Ricevi il video verticale con i sottotitoli e una versione per gli annunci. Due giri di modifiche sono compresi." },
     ],
     caso: {
-      titolo: "Tenuta Ombralta · Il regalo di Natale di una cantina",
+      titolo: "Tenuta Ombralta, il regalo di Natale di una cantina",
       testo:
-        "Spot di Natale per una cantina: botti in penombra, grappoli e un calice di rosso, con la bottiglia come regalo nei primi secondi. La cantina è inventata: serve a farti vedere lo stile.",
+        "Uno spot di Natale: botti in penombra, grappoli e un calice di rosso, con la bottiglia come regalo nei primi secondi.",
       concept: true,
       video: { src: "/media/home/ombralta.mp4", poster: "/media/home/ombralta.jpg", alt: "Spot di una cantina: botti in penombra, grappoli e un calice di vino rosso" },
     },
     prezzo: { da: SPOT_DA },
-    zona: "Giriamo in cantina in tutto l'Oltrepò Pavese, da Casteggio a Santa Maria della Versa, e nelle zone vicine di Piacenza e Lodi.",
+    zona: "Giriamo in cantina in tutto l’Oltrepò Pavese, da Casteggio a Santa Maria della Versa, e nelle zone vicine di Piacenza e Lodi.",
     faq: [
-      { q: "Dovete venire in cantina?", a: "Di solito sì, per riprendere vigne, cantina e persone. Se avete già del materiale buono, possiamo partire da quello." },
-      { q: "Lo spot va bene anche per gli annunci?", a: "Sì: lo consegniamo nel formato verticale per Instagram, TikTok e annunci, con la frase finale che dice cosa fare." },
-      { q: "In quanto tempo è pronto?", a: "Dipende dal periodo e dalle riprese. Te lo diciamo nel preventivo, prima di partire." },
+      { q: "Dovete venire in cantina?", a: "Di solito sì, per riprendere vigne, cantina e persone. Se hai già foto e video buoni, partiamo da quelli." },
+      { q: "Lo spot va bene anche per gli annunci?", a: "Sì. Lo ricevi nel formato verticale di Instagram, TikTok e degli annunci, con la frase finale che dice al cliente cosa fare." },
+      { q: "In quanto tempo è pronto?", a: `Dipende dal periodo e dalle riprese. ${TEMPI}` },
     ],
     sezioneWa: "Video per cantine",
   },
@@ -111,21 +112,21 @@ export const settori: Settore[] = [
     etichetta: "Video tour · Agenzie immobiliari",
     h1: "Video tour degli immobili: la visita arriva prima della visita.",
     intro:
-      "Chi cerca casa guarda gli annunci dal telefono, la sera. Un video tour verticale mostra come si passa da una stanza all'altra, la luce e gli spazi: arrivano meno visite inutili e più clienti già convinti.",
+      "Chi cerca casa guarda gli annunci dal telefono, la sera. Un video tour verticale mostra come si passa da una stanza all’altra, la luce e gli spazi. Chi viene in visita la casa l’ha già vista.",
     problemi: [
       "Tante visite a vuoto, perché le foto non fanno capire gli spazi.",
       "Gli annunci si somigliano tutti e il proprietario vuole vedere impegno.",
-      "Sui social non c'è niente da pubblicare tra un'acquisizione e l'altra.",
+      "Sui social non c’è niente da pubblicare tra un’acquisizione e l’altra.",
     ],
     cosa: [
-      { t: "La casa stanza per stanza", d: "Un percorso continuo, come se si entrasse dalla porta: si capisce com'è fatta davvero." },
+      { t: "La casa stanza per stanza", d: "Un percorso continuo, come se si entrasse dalla porta: si capisce com’è fatta davvero." },
       { t: "Per portali e social", d: "Versione verticale per Instagram, TikTok e WhatsApp, e orizzontale per i portali." },
-      { t: "Da mostrare al proprietario", d: "Un video curato aiuta anche ad acquisire l'incarico: è la prova di come venderete la sua casa." },
+      { t: "Da mostrare al proprietario", d: "Un video curato aiuta anche ad acquisire l’incarico: è la prova di come venderete la sua casa." },
     ],
     caso: {
-      titolo: "Villa Lume · Da planimetria a casa, dal giorno alla notte",
+      titolo: "Villa Lume, dalla planimetria alla casa",
       testo:
-        "Video di un immobile che passa dalla planimetria agli ambienti, con la luce del giorno e della sera. [DA COMPLETARE: sostituire con un immobile vero di un'agenzia, con il suo permesso]",
+        "Video di un immobile che passa dalla planimetria agli ambienti, con la luce del giorno e della sera. [DA COMPLETARE: sostituire con un immobile vero di un’agenzia, con il suo permesso]",
       concept: true,
     },
     prezzo: { da: 190, nota: "per un appartamento; strutture e tour completi in base agli ambienti" },
@@ -146,31 +147,31 @@ export const settori: Settore[] = [
     etichetta: "Siti web · Attività locali",
     h1: "Siti web per attività di Pavia, Lodi, Piacenza e Milano.",
     intro:
-      "Chi ti cerca lo fa dal telefono e decide in pochi secondi. Un sito fatto bene dice subito cosa fai, dove sei e come contattarti. Per ristoranti, negozi, studi e artigiani.",
+      "Chi ti cerca lo fa dal telefono e decide in pochi secondi. Il sito deve dirgli subito cosa fai, dove sei e come contattarti. Li facciamo per ristoranti, negozi, studi e artigiani.",
     problemi: [
       "Il sito è vecchio, lento o non si legge dal telefono.",
-      "C'è solo la pagina Facebook, e su Google compari dopo i concorrenti.",
+      "C’è solo la pagina Facebook, e su Google compari dopo i concorrenti.",
       "Le persone chiamano per chiedere cose che potrebbero leggere: orari, prezzi, menù.",
     ],
     cosa: [
-      { t: "Pensato per il telefono", d: "Si apre veloce e il pulsante per WhatsApp o per chiamare è sempre a portata di pollice." },
-      { t: "Testi per Google", d: "Le parole che i clienti cercano davvero nella tua zona, scritte per persone e non per robot." },
+      { t: "Disegnato per il telefono", d: "Si apre in fretta, e il pulsante per scriverti su WhatsApp o chiamarti resta a portata di pollice." },
+      { t: "Testi per Google", d: "Usiamo le parole che i clienti cercano nella tua zona, in frasi che si leggono bene." },
       { t: "Scheda Google collegata", d: "Sito e scheda Google dicono le stesse cose: orari, indirizzo, servizi e recensioni." },
     ],
     caso: {
-      titolo: "Meccanica Quotazero · Ogni pezzo, al suo posto",
+      titolo: "Meccanica Quotazero, il sito di un’officina di precisione",
       testo:
-        "Il sito di un'officina di precisione: scorrendo, un mandrino si smonta pezzo per pezzo e mostra cosa sanno fare. Sito dimostrativo, per far vedere come si racconta un lavoro tecnico.",
+        "Scorrendo la pagina, un mandrino si smonta pezzo per pezzo e mostra cosa sa fare l’officina. L’abbiamo fatto per far vedere come si racconta un lavoro tecnico.",
       concept: true,
       link: "https://quotazero-demo.vercel.app",
       immagine: { src: "/media/home/quotazero.jpg", alt: "Il sito di Meccanica Quotazero: un mandrino in 3D su fondo scuro" },
     },
-    prezzo: { da: SITO_DA, nota: "manutenzione a parte, da 19 €/mese" },
+    prezzo: { da: SITO_DA, nota: `manutenzione a parte, da ${SITO_MANUTENZIONE_DA} €/mese` },
     zona: "Siamo in provincia di Pavia e lavoriamo con attività di Pavia, Lodi, Piacenza e Milano, anche di persona. Online lavoriamo in tutta Italia.",
     faq: [
-      { q: "In quanto tempo è online?", a: "Dipende da quante pagine servono e da quando ci mandi testi e foto. Te lo diciamo nel preventivo." },
+      { q: "In quanto tempo è online?", a: `Dipende da quante pagine servono e da quando ci mandi testi e foto. ${TEMPI}` },
       { q: "Posso modificare io orari e prezzi?", a: "Sì, oppure lo facciamo noi con la manutenzione: scegli tu." },
-      { q: "Mi aiutate anche con la scheda Google?", a: "Sì: la sistemiamo insieme al sito, con le stesse informazioni." },
+      { q: "Mi aiutate anche con la scheda Google?", a: "Sì. La sistemiamo insieme al sito, con le stesse informazioni." },
     ],
     sezioneWa: "Siti per attività locali",
   },

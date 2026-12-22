@@ -44,6 +44,15 @@ for (const [dname, viewport, mobile] of DEVICES) {
       }
       window.scrollTo(0, 0);
     });
+    // le immagini fuori schermo si caricano solo scorrendo: qui le aspettiamo tutte, così lo scatto è completo
+    await page.evaluate(() =>
+      Promise.all(
+        [...document.images].map((i) => {
+          i.loading = "eager";
+          return i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; });
+        }),
+      ),
+    );
     await page.waitForTimeout(500);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     await page.screenshot({ path: join(OUT, `${PREFIX}${name}-${dname}.png`), fullPage: true });

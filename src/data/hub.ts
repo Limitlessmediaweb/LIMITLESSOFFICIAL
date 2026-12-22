@@ -9,7 +9,7 @@ import { waLink } from "@/data/azienda";
  * Dal 31/10 (listino confermato da Riccardo): Start 190, Base 290, Pro 490, Crescita 790 €/mese,
  * prova di 30 giorni a 300 € scalati dal canone, poi minimo 3 mesi, poi mese per mese con disdetta 7 giorni prima.
  * Mai «primo mese senza vincoli» né «prova gratuita».
- * Dal 13/11: sul sito i pacchetti si mostrano con cosa includono, SENZA il prezzo singolo; l'unica cifra dei canoni è «da 190 €/mese».
+ * Dal 13/11: sul sito i pacchetti si mostrano con cosa includono, SENZA il prezzo singolo; l’unica cifra dei canoni è «da 190 €/mese».
  * I prezzi qui sotto restano per uso interno (kit di vendita, preventivi).
  */
 
@@ -19,7 +19,7 @@ export const hubDemoLink = waLink(HUB_MESSAGGIO_DEMO);
 export const HUB_MESSAGGIO_SU_MISURA = "Ciao, vengo dalla sezione Su misura della pagina HUB del sito e vorrei sapere di più.";
 export const hubSuMisuraLink = waLink(HUB_MESSAGGIO_SU_MISURA);
 
-/** Prezzo d'ingresso: l'unica cifra dei canoni che compare sul sito. */
+/** Prezzo d’ingresso: l’unica cifra dei canoni che compare sul sito. */
 export const HUB_DA = 190;
 
 /**
@@ -32,7 +32,7 @@ export const HUB_DISDETTA_GIORNI = 7;
 export const HUB_PROVA = {
   titolo: "Prova di 30 giorni a prezzo convenzionato",
   breve: "prova 30 giorni a prezzo convenzionato, scalato dal canone in caso di conferma",
-  testo: "Usi l'HUB per 30 giorni sul tuo lavoro di tutti i giorni, a un prezzo convenzionato. Se confermi, lo scaliamo dai canoni successivi; se smetti, non devi nient'altro e ricevi i tuoi dati in Excel.",
+  testo: "Usi l’HUB per 30 giorni sul tuo lavoro di tutti i giorni, a un prezzo convenzionato. Se confermi, lo scaliamo dai canoni successivi; se smetti, non devi nient’altro e ricevi i tuoi dati in Excel.",
   regole: `Se continui dopo la prova: minimo ${HUB_MINIMO_MESI} mesi, poi mese per mese con disdetta ${HUB_DISDETTA_GIORNI} giorni prima.`,
 };
 
@@ -81,8 +81,8 @@ export const hubSuMisura = {
 
 /** Esempi di attività: servono a farsi riconoscere, non sono un limite. */
 export const hubEsempi = [
-  { titolo: "Aziende e laboratori", testo: "Ordini che passano da una fase all'altra, fornitori esterni, consegne da rispettare." },
-  { titolo: "Negozi ed e-commerce", testo: "Ordini in negozio e online, spedizioni, clienti che chiedono dov'è il pacco." },
+  { titolo: "Aziende e laboratori", testo: "Ordini che passano da una fase all’altra, fornitori esterni, consegne da rispettare." },
+  { titolo: "Negozi ed e-commerce", testo: "Ordini in negozio e online, spedizioni, clienti che chiedono dov’è il pacco." },
   { titolo: "Studi professionali", testo: "Pratiche e scadenze per ogni cliente, documenti che girano tra colleghi." },
   { titolo: "Attività di servizi", testo: "Interventi, appuntamenti e lavori da chiudere, con il cliente che chiede quando finite." },
   { titolo: "Artigiani su ordinazione", testo: "Lavori fatti su misura, materiale da ordinare, date di ritiro da ricordare." },
@@ -99,3 +99,52 @@ export const hubSpot: MediaSource = {
   height: 1280,
   vertical: true,
 };
+
+/** Didascalia unica di tutte le schermate dei gestionali (BRAND.md 3.6). */
+export const DIDASCALIA_DEMO = "Schermata della demo, con dati di prova.";
+
+/** Apertura della pagina /hub. */
+export const hubApertura = {
+  attacco:
+    "Un programma per tenere in ordine lavori e clienti, costruito sulla tua attività. Ogni lavoro sta su uno schermo, fase per fase: quando un cliente chiama, apri e rispondi.",
+  spot: {
+    descrizione:
+      "Spot di 32 secondi: il cliente chiama per sapere a che punto è il suo ordine e parte il giro tra reparto, fornitore esterno e spedizione. Con il gestionale la scheda dell’ordine mostra che è in collaudo e parte giovedì.",
+    didascalia: "Lo spot «Il foglio», 32 secondi. Parte quando lo tocchi.",
+  },
+};
+
+/** Come funziona: tre cose da vedere, ognuna con una schermata della demo. Non sono una sequenza, quindi niente numeri. */
+export const hubPassi = [
+  {
+    titolo: "Chi lavora tocca un pulsante",
+    testo: "Da tablet, telefono o computer apre il suo lavoro e sceglie tra Inizio, Fatto e Problema. Non ha password da ricordare e non vede i prezzi.",
+    img: { src: "/media/hub/pulsanti.webp", w: 1280, h: 600, alt: "Schermata della demo con un ordine aperto e tre pulsanti grandi: Inizio, Fatto, Problema" },
+  },
+  {
+    titolo: "Tu vedi ogni lavoro, fase per fase",
+    testo: "Le fasi sono le tue: preparazione, lavorazione, fornitore esterno, controllo, consegna, o quelle che usi già. Dall’ufficio o dal telefono vedi i ritardi prima che chiami il cliente.",
+    img: { src: "/media/hub/titolare.webp", w: 1280, h: 800, alt: "Schermata della demo «Il punto»: lavori in ritardo, problemi aperti, consegne della settimana e lavori a rischio" },
+  },
+  {
+    titolo: "Il cliente guarda da solo",
+    testo: "Apre un link e trova a che punto è il suo lavoro, la data di consegna e i documenti. Vede solo i suoi lavori: niente prezzi, niente fornitori, niente altri clienti. Il portale del cliente è incluso dal pacchetto Pro.",
+    img: { src: "/media/hub/portale.webp", w: 1280, h: 800, alt: "Schermata della demo del portale del cliente: i suoi ordini con la fase attuale e la consegna prevista" },
+  },
+] as const;
+
+/** La prova, detta in tre righe. Stesse regole di HUB_PROVA: nessuna cifra, mai «gratuita». */
+export const hubProvaVoci = [
+  {
+    nome: "30 giorni sul tuo lavoro",
+    testo: "Usi il gestionale per 30 giorni sul lavoro di tutti i giorni, a un prezzo convenzionato.",
+  },
+  {
+    nome: "Se confermi",
+    testo: `Scaliamo il prezzo della prova dai canoni successivi. Il minimo è di ${HUB_MINIMO_MESI} mesi, poi vai avanti mese per mese con disdetta ${HUB_DISDETTA_GIORNI} giorni prima.`,
+  },
+  {
+    nome: "Se smetti",
+    testo: "Non devi nient’altro e ricevi i tuoi dati in Excel.",
+  },
+] as const;

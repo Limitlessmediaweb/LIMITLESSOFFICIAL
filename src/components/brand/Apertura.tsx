@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Apertura di pagina, uguale ovunque: titolo, attacco, i pulsanti.
- * Con `figura` il testo sta nelle prime sette colonne e l'immagine nelle ultime quattro.
+ * Con `figura` il testo sta nelle prime sette colonne e l’immagine nelle ultime quattro.
  */
 export function Apertura({
   titolo,

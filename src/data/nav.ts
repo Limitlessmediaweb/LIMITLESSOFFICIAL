@@ -15,7 +15,7 @@ export const NAV = [
 /** Pagine di approfondimento, elencate nel piè di pagina. */
 export const PAGINE = [
   { href: "/settori/siti-web-attivita-locali-pavia", label: "Siti per attività locali" },
-  { href: "/settori/video-cantine-oltrepo-pavese", label: "Spot per cantine dell'Oltrepò" },
+  { href: "/settori/video-cantine-oltrepo-pavese", label: "Spot per cantine dell’Oltrepò" },
   { href: "/impianti", label: "Planning per impianti" },
   { href: "/reparto", label: "Gestionale per il conto terzi" },
 ];

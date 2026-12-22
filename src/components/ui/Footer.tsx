@@ -7,7 +7,7 @@ import { SocialLink } from "./Social";
 import { SoloFuoriDa } from "./SoloFuoriDa";
 import { WhatsAppButton } from "./WhatsAppButton";
 
-/** Fascia dei contatti: chiude ogni pagina. È l'unico punto, con il piè di pagina, in cui il fondo è Inchiostro. */
+/** Fascia dei contatti: chiude ogni pagina. È l’unico punto, con il piè di pagina, in cui il fondo è Inchiostro. */
 function FasciaContatti() {
   return (
     <section aria-labelledby="fascia-contatti-t" className="border-b border-line">
@@ -22,7 +22,7 @@ function FasciaContatti() {
           </div>
           <div>
             <p className="lettura text-lead text-fg-muted">
-              {azienda.titolare} è il titolare, ed è lui che segue il tuo lavoro. Se preferisci partire da qualcosa di scritto, chiedi l&apos;analisi gratuita:
+              {azienda.titolare} è il titolare, ed è lui che segue il tuo lavoro. Se preferisci partire da qualcosa di scritto, chiedi l&rsquo;analisi gratuita:
               guardiamo come ti vede oggi un cliente e ti mandiamo una pagina con cosa sistemare.
             </p>
             <p className="mt-8">
@@ -61,7 +61,7 @@ export function Footer() {
         <div className="lg:col-span-3">
           <Logo />
           <p className="mt-6 max-w-[34ch] text-sm text-fg-muted">
-            Spot, siti e gestionali per chi ha un&apos;attività tra Pavia, Lodi, Piacenza e Milano. Di persona in zona, online nel resto d&apos;Italia.
+            Spot, siti e gestionali per chi ha un&rsquo;attività tra Pavia, Lodi, Piacenza e Milano. Di persona in zona, online nel resto d&rsquo;Italia.
           </p>
         </div>
 

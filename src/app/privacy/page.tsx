@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         <li>su Instagram o TikTok: nome utente e contenuto dei messaggi.</li>
       </ul>
       <p>
-        Il configuratore &ldquo;Cosa ti serve?&rdquo; e il modulo &ldquo;Analisi gratuita&rdquo; preparano solo il testo di un messaggio WhatsApp sul tuo dispositivo: non salvano e non inviano niente
+        Il modulo &ldquo;Analisi gratuita&rdquo; prepara solo il testo di un messaggio WhatsApp sul tuo dispositivo: non salva e non invia niente
         finché non decidi tu di inviarlo.
       </p>
 
@@ -54,8 +54,8 @@ export default function PrivacyPage() {
 
       <h2 id="cookie">5. Cookie</h2>
       <p>
-        Questo sito usa <strong>solo cookie e strumenti tecnici</strong>, necessari a farlo funzionare: per esempio la memoria del browser che ricorda
-        se preferisci il tema chiaro o scuro, o se hai già visto l&apos;animazione iniziale. Non usiamo cookie di profilazione, pubblicitari o di
+        Questo sito usa <strong>solo cookie e strumenti tecnici</strong>, necessari a farlo funzionare: per esempio la memoria del browser che alcune pagine
+        usano per ricordare una tua scelta durante la visita. Non usiamo cookie di profilazione, pubblicitari o di
         terze parti per tracciarti. Per questo non serve il tuo consenso e non trovi nessun banner.
       </p>
       <p>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
       <h2>7. A chi li comunichiamo (terze parti)</h2>
       <ul>
         <li>
-          <strong>Vercel Inc.</strong>: ospita il sito. Può trattare dati tecnici di navigazione (come l&apos;indirizzo IP) per far funzionare e
+          <strong>Vercel Inc.</strong>: ospita il sito. Può trattare dati tecnici di navigazione (come l&rsquo;indirizzo IP) per far funzionare e
           proteggere il servizio.
         </li>
         <li>
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
           loro servizi secondo le loro informative.
         </li>
         <li>
-          <strong>Plausible Insights OÜ</strong>: statistiche anonime, server nell&apos;Unione Europea.
+          <strong>Plausible Insights OÜ</strong>: statistiche anonime, server nell&rsquo;Unione Europea.
         </li>
         <li>
           <strong>Google (Gmail)</strong>: gestisce la nostra casella email.
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        Vercel, Google, Meta e TikTok sono società con sede o server negli Stati Uniti o comunque fuori dall&apos;Unione Europea. Il trasferimento
+        Vercel, Google, Meta e TikTok sono società con sede o server negli Stati Uniti o comunque fuori dall&rsquo;Unione Europea. Il trasferimento
         avviene sulla base del Data Privacy Framework UE-USA, per le società che vi aderiscono, e delle clausole contrattuali standard approvate
         dalla Commissione europea.
       </p>

@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: "Scrivici su WhatsApp.", kicker: "Contatti", image: "/media/spot/limitless-da-zero.jpg", imageWide: false });
+  return ogImage({ title: "Scrivi o chiama. Ti risponde Riccardo.", kicker: "Contatti", image: null, imageWide: false });
 }

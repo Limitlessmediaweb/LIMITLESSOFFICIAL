@@ -9,13 +9,13 @@ export type Riga = { t: string; d: string };
 export const AUTOMAZIONI: Riga[] = [
   { t: "Chiamata persa", d: "Chi ti ha chiamato mentre lavoravi riceve subito un messaggio, e tu trovi il numero da richiamare." },
   { t: "Risposte anche quando sei chiuso", d: "Orari, indirizzo, listino, disponibilità: chi scrive la sera riceve già una prima risposta." },
-  { t: "Promemoria dell'appuntamento", d: "Il cliente riceve un messaggio il giorno prima. Meno appuntamenti dimenticati." },
+  { t: "Promemoria dell’appuntamento", d: "Il cliente riceve un messaggio il giorno prima. Meno appuntamenti dimenticati." },
   { t: "Preventivo senza risposta", d: "Dopo qualche giorno il sistema ti ricorda chi non ha risposto, con il messaggio già pronto." },
   { t: "Recensione dopo il lavoro", d: "A lavoro finito il cliente riceve il link per lasciare una recensione." },
   { t: "Il cliente che non torna", d: "Vedi chi manca da un po' e gli scrivi con un messaggio già pronto." },
   { t: "Auguri di compleanno", d: "Un messaggio al momento giusto, anche con un pensiero da ritirare da te." },
   { t: "Scadenze e rinnovi", d: "Controlli periodici, abbonamenti, revisioni: il cliente viene avvisato prima che scadano." },
-  { t: "Riepilogo della giornata", d: "La mattina trovi in un messaggio cosa c'è da fare e chi va richiamato." },
+  { t: "Riepilogo della giornata", d: "La mattina trovi in un messaggio cosa c’è da fare e chi va richiamato." },
 ];
 
 export type GruppoExtra = { titolo: string; voci: Riga[] };
@@ -40,8 +40,8 @@ export const SU_RICHIESTA: GruppoExtra[] = [
   {
     titolo: "Per prenotare, vendere e incassare",
     voci: [
-      { t: "Prenotazioni online", d: "Il cliente sceglie giorno e ora, tu trovi l'agenda già in ordine." },
-      { t: "Preventivi con acconto", d: "Il cliente apre il preventivo, lo accetta e vede come versare l'acconto." },
+      { t: "Prenotazioni online", d: "Il cliente sceglie giorno e ora, tu trovi l’agenda già in ordine." },
+      { t: "Preventivi con acconto", d: "Il cliente apre il preventivo, lo accetta e vede come versare l’acconto." },
       { t: "Negozio online", d: "Catalogo, carrello e ordini, per vendere anche fuori zona." },
     ],
   },
@@ -57,8 +57,8 @@ export const SU_RICHIESTA: GruppoExtra[] = [
     titolo: "Per farti vedere di più",
     voci: [
       { t: "Video per le pubblicità", d: "Versioni diverse dello stesso spot, da provare nelle campagne." },
-      { t: "Tour virtuale", d: "Si gira dentro il locale o l'immobile dal telefono." },
-      { t: "Pagina per una promozione", d: "Una pagina sola per un evento, un lancio o un'offerta." },
+      { t: "Tour virtuale", d: "Si gira dentro il locale o l’immobile dal telefono." },
+      { t: "Pagina per una promozione", d: "Una pagina sola per un evento, un lancio o un’offerta." },
     ],
   },
 ];

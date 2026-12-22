@@ -3,11 +3,11 @@ import { Phone } from "lucide-react";
 import { azienda, telHref } from "@/data/azienda";
 import { cn } from "@/lib/cn";
 
-/** L'invito principale del sito. Ha lo stesso nome ovunque. */
+/** L’invito principale del sito. Ha lo stesso nome ovunque. */
 export function BottoneAnalisi({ className, variant = "accent" }: { className?: string; variant?: "accent" | "ghost" }) {
   return (
     <Link href="/analisi-gratuita" className={cn("btn", variant === "accent" ? "btn-accent" : "btn-ghost", className)}>
-      Chiedi l&apos;analisi gratuita
+      Chiedi l&rsquo;analisi gratuita
     </Link>
   );
 }

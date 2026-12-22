@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Mail, Phone } from "lucide-react";
-import { SplitReveal } from "@/components/motion/SplitReveal";
-import { Configuratore } from "@/components/sections/Configuratore";
-import { T } from "@/components/ui/T";
-import { BadgeConsulenza, ConsulenzaButton } from "@/components/ui/ConsulenzaButton";
-import { SocialIcon, SocialLink } from "@/components/ui/Social";
-import { azienda, telHref } from "@/data/azienda";
+import { Apertura } from "@/components/brand/Apertura";
+import { BottoneAnalisi } from "@/components/brand/Pulsanti";
+import { Sezione, Voce } from "@/components/brand/Sezione";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { SocialLink } from "@/components/ui/Social";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { azienda, telHref } from "@/data/azienda";
+import { PRENOTA_URL } from "@/data/nav";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { PrenotaLink } from "@/components/ui/PrenotaLink";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contatti: siti, video e gestionali a Pavia | LIMITLESS",
@@ -17,75 +16,96 @@ export const metadata: Metadata = pageMetadata({
   path: "/contatti",
 });
 
-const card = "group flex flex-col gap-6 bg-bg p-6 transition-colors hover:bg-bg-raised md:p-8";
-const valore = "mt-2 block break-all text-[1.05rem] font-semibold group-hover:underline xl:text-lg";
-
+/**
+ * L’unica pagina senza la fascia scura dei contatti: qui i contatti sono il corpo.
+ * Niente orari né tempi di risposta finché Riccardo non li conferma (DIAGNOSI G3).
+ */
 export default function ContattiPage() {
+  const nome = azienda.titolare.split(" ")[0];
   return (
     <>
-      <section className="wrap pb-20 pt-32 md:pt-40">
-        <SplitReveal as="h1" immediate className="max-w-[12ch] text-display-xl">
-          Parliamone.
-        </SplitReveal>
-        <p className="mt-6 max-w-[48ch] text-lead text-fg-muted">
-          Il modo più veloce è WhatsApp. Raccontaci cosa fai e cosa non gira: ti diciamo da dove partiremmo, e quanto costa.
-        </p>
-        <BadgeConsulenza className="mt-8" />
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <ConsulenzaButton posizione="contatti_hero" messaggio="Ciao, vengo dalla pagina Contatti del sito e vorrei sapere di più." className="w-full sm:w-auto" />
-          <PrenotaLink className="btn btn-ghost w-full sm:w-auto" />
-        </div>
+      <Apertura
+        largo
+        titolo={
+          <>
+            Scrivi o chiama. <br className="hidden sm:block" />
+            Ti risponde {nome}.
+          </>
+        }
+        attacco={`${azienda.titolare} è il titolare, ed è lui che segue il tuo lavoro. Raccontagli cosa fai e cosa non gira: ti dice da dove partirebbe e quanto costa.`}
+        nota={
+          <>
+            Preferisci fissare un orario?{" "}
+            <a href={PRENOTA_URL} className="link text-fg">
+              Prenota una chiamata
+            </a>
+            .
+          </>
+        }
+      >
+        <a href={telHref} className="w-full font-display text-display leading-none">
+          <span className="sr-only">Chiama il </span>
+          {azienda.telefonoBreve}
+        </a>
+        <BottoneAnalisi />
+        <WhatsAppButton sezione="Contatti" posizione="contatti_apertura" variant="ghost" />
+      </Apertura>
 
-        <div className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          <a href={telHref} className={card}>
-            <Phone size={22} aria-hidden className="text-accent-text" />
-            <span>
-              <span className="mono block text-fg-muted">Telefono e WhatsApp</span>
-              <span className={valore}>{azienda.telefono}</span>
-            </span>
-          </a>
-          <a href={`mailto:${azienda.email}`} className={card}>
-            <Mail size={22} aria-hidden className="text-accent-text" />
-            <span>
-              <span className="mono block text-fg-muted">Email</span>
-              <span className={valore}>{azienda.email}</span>
-            </span>
-          </a>
-          {(["instagram", "tiktok"] as const).map((r) => (
-            <SocialLink key={r} rete={r} posizione="contatti" className={card}>
-              <span className="text-accent-text">
-                <SocialIcon rete={r} size={22} />
-              </span>
-              <span>
-                <span className="mono block text-fg-muted">{r === "instagram" ? "Instagram" : "TikTok"}</span>
-                <span className={valore}>@{azienda[r].handle}</span>
-              </span>
-            </SocialLink>
+      <Sezione id="chi-risponde" titolo="Chi risponde e dove lavoriamo.">
+        <div className="righe">
+          <Voce nome="Chi risponde">
+            <p>
+              <strong className="font-semibold text-fg">{azienda.titolare}</strong>, il titolare. Al telefono e su WhatsApp trovi lui, e resta lui a seguire il
+              lavoro fino alla consegna.
+            </p>
+          </Voce>
+          <Voce nome="Dove lavoriamo">
+            <p>Di persona tra Pavia, Lodi, Piacenza e Milano: veniamo da te quando serve. Online nel resto d&rsquo;Italia.</p>
+          </Voce>
+          <Voce nome="Email">
+            <p>
+              Se preferisci scrivere con calma:
+              <a href={`mailto:${azienda.email}`} className="link block w-fit max-w-full [overflow-wrap:anywhere] text-fg">
+                {azienda.email}
+              </a>
+            </p>
+          </Voce>
+        </div>
+      </Sezione>
+
+      <Sezione id="dati" tono="nebbia" titolo="I dati dell’attività.">
+        <dl className="righe">
+          {[
+            ["Ragione sociale", azienda.ragioneSociale],
+            ["Partita IVA", azienda.piva],
+            ["Sede", `${azienda.sede.comune} (${azienda.sede.provincia})`],
+          ].map(([k, v]) => (
+            <div key={k} className="grid gap-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-6">
+              <dt className="text-fg-muted">{k}</dt>
+              <dd className="font-semibold">{v}</dd>
+            </div>
           ))}
-        </div>
-
-        <dl className="mt-12 grid gap-8 md:grid-cols-3">
-          <div>
-            <dt className="mono text-fg-muted">Dove lavoriamo</dt>
-            <dd className="mt-2 text-lg">{azienda.disponibilita}</dd>
-          </div>
-          <div>
-            <dt className="mono text-fg-muted">Orari di risposta</dt>
-            <dd className="mt-2 text-lg">
-              <T fallback="Ti rispondiamo in giornata">{azienda.orari}</T>
-            </dd>
-          </div>
-          <div>
-            <dt className="mono text-fg-muted">PEC</dt>
-            <dd className="mt-2 text-lg">
-              <a href={`mailto:${azienda.pec}`} className="link-line break-all">
+          <div className="grid gap-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-6">
+            <dt className="text-fg-muted">PEC</dt>
+            <dd>
+              <a href={`mailto:${azienda.pec}`} className="link break-all font-semibold">
                 {azienda.pec}
               </a>
             </dd>
           </div>
         </dl>
-      </section>
-      <Configuratore />
+        <p className="lettura mt-8 text-fg-muted">
+          I lavori li pubblichiamo anche su{" "}
+          <SocialLink rete="instagram" posizione="contatti" className="link text-fg">
+            Instagram<span className="sr-only"> (si apre in una nuova scheda)</span>
+          </SocialLink>{" "}
+          e{" "}
+          <SocialLink rete="tiktok" posizione="contatti" className="link text-fg">
+            TikTok<span className="sr-only"> (si apre in una nuova scheda)</span>
+          </SocialLink>
+          .
+        </p>
+      </Sezione>
       <JsonLd data={breadcrumbJsonLd([{ name: "Contatti", path: "/contatti" }])} />
     </>
   );

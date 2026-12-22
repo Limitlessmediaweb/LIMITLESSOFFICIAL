@@ -5,7 +5,7 @@
  */
 
 export const apertura = {
-  attacco: "Spot, siti e gestionali per chi ha un'attività tra Pavia, Lodi, Piacenza e Milano. Li costruiamo sul tuo lavoro, e parli sempre con chi li fa.",
+  attacco: "Spot, siti e gestionali per chi ha un’attività tra Pavia, Lodi, Piacenza e Milano. Li costruiamo sul tuo lavoro, e parli sempre con chi li fa.",
   foto: {
     src: "/media/home22/botte-telefono.avif",
     w: 900,
@@ -26,7 +26,7 @@ export const cosaFacciamo = [
   {
     nome: "Siti e pagine",
     perche: "Per farti trovare e contattare.",
-    testo: "Chi ti cerca dal telefono capisce cosa fai, vede dove sei e ti chiama con un tocco. Un sito completo, oppure una pagina sola per un prodotto o un'offerta.",
+    testo: "Chi ti cerca dal telefono capisce cosa fai, vede dove sei e ti chiama con un tocco. Un sito completo, oppure una pagina sola per un prodotto o un’offerta.",
     href: "/servizi#sito",
     link: "Come nasce un sito",
   },
@@ -43,7 +43,7 @@ export const cosaFacciamo = [
 export const sitiHome = [
   {
     nome: "Osteria del Borgo",
-    cosa: "Sito per un'osteria",
+    cosa: "Sito per un’osteria",
     src: "/media/siti/osteria-del-borgo-hero.jpg",
     w: 1440,
     h: 900,
@@ -53,7 +53,7 @@ export const sitiHome = [
   },
   {
     nome: "Meccanica Quotazero",
-    cosa: "Sito per un'officina meccanica",
+    cosa: "Sito per un’officina meccanica",
     src: "/media/home22/quotazero.avif",
     w: 1200,
     h: 750,
@@ -101,10 +101,10 @@ export const spotHome = [
 export const comeLavoriamo = [
   {
     nome: "Risponde chi fa il lavoro.",
-    testo: "Scrivi o chiami e trovi Riccardo, che poi segue il tuo lavoro dall'inizio alla fine. Non passi da un commerciale.",
+    testo: "Scrivi o chiami e trovi Riccardo, che poi segue il tuo lavoro dall’inizio alla fine. Non passi da un commerciale.",
   },
   {
-    nome: "Si parte da un'analisi scritta.",
+    nome: "Si parte da un’analisi scritta.",
     testo: "Prima di proporti qualcosa guardiamo come ti vede oggi un cliente. Ricevi una pagina con cosa sistemare, gratis.",
   },
   {
@@ -113,13 +113,13 @@ export const comeLavoriamo = [
   },
   {
     nome: "Ci vediamo di persona.",
-    testo: "Lavoriamo tra Pavia, Lodi, Piacenza e Milano, e veniamo da te quando serve. Con il resto d'Italia lavoriamo online.",
+    testo: "Lavoriamo tra Pavia, Lodi, Piacenza e Milano, e veniamo da te quando serve. Con il resto d’Italia lavoriamo online.",
   },
 ] as const;
 
-/** I tre passi dell'analisi: sono una sequenza vera, quindi hanno il numero. */
+/** I tre passi dell’analisi: sono una sequenza vera, quindi hanno il numero. */
 export const passiAnalisiHome = [
-  { t: "Ci scrivi su WhatsApp", d: "Bastano il nome dell'attività, il comune e il sito o il profilo social, se li hai." },
+  { t: "Ci scrivi su WhatsApp", d: "Bastano il nome dell’attività, il comune e il sito o il profilo social, se li hai." },
   { t: "Ti guardiamo come farebbe un cliente", d: "Ti cerchiamo su Google, apriamo il sito dal telefono, proviamo a contattarti." },
   { t: "Ricevi una pagina", d: "Dentro ci sono i problemi trovati, quanto pesano e da dove partire. Leggila con calma e decidi tu." },
 ] as const;

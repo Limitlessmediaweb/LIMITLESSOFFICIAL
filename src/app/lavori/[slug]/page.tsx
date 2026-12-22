@@ -3,17 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { statSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowRight } from "lucide-react";
-import { SplitReveal } from "@/components/motion/SplitReveal";
-import { Reveal } from "@/components/motion/Reveal";
-import { PhoneFrame } from "@/components/media/PhoneFrame";
-import { BrowserFrame } from "@/components/media/BrowserFrame";
-import { SmartVideo } from "@/components/media/SmartVideo";
-import { LiveLink } from "@/components/ui/LiveLink";
+import { Apertura } from "@/components/brand/Apertura";
+import { ApriSito } from "@/components/brand/ApriSito";
+import { VideoTocco } from "@/components/brand/Figura";
+import { nomeLavoro, settoreInFrase } from "@/components/brand/nomi";
+import { BottoneAnalisi } from "@/components/brand/Pulsanti";
+import { Sezione, Voce } from "@/components/brand/Sezione";
+import { VideoIntero } from "@/components/brand/VideoIntero";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { T } from "@/components/ui/T";
-import { BadgeConsulenza, ConsulenzaButton } from "@/components/ui/ConsulenzaButton";
-import { CropMarks } from "@/components/ui/Viewfinder";
 import { getProgetto, sitoSpot } from "@/data/progetti";
 import { mediaProgetto } from "@/lib/media";
 import { clean } from "@/lib/placeholder";
@@ -45,6 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+/** Scheda di un lavoro: l’idea, il sito (da computer e da telefono), lo spot, il lavoro successivo. */
 export default async function ProgettoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProgetto(slug);
@@ -54,8 +52,9 @@ export default async function ProgettoPage({ params }: { params: Promise<{ slug:
   const idx = sitoSpot.findIndex((x) => x.slug === p.slug);
   const next = sitoSpot[(idx + 1) % sitoSpot.length];
   const nome = clean(p.nome);
-  const heroMedia = m.spot ?? m.sitoMobile;
-  const messaggio = `Ciao, vengo dalla pagina del progetto ${nome} e vorrei qualcosa di simile per la mia attività.`;
+  /** Il nome come lo si legge in pagina (senza tutto maiuscolo). */
+  const titolo = nomeLavoro(p.nome);
+  const idea = (p.idea ?? []).map(clean).filter(Boolean);
 
   const videoJsonLd = m.spot && {
     "@context": "https://schema.org",
@@ -69,129 +68,118 @@ export default async function ProgettoPage({ params }: { params: Promise<{ slug:
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 
+  // computer e telefono alla stessa altezza: al telefono va la quota di larghezza che gli spetta per proporzioni
+  const quotaTelefono =
+    m.sitoDesktop && m.sitoMobile
+      ? m.sitoMobile.width / m.sitoMobile.height / (m.sitoMobile.width / m.sitoMobile.height + m.sitoDesktop.width / m.sitoDesktop.height)
+      : 0;
+
   return (
     <>
-      {/* HERO: lo spot */}
-      <section className="wrap grid items-center gap-10 pb-20 pt-28 md:pt-36 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="order-2 lg:order-1">
-          <p className="mono flex items-center gap-3 text-fg-muted">
-            <Link href="/lavori" className="link-line hover:text-fg">
-              Lavori
-            </Link>
-            <span aria-hidden>/</span>
-            <span>{p.settore}</span>
-          </p>
-          <SplitReveal as="h1" immediate className="mt-5 text-display-xl">
-            {p.nome}
-          </SplitReveal>
-          <p className="mt-6 max-w-[40ch] text-lead text-fg-muted">
-            <T>{p.frase}</T>
-          </p>
-          {p.concept && <span className="tag-concept mt-6">Concept</span>}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ConsulenzaButton posizione={`progetto_${p.slug}_hero`} messaggio={messaggio} />
-            {p.sitoUrl && <LiveLink href={p.sitoUrl} slug={p.slug} nome={nome} />}
-          </div>
-        </div>
-        {heroMedia && (
-          <div className="order-1 mx-auto w-[min(70vw,330px)] lg:order-2">
-            <PhoneFrame screenAspect={m.spot ? "9 / 16" : "390 / 844"}>
-              <SmartVideo
-                src={heroMedia}
-                label={m.spot ? `Spot di ${nome}` : `Sito di ${nome} su smartphone`}
-                description={m.spot ? `Spot verticale di ${nome} per i social.` : `Registrazione del sito di ${nome} su smartphone.`}
-                className="absolute inset-0"
-                priority
-                showAudio={Boolean(m.spot)}
-              />
-            </PhoneFrame>
-          </div>
-        )}
-      </section>
+      <Apertura
+        titolo={titolo}
+        attacco={clean(p.frase)}
+        nota={
+          p.concept
+            ? `Lavoro dimostrativo: ${titolo} è un’attività che abbiamo inventato noi. Il sito e lo spot li abbiamo fatti noi.`
+            : undefined
+        }
+      >
+        <BottoneAnalisi />
+        {p.sitoUrl && <ApriSito href={p.sitoUrl} slug={p.slug} nome={titolo} aspetto="pulsante" />}
+      </Apertura>
 
-      {/* L'IDEA IN 3 RIGHE */}
-      {p.idea && (
-        <section aria-labelledby="idea-title" className="border-y border-line bg-bg-raised">
-          <div className="wrap py-20 md:py-32">
-            <h2 id="idea-title" className="text-title">
-              L&apos;idea
-            </h2>
-            <Reveal as="ol" stagger={0.12} className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
-              {p.idea.map((riga, i) => (
-                <li key={i} className="border-t border-line-strong pt-5">
-                  <span className="mono text-accent-text">0{i + 1}</span>
-                  <p className="mt-3 text-[clamp(1.35rem,1rem+1vw,1.9rem)] font-medium leading-snug">
-                    <T>{riga}</T>
-                  </p>
-                </li>
-              ))}
-            </Reveal>
-          </div>
-        </section>
+      {idea.length > 0 && (
+        <Sezione id="idea" titolo="L’idea.">
+          <ul className="righe">
+            {idea.map((riga) => (
+              <li key={riga} className="font-display text-voce">
+                {riga}
+              </li>
+            ))}
+          </ul>
+        </Sezione>
       )}
 
-      {/* IL SITO */}
       {(m.sitoDesktop || m.sitoMobile) && (
-        <section aria-labelledby="sito-title" className="wrap py-20 md:py-32">
-          <SplitReveal id="sito-title" className="max-w-[16ch] text-title">
-            Il sito, su telefono e computer.
-          </SplitReveal>
-          <div className="mt-12 flex flex-col items-center gap-10 lg:flex-row lg:items-end lg:gap-12">
-            {m.sitoMobile && (
-              <div className="w-[min(62vw,260px)] shrink-0">
-                <PhoneFrame screenAspect="390 / 844">
-                  <SmartVideo src={m.sitoMobile} label={`Sito di ${nome} su smartphone`} description={`Scroll del sito di ${nome} su smartphone.`} className="absolute inset-0" />
-                </PhoneFrame>
-              </div>
+        <Sezione
+          id="sito"
+          tono="nebbia"
+          larga
+          titolo={m.sitoDesktop && m.sitoMobile ? "Il sito, da computer e da telefono." : "Il sito."}
+          intro="Due registrazioni dello schermo, mentre si scorre la pagina. Partono quando le tocchi."
+        >
+          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-6" style={{ "--quota": quotaTelefono } as React.CSSProperties}>
+            {m.sitoDesktop && (
+              <VideoTocco
+                formato="16/10"
+                className="min-w-0 lg:flex-1"
+                src={m.sitoDesktop.mp4}
+                poster={m.sitoDesktop.poster ?? ""}
+                descrizione={`Il sito di ${titolo} visto da computer, mentre si scorre la pagina`}
+                didascalia="Da computer."
+              />
             )}
-            {m.sitoDesktop && p.sitoUrl && (
-              <div className="relative w-full min-w-0 flex-1">
-                <BrowserFrame url={p.sitoUrl} aspect="1440 / 900">
-                  <SmartVideo src={m.sitoDesktop} label={`Sito di ${nome} su desktop`} description={`Scroll del sito di ${nome} su desktop.`} className="absolute inset-0" />
-                </BrowserFrame>
-                <CropMarks inset={-12} />
-              </div>
+            {m.sitoMobile && (
+              <VideoIntero
+                className={m.sitoDesktop ? "w-full max-w-[17.5rem] lg:max-w-none lg:shrink-0 lg:basis-[calc((100%-1.5rem)*var(--quota))]" : "w-full max-w-[17.5rem]"}
+                src={m.sitoMobile.mp4Mobile ?? m.sitoMobile.mp4}
+                poster={m.sitoMobile.poster ?? undefined}
+                w={m.sitoMobile.width}
+                h={m.sitoMobile.height}
+                descrizione={`Il sito di ${titolo} visto da telefono, mentre si scorre la pagina`}
+                didascalia="Da telefono."
+              />
             )}
           </div>
           {p.sitoUrl && (
-            <div className="mt-10">
-              <LiveLink href={p.sitoUrl} slug={p.slug} nome={nome} />
-            </div>
+            <p className="lettura mt-12 text-fg-muted">
+              Il sito è online e lo puoi provare dal tuo telefono. <ApriSito href={p.sitoUrl} slug={p.slug} nome={titolo} />.
+            </p>
           )}
-        </section>
+        </Sezione>
       )}
 
-      {/* CTA */}
-      <section aria-labelledby="cta-progetto" className="border-t border-line">
-        <div className="wrap py-24 md:py-36">
-          <SplitReveal id="cta-progetto" className="max-w-[16ch] text-display">
-            Vuoi qualcosa così per la tua attività?
-          </SplitReveal>
-          <div className="mt-10">
-            <BadgeConsulenza className="mb-5" />
-            <ConsulenzaButton posizione={`progetto_${p.slug}_cta`} messaggio={messaggio} />
-          </div>
-        </div>
-      </section>
-
-      {/* PROSSIMO */}
-      {next && next.slug !== p.slug && (
-        <Link
-          href={`/lavori/${next.slug}`}
-          className="group block border-t border-line"
-          aria-label={`Progetto successivo: ${clean(next.nome)}`}
+      {m.spot && (
+        <Sezione
+          id="spot"
+          titolo="Lo spot."
+          intro="È verticale, nel formato di Instagram, TikTok e WhatsApp, e racconta la stessa attività del sito."
         >
-          <div className="wrap flex items-end justify-between gap-6 py-14 md:py-20">
-            <div>
-              <p className="mono text-fg-muted">Progetto successivo</p>
-              <p className="mt-3 font-display text-[clamp(2.8rem,1rem+7vw,8rem)] font-extrabold leading-[0.88] transition-colors group-hover:text-accent-text">
-                {next.nome}
-              </p>
-            </div>
-            <ArrowRight className="mb-3 size-10 shrink-0 transition-transform duration-500 group-hover:translate-x-2 md:size-16" aria-hidden />
-          </div>
-        </Link>
+          <VideoTocco
+            className="max-w-[24rem]"
+            src={m.spot.mp4}
+            poster={m.spot.poster ?? ""}
+            descrizione={`Lo spot di ${titolo}, ${settoreInFrase(p.settore)}`}
+            didascalia={`Spot dimostrativo per ${titolo}.`}
+          />
+        </Sezione>
       )}
+
+      <Sezione id="altri-lavori" tono={m.spot ? "nebbia" : "bianco"} titolo="Altri lavori.">
+        <div className="righe">
+          {next && next.slug !== p.slug && (
+            <Voce nome="Il lavoro successivo">
+              <p>
+                <Link href={`/lavori/${next.slug}`} className="link font-semibold text-fg">
+                  {nomeLavoro(next.nome)}
+                </Link>
+                <span className="block">Sito e spot, {settoreInFrase(next.settore)}.</span>
+              </p>
+            </Voce>
+          )}
+          <Voce nome="Tutti i lavori">
+            <p>
+              Siti, spot e video di immobili, in una pagina sola.{" "}
+              <Link href="/lavori" className="link text-fg">
+                Torna ai lavori
+              </Link>
+              .
+            </p>
+          </Voce>
+        </div>
+      </Sezione>
+
       {videoJsonLd && <JsonLd data={videoJsonLd} />}
       <JsonLd data={breadcrumbJsonLd([{ name: "Lavori", path: "/lavori" }, { name: nome, path: `/lavori/${p.slug}` }])} />
     </>

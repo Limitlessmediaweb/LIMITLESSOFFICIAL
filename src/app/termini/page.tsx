@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 export default function TerminiPage() {
   return (
     <>
-    <LegalPage title="Termini d'uso" updated="6 dicembre 2026">
+    <LegalPage title="Termini d’uso" updated="6 dicembre 2026">
       <h2>1. Chi siamo</h2>
       <p>
         Questo sito è gestito da <strong>{azienda.ragioneSociale}</strong>, P.IVA {azienda.piva}, con sede a {azienda.sede.comune} (
@@ -43,15 +43,15 @@ export default function TerminiPage() {
       <h2>4. Preventivi e prezzi</h2>
       <p>
         I prezzi indicati sul sito sono prezzi di partenza («da»): il prezzo preciso dipende da cosa serve. Prezzo, cosa è incluso e i tempi sono definiti nel preventivo che ti mandiamo dopo la
-        consulenza gratuita e diventano validi solo dopo la tua conferma scritta e il pagamento dell&apos;acconto del 50%; il saldo si paga alla
+        consulenza gratuita e diventano validi solo dopo la tua conferma scritta e il pagamento dell&rsquo;acconto del 50%; il saldo si paga alla
         consegna. Ogni lavoro comprende 2 revisioni. La manutenzione del sito parte da 19 €/mese e si definisce nel preventivo.
       </p>
 
       <h2>5. LIMITLESS HUB: prova e abbonamento</h2>
       <p>
         Il gestionale LIMITLESS HUB si può provare per 30 giorni a un prezzo convenzionato, che ti diciamo prima di iniziare. Se dopo la prova confermi,
-        quanto pagato per la prova viene scalato dai canoni successivi; se non confermi, non devi nient&apos;altro e ricevi i tuoi dati in formato Excel.
-        Se continui, l&apos;abbonamento dura almeno {HUB_MINIMO_MESI} mesi e poi prosegue mese per mese: puoi disdirlo scrivendoci almeno{" "}
+        quanto pagato per la prova viene scalato dai canoni successivi; se non confermi, non devi nient&rsquo;altro e ricevi i tuoi dati in formato Excel.
+        Se continui, l&rsquo;abbonamento dura almeno {HUB_MINIMO_MESI} mesi e poi prosegue mese per mese: puoi disdirlo scrivendoci almeno{" "}
         {HUB_DISDETTA_GIORNI} giorni prima della scadenza del mese. Il canone e il pacchetto sono indicati nel preventivo.
       </p>
 
@@ -64,7 +64,7 @@ export default function TerminiPage() {
       <h2>7. Responsabilità</h2>
       <p>
         Facciamo il possibile perché le informazioni del sito siano corrette e aggiornate, ma non possiamo garantire che siano sempre complete o prive
-        di errori. Nei limiti consentiti dalla legge, LIMITLESS non risponde di danni derivanti dall&apos;uso del sito o dall&apos;impossibilità di
+        di errori. Nei limiti consentiti dalla legge, LIMITLESS non risponde di danni derivanti dall&rsquo;uso del sito o dall&rsquo;impossibilità di
         usarlo.
       </p>
 
@@ -77,7 +77,7 @@ export default function TerminiPage() {
         <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a>.
       </p>
     </LegalPage>
-    <JsonLd data={breadcrumbJsonLd([{ name: "Termini d'uso", path: "/termini" }])} />
+    <JsonLd data={breadcrumbJsonLd([{ name: "Termini d’uso", path: "/termini" }])} />
     </>
   );
 }

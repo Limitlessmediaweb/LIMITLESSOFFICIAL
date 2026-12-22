@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * Marchio LIMITLESS: un'inquadratura aperta (due angoli che non si chiudono) con il punto lime.
+ * Marchio LIMITLESS: un’inquadratura aperta (due angoli che non si chiudono) con il punto lime.
  * Il punto ha un filo scuro attorno: così si legge anche su fondo bianco.
  */
 export function LogoMark({ className }: { className?: string }) {
@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-/** Marchio e scritta. La scritta è nel carattere dei testi, spaziata: è l'unico maiuscolo del sito. */
+/** Marchio e scritta. La scritta è nel carattere dei testi, spaziata: è l’unico maiuscolo del sito. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 font-sans text-[1.0625rem] font-semibold leading-none tracking-[0.16em]", className)}>
