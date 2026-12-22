@@ -45,3 +45,5 @@ next-env.d.ts
 /.cache
 /materiali/**/*.mp4
 /materiali/**/*.mov
+
+next-start.log

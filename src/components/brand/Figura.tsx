@@ -1,4 +1,14 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { cn } from "@/lib/cn";
+import { VideoPigro } from "./VideoPigro";
+
+/** Se accanto a un JPG c'è la sua versione AVIF (più leggera), usa quella. Si decide una volta, alla build. */
+export function leggera(src: string) {
+  if (!src.endsWith(".jpg")) return src;
+  const avif = src.replace(/\.jpg$/, ".avif");
+  return existsSync(join(process.cwd(), "public", avif)) ? avif : src;
+}
 
 /** 16/10 e 4/5 sono i formati delle file di lavori; 9/16 serve solo ai video verticali mostrati interi, da soli. */
 const RAPPORTO = { "16/10": "16 / 10", "4/5": "4 / 5", "9/16": "9 / 16" } as const;
@@ -41,7 +51,7 @@ export function Figura({
       <div className={cn(inquadrata && "inquadratura")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={src}
+          src={leggera(src)}
           srcSet={srcSet}
           sizes={sizes}
           alt={alt}
@@ -60,7 +70,7 @@ export function Figura({
   );
 }
 
-/** Video di un lavoro: non parte da solo, ha i comandi del telefono e si può fermare. */
+/** Video di un lavoro: non parte da solo. Finché non lo tocchi è un'immagine; poi ha i comandi del telefono. */
 export function VideoTocco({
   src,
   poster,
@@ -79,17 +89,7 @@ export function VideoTocco({
 }) {
   return (
     <figure className={className}>
-      <video
-        controls
-        playsInline
-        preload="none"
-        poster={poster}
-        aria-label={descrizione}
-        className="block w-full bg-inchiostro object-cover"
-        style={{ aspectRatio: RAPPORTO[formato] }}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+      <VideoPigro src={src} poster={leggera(poster)} descrizione={descrizione} rapporto={RAPPORTO[formato]} />
       {didascalia && <figcaption className="mt-3 text-sm text-fg-muted">{didascalia}</figcaption>}
     </figure>
   );

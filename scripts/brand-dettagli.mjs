@@ -1,0 +1,22 @@
+// Scatti di dettaglio: menu del telefono aperto, video prima e dopo il tocco. Uso: node scripts/brand-dettagli.mjs <base> <cartella>
+import { chromium } from "playwright";
+import { join } from "node:path";
+const [BASE, OUT] = process.argv.slice(2);
+const b = await chromium.launch();
+const m = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const p = await m.newPage();
+await p.goto(BASE + "/servizi", { waitUntil: "networkidle" });
+await p.getByRole("button", { name: "Menu" }).click();
+await p.waitForTimeout(300);
+await p.screenshot({ path: join(OUT, "dettaglio-menu-390.png") });
+const d = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const q = await d.newPage();
+await q.goto(BASE + "/lavori#spot", { waitUntil: "networkidle" });
+await q.waitForTimeout(800);
+await q.screenshot({ path: join(OUT, "dettaglio-video-1440.png") });
+const btn = q.getByRole("button", { name: /Guarda il video/ }).first();
+await btn.scrollIntoViewIfNeeded();
+await btn.click();
+await q.waitForTimeout(1500);
+console.log("video dopo il tocco:", await q.locator("video").count(), "in pausa:", await q.locator("video").first().evaluate((v) => v.paused));
+await b.close();

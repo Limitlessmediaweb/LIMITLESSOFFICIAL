@@ -4,19 +4,19 @@
  * aggiorna qui la sua data: Google si fida dei lastmod solo se non sono tutti uguali.
  */
 export const LASTMOD: Record<string, string> = {
-  "/": "2026-12-17",
-  "/lavori": "2026-12-17",
-  "/servizi": "2026-12-17",
-  "/analisi-gratuita": "2026-12-15",
-  "/hub": "2026-12-21",
-  "/impianti": "2026-12-21",
+  "/": "2026-12-22",
+  "/lavori": "2026-12-22",
+  "/servizi": "2026-12-22",
+  "/analisi-gratuita": "2026-12-22",
+  "/hub": "2026-12-22",
+  "/impianti": "2026-12-22",
   "/reparto": "2026-11-18",
-  "/contatti": "2026-12-17",
-  "/privacy": "2026-12-15",
+  "/contatti": "2026-12-22",
+  "/privacy": "2026-12-22",
   "/termini": "2026-12-06",
-  "/lavori/*": "2026-11-13",
-  "/settori/siti-web-attivita-locali-pavia": "2026-12-17",
-  "/settori/video-cantine-oltrepo-pavese": "2026-12-17",
+  "/lavori/*": "2026-12-22",
+  "/settori/siti-web-attivita-locali-pavia": "2026-12-22",
+  "/settori/video-cantine-oltrepo-pavese": "2026-12-22",
 };
 
 /** lastmod di un percorso: data esatta, poi quella della sezione (/lavori/*), altrimenti nessuna. */

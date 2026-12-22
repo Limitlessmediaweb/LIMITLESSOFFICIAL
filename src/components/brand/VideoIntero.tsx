@@ -1,3 +1,6 @@
+import { leggera } from "./Figura";
+import { VideoPigro } from "./VideoPigro";
+
 /**
  * Video mostrato con le sue proporzioni, senza ritagli e senza cornici finte
  * (la registrazione di un sito dal telefono, i video orizzontali di immobili).
@@ -23,19 +26,7 @@ export function VideoIntero({
 }) {
   return (
     <figure className={className}>
-      <video
-        controls
-        playsInline
-        preload="none"
-        poster={poster}
-        width={w}
-        height={h}
-        aria-label={descrizione}
-        className="block h-auto w-full bg-inchiostro"
-        style={{ aspectRatio: `${w} / ${h}` }}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+      <VideoPigro src={src} poster={poster ? leggera(poster) : ""} descrizione={descrizione} rapporto={`${w} / ${h}`} intero />
       {didascalia && <figcaption className="mt-3 text-sm text-fg-muted">{didascalia}</figcaption>}
     </figure>
   );

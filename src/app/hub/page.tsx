@@ -73,7 +73,8 @@ export default function HubPage() {
             poster={hubSpot.poster ?? "/media/hub/hub-il-foglio.jpg"}
             descrizione={hubApertura.spot.descrizione}
             didascalia={hubApertura.spot.didascalia}
-            className="max-w-[20rem] [&_video]:aspect-[9/16]!"
+            formato="9/16"
+            className="max-w-[20rem]"
           />
         }
       >

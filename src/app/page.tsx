@@ -41,6 +41,8 @@ export default function Home() {
             formato="4/5"
             inquadrata
             subito
+            srcSet="/media/home22/botte-telefono-640.avif 640w, /media/home22/botte-telefono.avif 900w"
+            sizes="(min-width: 1024px) 400px, 100vw"
             didascalia={apertura.foto.didascalia}
           />
         }

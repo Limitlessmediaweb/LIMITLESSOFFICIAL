@@ -62,7 +62,8 @@ export default function ImpiantiPage() {
             poster={impiantiDemo.poster ?? "/media/impianti/planning-demo.jpg"}
             descrizione={impiantiApertura.demo.descrizione}
             didascalia={impiantiApertura.demo.didascalia}
-            className="max-w-[20rem] [&_video]:aspect-[9/16]!"
+            formato="9/16"
+            className="max-w-[20rem]"
           />
         }
       >
