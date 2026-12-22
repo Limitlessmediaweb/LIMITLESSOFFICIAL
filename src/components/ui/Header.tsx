@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -23,10 +22,12 @@ export function Header() {
   const ref = useRef<HTMLElement>(null);
 
   // sfondo pieno appena si inizia a scorrere
-  useGSAP(() => {
-    const st = ScrollTrigger.create({ start: 48, end: "max", toggleClass: { targets: ref.current!, className: "is-scrolled" } });
-    return () => st.kill();
-  });
+  useEffect(() => {
+    const aggiorna = () => ref.current?.classList.toggle("is-scrolled", window.scrollY >= 48);
+    aggiorna();
+    window.addEventListener("scroll", aggiorna, { passive: true });
+    return () => window.removeEventListener("scroll", aggiorna);
+  }, []);
 
   // con il menu aperto il resto della pagina è inerte: il focus resta nel menu
   useEffect(() => {
@@ -66,7 +67,8 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle className="grid size-11 place-items-center border border-line bg-bg/60 backdrop-blur hover:border-line-strong" />
-          <WhatsAppButton sezione="menu in alto" posizione="header" label="WhatsApp" className="hidden min-h-11 px-4 text-[0.95rem] lg:inline-flex" />
+          {/* in home il pulsante pieno è uno solo, quello dell'analisi: qui WhatsApp resta col bordo */}
+          <WhatsAppButton sezione="menu in alto" posizione="header" label="WhatsApp" variant={path === "/" ? "ghost" : "accent"} className="hidden min-h-11 px-4 text-[0.95rem] lg:inline-flex" />
           <button
             type="button"
             className="grid size-11 place-items-center border border-line bg-bg/60 backdrop-blur lg:hidden"

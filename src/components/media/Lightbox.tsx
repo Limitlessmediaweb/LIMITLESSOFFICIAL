@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { MediaSource } from "@/lib/media";
-import { getLenis } from "@/components/motion/SmoothScroll";
+import { getLenis } from "@/components/motion/lenis-istanza";
 
 export type LightboxItem = {
   id: string;

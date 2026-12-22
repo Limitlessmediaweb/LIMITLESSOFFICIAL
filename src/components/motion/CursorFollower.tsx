@@ -1,20 +1,25 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, MQ, useGSAP } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Etichetta che segue il puntatore: diventa "▶ Guarda" sopra i video ([data-cursor="video"]).
  * Il cursore di sistema resta visibile (accessibilità): questo è solo un indicatore.
- * Solo puntatore fine e senza reduced motion.
+ * Solo puntatore fine e senza reduced motion; in home (22/12) non serve e non si scarica.
  */
 export function CursorFollower() {
   const ref = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    const el = ref.current!;
-    const mm = gsap.matchMedia();
-    mm.add(`${MQ.finePointer} and ${MQ.motion}`, () => {
+  const home = usePathname() === "/";
+
+  useEffect(() => {
+    if (home || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    let vivo = true;
+    let pulisci = () => {};
+    import("@/lib/gsap").then(({ gsap }) => {
+      const el = ref.current;
+      if (!vivo || !el) return;
       const xTo = gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" });
       const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" });
       let shown = false;
@@ -30,9 +35,16 @@ export function CursorFollower() {
         }
       };
       window.addEventListener("pointermove", move);
-      return () => window.removeEventListener("pointermove", move);
+      pulisci = () => {
+        window.removeEventListener("pointermove", move);
+        gsap.set(el, { opacity: 0 });
+      };
     });
-  });
+    return () => {
+      vivo = false;
+      pulisci();
+    };
+  }, [home]);
 
   return (
     <div

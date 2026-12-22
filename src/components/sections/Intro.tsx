@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import type { MediaSource } from "@/lib/media";
-import { getLenis } from "@/components/motion/SmoothScroll";
+import { getLenis } from "@/components/motion/lenis-istanza";
 
 export const INTRO_KEY = "ls-intro";
 export const INTRO_DONE = "intro:done";
