@@ -1,29 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter_Tight } from "next/font/google";
-import localFont from "next/font/local";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
-import { MobileWhatsAppBar } from "@/components/ui/MobileWhatsAppBar";
+import { BarraTelefono } from "@/components/ui/BarraTelefono";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { themeScript } from "@/components/ui/ThemeToggle";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { ScrollProgress } from "@/components/motion/ScrollProgress";
-import { CursorFollower } from "@/components/motion/CursorFollower";
-import { PageTransition } from "@/components/motion/PageTransition";
 import { ALLOW_INDEXING, SITE_URL, organizationJsonLd } from "@/lib/seo";
 
-// Display: Archivo Condensed ExtraBold, file statico ridotto al set latino (19 KB invece degli 88 del variabile)
-const archivo = localFont({
-  src: "../assets/fonts/ArchivoCondensed-ExtraBold-latin.woff2",
-  weight: "700 800",
-  style: "normal",
-  variable: "--font-archivo",
-  display: "swap",
-  fallback: ["Arial Narrow", "sans-serif"],
-});
-const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap", preload: false });
+// Due caratteri (BRAND.md 3.3): Newsreader per i titoli, Instrument Sans per tutto il resto.
+const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-newsreader", display: "swap" });
+const instrument = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,23 +23,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark light",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="it"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${archivo.variable} ${interTight.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="it" className={`${newsreader.variable} ${instrument.variable}`}>
       <body>
         <a
           href="#contenuto"
@@ -60,18 +39,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Salta al contenuto
         </a>
-        <SmoothScroll />
-        <ScrollProgress />
         <Header />
-        <PageTransition>
-          <main id="contenuto" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-        </PageTransition>
-        <MobileWhatsAppBar />
-        <CursorFollower />
-        <div className="grain" aria-hidden />
+        <main id="contenuto" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+        <BarraTelefono />
         <JsonLd data={organizationJsonLd()} />
         {plausibleDomain && (
           <>

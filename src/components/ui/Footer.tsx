@@ -1,80 +1,145 @@
 import Link from "next/link";
-import { azienda, rigaLegale, telHref } from "@/data/azienda";
-import { NAV, PAGINE, PORTFOLIO_URL } from "@/data/nav";
+import { azienda, telHref } from "@/data/azienda";
+import { NAV, PAGINE, PRENOTA_URL } from "@/data/nav";
+import { BottoneAnalisi } from "@/components/brand/Pulsanti";
 import { Logo } from "./Logo";
-import { NavLink } from "./NavLink";
-import { SocialIcons } from "./Social";
+import { SocialLink } from "./Social";
+import { SoloFuoriDa } from "./SoloFuoriDa";
 import { WhatsAppButton } from "./WhatsAppButton";
+
+/** Fascia dei contatti: chiude ogni pagina. È l'unico punto, con il piè di pagina, in cui il fondo è Inchiostro. */
+function FasciaContatti() {
+  return (
+    <section aria-labelledby="fascia-contatti-t" className="border-b border-line">
+      <div className="wrap sezione">
+        <div className="schema">
+          <div>
+            <span aria-hidden className="mb-6 block h-0.5 w-12 bg-lime" />
+            <h2 id="fascia-contatti-t" className="text-title">
+              Scrivi o chiama. <br />
+              Ti risponde {azienda.titolare.split(" ")[0]}.
+            </h2>
+          </div>
+          <div>
+            <p className="lettura text-lead text-fg-muted">
+              {azienda.titolare} è il titolare, ed è lui che segue il tuo lavoro. Se preferisci partire da qualcosa di scritto, chiedi l&apos;analisi gratuita:
+              guardiamo come ti vede oggi un cliente e ti mandiamo una pagina con cosa sistemare.
+            </p>
+            <p className="mt-8">
+              <a href={telHref} className="font-display text-display leading-none">
+                <span className="sr-only">Chiama il </span>
+                {azienda.telefonoBreve}
+              </a>
+            </p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+              <BottoneAnalisi />
+              <WhatsAppButton sezione="contatti" posizione="fascia_contatti" variant="ghost" />
+            </div>
+            <p className="mt-6 text-sm text-fg-muted">
+              Preferisci fissare un orario?{" "}
+              <a href={PRENOTA_URL} className="link text-fg">
+                Prenota una chiamata
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line pb-28 pt-16 lg:pb-10">
-      <div className="wrap grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
-        <div className="flex flex-col gap-6">
-          <Logo className="text-3xl" />
-          <p className="max-w-[34ch] text-fg-muted">
-            Lavorare meglio. Farsi vedere meglio. Siti web, video e spot, automazioni, gestionale HUB e software su misura.
+    <footer className="scuro pb-14 lg:pb-0">
+      <SoloFuoriDa pagine={["/contatti"]}>
+        <FasciaContatti />
+      </SoloFuoriDa>
+
+      <div className="wrap grid gap-12 py-[4.5rem] sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-6">
+        <div className="lg:col-span-3">
+          <Logo />
+          <p className="mt-6 max-w-[34ch] text-sm text-fg-muted">
+            Spot, siti e gestionali per chi ha un&apos;attività tra Pavia, Lodi, Piacenza e Milano. Di persona in zona, online nel resto d&apos;Italia.
           </p>
-          <WhatsAppButton sezione="piè di pagina" posizione="footer" variant="ghost" className="self-start" />
         </div>
 
-        <div>
-          <h2 className="mono mb-4 font-sans text-fg-faint">Pagine</h2>
-          <ul className="flex flex-col gap-2">
-            <li>
-              <Link href="/" className="link-line">Home</Link>
-            </li>
-            {[...NAV, ...PAGINE].map((n) => (
+        <nav aria-label="Pagine" className="lg:col-span-2 lg:col-start-5">
+          <h2 className="font-sans text-sm font-semibold">Pagine</h2>
+          <ul className="mt-4 flex flex-col gap-3 text-sm">
+            {[...NAV, { href: "/contatti", label: "Contatti" }].map((n) => (
               <li key={n.href}>
-                <NavLink href={n.href} className="link-line">{n.label}</NavLink>
+                <Link href={n.href} className="link">
+                  {n.label}
+                </Link>
               </li>
             ))}
-            <li>
-              <a href={PORTFOLIO_URL} target="_blank" rel="noopener" className="link-line">
-                Portfolio completo<span className="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
-            </li>
           </ul>
-        </div>
-
-        <div>
-          <h2 className="mono mb-4 font-sans text-fg-faint">Contatti</h2>
-          <ul className="flex flex-col gap-2">
-            <li>
-              <a className="link-line" href={`mailto:${azienda.email}`}>
-                <span className="sr-only">Email: </span>
-                <span className="break-all">{azienda.email}</span>
-              </a>
-            </li>
-            <li>
-              <a className="link-line" href={`mailto:${azienda.pec}`}>
-                <span className="text-fg-muted">PEC </span>
-                <span className="break-all">{azienda.pec}</span>
-              </a>
-            </li>
-            <li>
-              <a className="link-line" href={telHref}>
-                <span className="text-fg-muted">Tel. e WhatsApp </span>
-                {azienda.telefono}
-              </a>
-            </li>
-          </ul>
-          <SocialIcons posizione="footer" className="mt-5" />
-        </div>
-      </div>
-
-      <div className="wrap mt-16 flex flex-col gap-4 border-t border-line pt-6 text-sm text-fg-muted lg:flex-row lg:items-start lg:justify-between">
-        <p>
-          © {year} {rigaLegale}
-        </p>
-        <nav aria-label="Note legali" className="flex shrink-0 gap-5">
-          <Link href="/privacy" className="link-line">Privacy</Link>
-          <Link href="/termini" className="link-line">Termini</Link>
-          <Link href="/privacy#cookie" className="link-line">Cookie</Link>
         </nav>
+
+        <nav aria-label="Per il tuo settore" className="lg:col-span-3">
+          <h2 className="font-sans text-sm font-semibold">Per il tuo settore</h2>
+          <ul className="mt-4 flex flex-col gap-3 text-sm">
+            {PAGINE.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="link">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-3">
+          <h2 className="font-sans text-sm font-semibold">Contatti</h2>
+          <ul className="mt-4 flex flex-col gap-3 text-sm">
+            <li>
+              <a href={telHref} className="link">
+                Telefono e WhatsApp {azienda.telefonoBreve}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${azienda.email}`} className="link break-all">
+                {azienda.email}
+              </a>
+            </li>
+            <li>
+              <SocialLink rete="instagram" posizione="footer" className="link">
+                Instagram
+              </SocialLink>
+            </li>
+            <li>
+              <SocialLink rete="tiktok" posizione="footer" className="link">
+                TikTok
+              </SocialLink>
+            </li>
+          </ul>
+        </div>
       </div>
-      <p className="wrap mt-3 text-sm text-fg-faint">I lavori &ldquo;Concept&rdquo; sono progetti creati da LIMITLESS a scopo dimostrativo.</p>
+
+      <div className="wrap">
+        <div className="flex flex-col gap-4 border-t border-line py-8 text-sm text-fg-muted lg:flex-row lg:items-start lg:justify-between">
+          <p className="max-w-[62ch]">
+            © {year} {azienda.ragioneSociale}. Partita IVA {azienda.piva}. Sede a {azienda.sede.comune} ({azienda.sede.provincia}). PEC{" "}
+            <a href={`mailto:${azienda.pec}`} className="link break-all">
+              {azienda.pec}
+            </a>
+            .
+          </p>
+          <nav aria-label="Note legali" className="flex shrink-0 gap-6">
+            <Link href="/privacy" className="link">
+              Privacy
+            </Link>
+            <Link href="/termini" className="link">
+              Termini
+            </Link>
+            <Link href="/privacy#cookie" className="link">
+              Cookie
+            </Link>
+          </nav>
+        </div>
+      </div>
     </footer>
   );
 }

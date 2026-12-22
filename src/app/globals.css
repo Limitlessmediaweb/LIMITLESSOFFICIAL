@@ -1,48 +1,56 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────────────────────
-   LIMITLESS · "La sala di proiezione"
-   Token di colore come variabili CSS: il tema scuro è il default,
-   il chiaro si attiva con [data-theme="light"] (vedi ThemeScript).
-   Forme: tutto ad angoli vivi (radius 0). Unica eccezione documentata:
-   la cornice dello smartphone, che imita un dispositivo reale.
+   LIMITLESS · «A fuoco» (22/12/2026)
+   Regole complete in BRAND.md. In breve:
+   - cinque tinte: Bianco, Nebbia, Inchiostro, Grafite, Linea, più il Lime del logo
+   - il Lime è un punto o una riga sottile, solo su fondo scuro (e nel logo)
+   - due caratteri: Newsreader per i titoli, Instrument Sans per tutto il resto
+   - distanze dalla scala 4 · 8 · 16 · 24 · 32 · 48 · 72 · 112
+   - scorrendo non si muove niente
    ─────────────────────────────────────────────────────────────── */
 
 :root {
-  --bg: #0a0a0a;
-  --bg-raised: #131312;
-  --bg-sunken: #070707;
-  --fg: #f2f0ea;
-  --fg-muted: #a39f95;
-  --fg-faint: #8f8a80;
-  --line: rgb(242 240 234 / 0.14);
-  --line-strong: rgb(242 240 234 / 0.32);
-  --accent: #e8ff3a;
-  --accent-ink: #0a0a0a;
-  /* accento usato come colore del testo: su sfondo scuro è il lime stesso */
-  --accent-text: #e8ff3a;
-  --scrim: rgb(10 10 10 / 0.72);
-  --frame: #1b1b1a;
-  --rec: #ff3b30;
-  color-scheme: dark;
+  --bianco: #ffffff;
+  --nebbia: #f0f2ef;
+  --inchiostro: #111512;
+  --grafite: #4b514d;
+  --linea: #d5d9d5;
+  --lime: #e8ff3a;
+
+  /* nomi storici, usati dalle pagine: puntano alle tinte nuove */
+  --bg: var(--bianco);
+  --bg-raised: var(--nebbia);
+  --bg-sunken: var(--nebbia);
+  --fg: var(--inchiostro);
+  --fg-muted: var(--grafite);
+  --fg-faint: var(--grafite);
+  --line: var(--linea);
+  --line-strong: var(--inchiostro);
+  /* l'«accento» dei comandi è l'Inchiostro: il lime non fa mai da fondo */
+  --accent: var(--inchiostro);
+  --accent-ink: var(--bianco);
+  --accent-text: var(--inchiostro);
+  --scrim: rgb(17 21 18 / 0.6);
+  --frame: var(--inchiostro);
+  --rec: #b3261e;
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  --bg: #f2f0ea;
-  --bg-raised: #e8e5dd;
-  --bg-sunken: #dedad1;
-  --fg: #0e0e0d;
-  --fg-muted: #57534b;
-  --fg-faint: #5f5a52;
-  --line: rgb(14 14 13 / 0.14);
-  --line-strong: rgb(14 14 13 / 0.34);
-  --accent: #e8ff3a;
-  --accent-ink: #0a0a0a;
-  /* il lime su chiaro non ha contrasto: per il testo si usa un verde oliva */
-  --accent-text: #4d5a00;
-  --scrim: rgb(10 10 10 / 0.6);
-  --frame: #1b1b1a;
-  color-scheme: light;
+/* Fascia Inchiostro (contatti, piè di pagina): le stesse classi, a tinte invertite */
+.scuro {
+  --bg: var(--inchiostro);
+  --bg-raised: #1b201c;
+  --fg: #f4f6f2;
+  --fg-muted: #a9b0aa;
+  --fg-faint: #a9b0aa;
+  --line: #2c322e;
+  --line-strong: #f4f6f2;
+  --accent: #f4f6f2;
+  --accent-ink: var(--inchiostro);
+  --accent-text: #f4f6f2;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 @theme inline {
@@ -60,195 +68,271 @@
   --color-scrim: var(--scrim);
   --color-frame: var(--frame);
   --color-rec: var(--rec);
+  --color-lime: var(--lime);
+  --color-nebbia: var(--nebbia);
+  --color-inchiostro: var(--inchiostro);
 
-  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
-  /* monospace di sistema: le etichette timecode sono piccole, non serve scaricare un font */
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), system-ui, "Segoe UI", sans-serif;
+  /* niente monospazio nel sistema: chi lo chiede riceve il carattere dei testi */
+  --font-mono: var(--font-instrument), system-ui, sans-serif;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1);
 
-  /* Scala tipografica fluida */
-  --text-display-xl: clamp(3.4rem, 1rem + 11vw, 12rem);
-  --text-display-xl--line-height: 0.86;
-  --text-display: clamp(2.6rem, 0.9rem + 7vw, 8.5rem);
-  --text-display--line-height: 0.9;
-  --text-title: clamp(2rem, 1rem + 3.6vw, 4.5rem);
-  --text-title--line-height: 0.95;
-  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-  --text-lead--line-height: 1.4;
-  --text-micro: 0.6875rem;
-  --text-micro--line-height: 1.3;
+  /* Scala tipografica (BRAND.md 3.3): telefono → computer */
+  --text-display-xl: clamp(2.5rem, 1.62rem + 3.75vw, 4.25rem); /* 40 → 68 */
+  --text-display-xl--line-height: 1.04;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display: clamp(2.5rem, 1.62rem + 3.75vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(1.9375rem, 1.53rem + 1.74vw, 2.75rem); /* 31 → 44 */
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.015em;
+  --text-voce: clamp(1.4375rem, 1.34rem + 0.4vw, 1.625rem); /* 23 → 26 */
+  --text-voce--line-height: 1.2;
+  --text-lead: clamp(1.1875rem, 1.125rem + 0.27vw, 1.3125rem); /* 19 → 21 */
+  --text-lead--line-height: 1.5;
+  --text-base: 1.125rem; /* 18 */
+  --text-base--line-height: 1.6;
+  --text-sm: 1rem; /* 16 */
+  --text-sm--line-height: 1.5;
+  --text-xs: 0.9375rem; /* 15: la misura più piccola ammessa */
+  --text-xs--line-height: 1.5;
+  --text-micro: 0.9375rem;
+  --text-micro--line-height: 1.5;
 }
 
 @layer base {
   html {
-    background: var(--bg);
-    color: var(--fg);
+    background: var(--bianco);
+    color: var(--inchiostro);
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-  }
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: clip;
+    scroll-padding-top: 6rem;
   }
   body {
     font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
     background: var(--bg);
     color: var(--fg);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--inchiostro);
+    color: var(--bianco);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--fg);
     outline-offset: 3px;
-  }
-  [data-theme="light"] :focus-visible {
-    outline-color: var(--fg);
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    font-weight: 400;
     text-wrap: balance;
   }
-  p {
+  h3 {
+    font-weight: 500;
+  }
+  p,
+  li,
+  dd {
     text-wrap: pretty;
+  }
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 }
 
 @layer components {
-  /* Contenitore orizzontale con gutter 16px su mobile */
+  /* Contenitore: 1200 px di contenuto, margini 20 / 40 / 48 */
   .wrap {
     width: 100%;
-    max-width: 1520px;
+    max-width: calc(1200px + 2.5rem);
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
   @media (min-width: 768px) {
     .wrap {
-      padding-inline: 2rem;
+      max-width: calc(1200px + 5rem);
+      padding-inline: 2.5rem;
     }
   }
   @media (min-width: 1280px) {
     .wrap {
+      max-width: calc(1200px + 6rem);
       padding-inline: 3rem;
     }
   }
 
-  /* Etichette tecniche in monospace (timecode, capitoli) */
+  /* Sezione: 72 px su telefono, 112 px su computer */
+  .sezione {
+    padding-block: 4.5rem;
+  }
+  /* Apertura di pagina: uguale ovunque */
+  .apertura {
+    padding-top: 3rem;
+    padding-bottom: 4.5rem;
+  }
+  @media (min-width: 1024px) {
+    .sezione {
+      padding-block: 7rem;
+    }
+    .apertura {
+      padding-top: 4.5rem;
+      padding-bottom: 7rem;
+    }
+  }
+
+  /* Riga sottile sopra le sezioni bianche: tra due bianchi fa da confine */
+  .sezione-bianca {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Voce del menu: quella della pagina in cui sei ha una riga sotto */
+  .voce-menu {
+    border-bottom: 2px solid transparent;
+  }
+  .voce-menu:hover,
+  .voce-menu[aria-current="page"] {
+    border-bottom-color: var(--fg);
+  }
+
+  /* Schema di sezione: titolo nelle prime 4 colonne, contenuto dalla sesta in poi */
+  .schema {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .schema {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 1.5rem;
+      row-gap: 3rem;
+    }
+    .schema > :first-child {
+      grid-column: span 4;
+    }
+    .schema > :nth-child(2) {
+      grid-column: 6 / -1;
+    }
+  }
+
+  /* Elenco a righe: una riga sottile sopra ogni voce, mai caselle */
+  .righe > * {
+    border-top: 1px solid var(--line);
+    padding-block: 1.5rem;
+  }
+  .righe > :last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Larghezza di lettura: al massimo 62 caratteri */
+  .lettura {
+    max-width: 62ch;
+  }
+
+  /* Etichetta piccola: testo normale, mai maiuscolo */
   .mono {
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
   }
 
-  /* Crop marks: quattro angoli di inquadratura attorno a un elemento */
-  .crop {
-    position: relative;
-    --crop-size: 14px;
-    --crop-color: var(--line-strong);
-  }
-  .crop::before,
-  .crop::after {
-    content: "";
-    position: absolute;
-    inset: calc(var(--crop-gap, 8px) * -1);
-    pointer-events: none;
-    background:
-      linear-gradient(var(--crop-color), var(--crop-color)) top left / var(--crop-size) 1px,
-      linear-gradient(var(--crop-color), var(--crop-color)) top left / 1px var(--crop-size),
-      linear-gradient(var(--crop-color), var(--crop-color)) top right / var(--crop-size) 1px,
-      linear-gradient(var(--crop-color), var(--crop-color)) top right / 1px var(--crop-size);
-    background-repeat: no-repeat;
-  }
-  .crop::after {
-    transform: scaleY(-1);
-  }
-
-  /* Bottone principale */
+  /* Pulsanti: 56 px, 2 px di raggio */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    min-height: 3.25rem;
-    padding: 0 1.4rem;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
     font-weight: 600;
-    font-size: 1rem;
-    white-space: nowrap;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
     transition:
-      background-color 0.25s var(--ease-out-3),
-      color 0.25s var(--ease-out-3),
-      border-color 0.25s var(--ease-out-3),
-      transform 0.2s var(--ease-out-3);
-  }
-  .btn:active {
-    transform: translateY(1px);
+      background-color 0.15s var(--ease-out-3),
+      color 0.15s var(--ease-out-3),
+      border-color 0.15s var(--ease-out-3);
   }
   .btn-accent {
     background: var(--accent);
+    border-color: var(--accent);
     color: var(--accent-ink);
   }
   .btn-accent:hover {
+    background: var(--fg-muted);
+    border-color: var(--fg-muted);
+  }
+  .scuro .btn-accent:hover {
+    background: var(--bianco);
+    border-color: var(--bianco);
+  }
+  .btn-ghost,
+  .btn-on-media {
+    border-color: var(--fg);
+    color: var(--fg);
+    background: transparent;
+  }
+  .btn-ghost:hover,
+  .btn-on-media:hover {
     background: var(--fg);
     color: var(--bg);
   }
-  .btn-ghost {
-    border: 1px solid var(--line-strong);
-    color: var(--fg);
-  }
-  .btn-ghost:hover {
-    border-color: var(--fg);
-  }
-  /* bottone fantasma sopra un video: sfondo velato per il contrasto */
-  .btn-on-media {
-    border: 1px solid rgb(242 240 234 / 0.4);
-    color: #f2f0ea;
-    background: rgb(10 10 10 / 0.45);
-    backdrop-filter: blur(6px);
-  }
-  .btn-on-media:hover {
-    border-color: #f2f0ea;
-  }
 
-  /* Link testuale con sottolineatura che cresce */
-  .link-line {
-    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-    transition: background-size 0.4s var(--ease-out-expo);
+  /* Link nel testo: sempre sottolineato */
+  .link-line,
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
   .link-line:hover,
-  .link-line:focus-visible {
-    background-size: 100% 1px;
+  .link:hover {
+    text-decoration-thickness: 2px;
   }
 
-  /* Tag "Concept" */
+  /* Dichiarazione «lavoro dimostrativo»: testo, non un distintivo */
   .tag-concept {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    padding: 0.3em 0.6em;
-    border: 1px solid var(--line-strong);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--fg);
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--fg-muted);
+  }
+
+  /* Campi dei moduli */
+  .campo {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    margin-top: 0.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--grafite);
+    border-radius: 2px;
+    background: var(--bianco);
+    color: var(--inchiostro);
+    font-size: 1.125rem;
+  }
+  .campo::placeholder {
+    color: var(--grafite);
+  }
+  .campo:focus-visible {
+    outline: 2px solid var(--inchiostro);
+    outline-offset: 2px;
+  }
+  .campo[aria-invalid="true"] {
+    border-color: var(--rec);
+    border-width: 2px;
   }
 
   /* Segnaposto [DA COMPLETARE] evidenziato in sviluppo */
@@ -260,54 +344,67 @@
   }
 }
 
-/* Grana leggera: un solo layer fisso, nessun repaint durante lo scroll */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
+/* L'inquadratura del logo: due angoli sottili e il punto lime attorno a un'immagine. Una per pagina. */
+.inquadratura {
+  position: relative;
+  margin: 0.75rem;
+}
+.inquadratura::before,
+.inquadratura::after {
+  content: "";
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
   pointer-events: none;
-  opacity: 0.06;
-  background-image: url("/brand/grain.webp");
-  background-size: 128px 128px;
-  mix-blend-mode: overlay;
 }
-[data-theme="light"] .grain {
-  opacity: 0.08;
-  mix-blend-mode: multiply;
+.inquadratura::before {
+  top: -0.75rem;
+  left: -0.75rem;
+  border-top: 2px solid var(--inchiostro);
+  border-left: 2px solid var(--inchiostro);
 }
-
-/* REC: lampeggio lento (1 Hz, sotto la soglia dei 3 lampi al secondo) */
-@keyframes rec-blink {
-  0%,
-  55% {
-    opacity: 1;
-  }
-  56%,
-  100% {
-    opacity: 0.15;
-  }
+.inquadratura::after {
+  bottom: -0.75rem;
+  right: -0.75rem;
+  border-bottom: 2px solid var(--inchiostro);
+  border-right: 2px solid var(--inchiostro);
 }
-.rec-dot {
-  width: 0.5rem;
-  height: 0.5rem;
+.inquadratura > .punto {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 0.875rem;
+  height: 0.875rem;
   border-radius: 999px;
-  background: var(--rec);
-  animation: rec-blink 1s steps(1) infinite;
+  background: var(--lime);
 }
 
-/* Marquee in puro CSS (si ferma con reduced motion) */
-@keyframes marquee-x {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+/* Domande: <details> nativo, niente script */
+.domanda > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+  padding-block: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
 }
-
-/* Senza JS: niente stati iniziali nascosti */
-.js-reveal {
-  opacity: 1;
+.domanda > summary::-webkit-details-marker {
+  display: none;
 }
-html.js .js-reveal {
-  opacity: 0;
+.domanda > summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.domanda[open] > summary::after {
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -319,117 +416,46 @@ html.js .js-reveal {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  html.js .js-reveal {
-    opacity: 1;
-  }
-}
-
-/* View Transitions tra le pagine (React <ViewTransition>): dissolvenza breve */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.35s;
-  animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-/* Intro: solo con JS e solo alla prima visita della sessione */
-html:not(.js) #intro,
-.intro-seen #intro {
-  display: none;
-}
-.intro-playing body {
-  overflow: hidden;
-}
-
-/* Header: velatura sfumata sopra l'hero, sfondo pieno quando si scorre */
-.site-header {
-  background: linear-gradient(to bottom, rgb(from var(--bg) r g b / 0.85), transparent);
-  transition: background-color 0.3s, backdrop-filter 0.3s, border-color 0.3s;
-  border-bottom: 1px solid transparent;
-}
-.site-header.is-scrolled {
-  background: rgb(from var(--bg) r g b / 0.82);
-  backdrop-filter: blur(12px);
-  border-bottom-color: var(--line);
 }
 
 /* Testi legali */
 .legal h2 {
-  margin-top: 2.75rem;
-  margin-bottom: 0.75rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
   color: var(--fg);
-  font-size: 1.6rem;
-  line-height: 1.1;
+  font-size: var(--text-voce);
+  line-height: 1.2;
 }
 .legal p,
 .legal ul {
-  margin-top: 0.9rem;
-  line-height: 1.65;
+  margin-top: 1rem;
 }
 .legal ul {
-  list-style: square;
+  list-style: disc;
   padding-left: 1.25rem;
 }
 .legal li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
 }
 .legal a {
   color: var(--fg);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.22em;
 }
 .legal strong {
   color: var(--fg);
+  font-weight: 600;
 }
 
-/* 404: disturbo del segnale (solo transform/opacity, si ferma con reduced motion) */
-@keyframes static-shift {
-  0% { transform: translate3d(0, 0, 0); }
-  25% { transform: translate3d(-3%, 2%, 0); }
-  50% { transform: translate3d(2%, -3%, 0); }
-  75% { transform: translate3d(-2%, -1%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+/* Compatibilità con i componenti video di /reparto e /impianti */
+.js-reveal {
+  opacity: 1;
 }
-.signal-noise {
-  position: absolute;
-  inset: -10%;
-  background-image: url("/brand/grain.webp");
-  background-size: 120px 120px;
-  opacity: 0.35;
-  animation: static-shift 0.5s steps(4) infinite;
-}
-@keyframes roll {
-  from { transform: translate3d(0, -100%, 0); }
-  to { transform: translate3d(0, 100vh, 0); }
-}
-.signal-roll {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 18vh;
-  background: linear-gradient(to bottom, transparent, rgb(242 240 234 / 0.07), transparent);
-  animation: roll 3.5s linear infinite;
-}
-
-/* Senza JS il poster in primo piano coprirebbe il video: resta solo quello sotto (noscript) */
 html:not(.js) .smart-poster {
   display: none;
 }
-
-/* SplitText: le maschere delle righe lasciano spazio ad accenti e discendenti (Ò, g, p) */
-.split-line-mask,
-.split-word-mask,
-.split-char-mask {
-  padding-block: 0.14em;
-  margin-block: -0.14em;
-}
-
-/* Nastri fermati dall'utente */
-[data-paused] .marquee-track {
-  animation-play-state: paused !important;
-}
-/* anello di focus anche sui video con controlli nativi (lightbox) */
 dialog video:focus,
 dialog video:focus-within {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }

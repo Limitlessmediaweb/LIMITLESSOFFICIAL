@@ -17,6 +17,8 @@ export const azienda = {
   email: "limitlessmediaweb@gmail.com",
   pec: "info@pec.limitlessmedia.it",
   telefono: "+39 350 070 4573",
+  /** Come lo si legge e lo si detta: senza prefisso. */
+  telefonoBreve: "350 070 4573",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "393500704573",
   dominio: "limitlessmedia.it",
 

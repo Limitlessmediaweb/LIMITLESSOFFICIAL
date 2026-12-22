@@ -6,7 +6,7 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 /**
- * L'unica call to action del sito: scrivere su WhatsApp.
+ * Scrivere su WhatsApp: l'invito di scorta, uguale in tutto il sito.
  * Il messaggio precompilato cambia con la sezione («Ciao, vengo dalla sezione Siti del sito…»),
  * così si sa da dove arriva ogni contatto. `href` permette un messaggio del tutto diverso (quiz).
  */
@@ -14,7 +14,7 @@ export function WhatsAppButton({
   sezione,
   posizione,
   href,
-  label = "Scrivici su WhatsApp",
+  label = "Scrivi su WhatsApp",
   variant = "accent",
   className,
 }: {
@@ -40,7 +40,7 @@ export function WhatsAppButton({
         className,
       )}
     >
-      <MessageCircle size={18} strokeWidth={2} aria-hidden />
+      <MessageCircle size={20} strokeWidth={1.75} aria-hidden />
       <span>{label}</span>
       <span className="sr-only"> (si apre WhatsApp)</span>
     </a>

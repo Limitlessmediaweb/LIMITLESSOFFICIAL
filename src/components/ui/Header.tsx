@@ -2,37 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
-import { WhatsAppButton } from "./WhatsAppButton";
-import { SocialIcons } from "./Social";
-import { cn } from "@/lib/cn";
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { azienda, telHref } from "@/data/azienda";
 import { NAV } from "@/data/nav";
-import { NavLink } from "./NavLink";
+import { Logo } from "./Logo";
 
-
+/** Intestazione: bianca, ferma in alto. Logo, quattro pagine, il numero di telefono. */
 export function Header() {
   const path = usePathname();
-  // il menu resta aperto solo sulla pagina in cui è stato aperto: cambiando rotta si chiude
+  // il menu resta aperto solo sulla pagina in cui è stato aperto: cambiando pagina si chiude
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
-  const setOpen = (v: boolean | ((o: boolean) => boolean)) => setOpenAt((typeof v === "function" ? v(open) : v) ? path : null);
-  const ref = useRef<HTMLElement>(null);
-
-  // sfondo pieno appena si inizia a scorrere
-  useGSAP(() => {
-    const st = ScrollTrigger.create({ start: 48, end: "max", toggleClass: { targets: ref.current!, className: "is-scrolled" } });
-    return () => st.kill();
-  });
+  const chiudi = () => setOpenAt(null);
 
   // con il menu aperto il resto della pagina è inerte: il focus resta nel menu
   useEffect(() => {
-    const others = [document.getElementById("contenuto"), document.querySelector("footer"), document.querySelector('aside[aria-label="Contatto rapido"]')];
-    others.forEach((el) => el && ((el as HTMLElement).inert = open));
-    return () => others.forEach((el) => el && ((el as HTMLElement).inert = false));
+    const altri = [document.getElementById("contenuto"), document.querySelector("footer"), document.querySelector('aside[aria-label="Contatto rapido"]')];
+    altri.forEach((el) => el && ((el as HTMLElement).inert = open));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => {
+      altri.forEach((el) => el && ((el as HTMLElement).inert = false));
+      document.documentElement.style.overflow = "";
+    };
   }, [open]);
 
   useEffect(() => {
@@ -42,66 +34,62 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const corrente = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+
   return (
-    <header ref={ref} className="site-header fixed inset-x-0 top-0 z-[70]">
-      <div className="wrap relative z-[2] flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
-        <Link href="/" className="-m-2 p-2 text-fg" aria-label="LIMITLESS, vai alla home">
+    <header className="sticky top-0 z-[70] border-b border-line bg-bg">
+      <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
+        <Link href="/" className="-m-2 p-2" aria-label="LIMITLESS, vai alla home" onClick={chiudi}>
           <Logo />
         </Link>
 
-        <nav aria-label="Principale" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Principale" className="hidden items-center gap-8 lg:flex">
           {NAV.map((n) => (
-            <NavLink
-              key={n.href}
-              href={n.href}
-              aria-current={!n.href.includes("#") && path.startsWith(n.href) ? "page" : undefined}
-              className={cn(
-                "px-3 py-2 text-[0.95rem] font-medium text-fg-muted transition-colors hover:text-fg aria-[current=page]:text-fg",
-              )}
-            >
+            <Link key={n.href} href={n.href} aria-current={corrente(n.href)} className="voce-menu py-2 text-sm font-medium">
               {n.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle className="grid size-11 place-items-center border border-line bg-bg/60 backdrop-blur hover:border-line-strong" />
-          <WhatsAppButton sezione="menu in alto" posizione="header" label="WhatsApp" className="hidden min-h-11 px-4 text-[0.95rem] lg:inline-flex" />
-          <button
-            type="button"
-            className="grid size-11 place-items-center border border-line bg-bg/60 backdrop-blur lg:hidden"
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Chiudi il menu" : "Apri il menu"}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-          </button>
-        </div>
+        <a href={telHref} className="hidden min-h-11 items-center gap-2 text-sm font-semibold lg:inline-flex">
+          <Phone size={20} strokeWidth={1.75} aria-hidden />
+          <span className="sr-only">Chiama </span>
+          {azienda.telefonoBreve}
+        </a>
+
+        <button
+          type="button"
+          className="-mr-2 inline-flex min-h-12 items-center gap-2 px-2 text-sm font-semibold lg:hidden"
+          aria-expanded={open}
+          aria-controls="menu-telefono"
+          onClick={() => setOpenAt(open ? null : path)}
+        >
+          {open ? <X size={20} strokeWidth={1.75} aria-hidden /> : <Menu size={20} strokeWidth={1.75} aria-hidden />}
+          <span>{open ? "Chiudi" : "Menu"}</span>
+        </button>
       </div>
 
-      <div
-        id="menu-mobile"
-        hidden={!open}
-        className="fixed inset-0 top-0 z-[1] bg-bg px-4 pt-24 lg:hidden"
-      >
-        <nav aria-label="Menu mobile" className="flex flex-col">
-          <Link href="/" onClick={() => setOpenAt(null)} className="border-b border-line py-3.5 font-display text-[2.6rem] font-extrabold leading-none">
-            Home
-          </Link>
-          {NAV.map((n) => (
-            <NavLink
+      <div id="menu-telefono" hidden={!open} className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-line bg-bg lg:hidden">
+        <nav aria-label="Menu" className="wrap righe pt-4">
+          {[{ href: "/", label: "Home" }, ...NAV, { href: "/contatti", label: "Contatti" }].map((n) => (
+            <Link
               key={n.href}
               href={n.href}
-              aria-current={!n.href.includes("#") && path.startsWith(n.href) ? "page" : undefined}
-              onClick={() => setOpenAt(null)}
-              className="border-b border-line py-3.5 font-display text-[2.6rem] font-extrabold leading-none aria-[current=page]:text-accent-text"
+              aria-current={n.href === "/" ? (path === "/" ? "page" : undefined) : corrente(n.href)}
+              onClick={chiudi}
+              className="block text-[1.375rem] leading-tight aria-[current=page]:font-semibold"
             >
               {n.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
-        <SocialIcons posizione="menu_mobile" className="mt-6" />
+        <div className="wrap pb-10 pt-8">
+          <a href={telHref} className="btn btn-accent w-full">
+            <Phone size={20} strokeWidth={1.75} aria-hidden />
+            <span>Chiama {azienda.telefonoBreve}</span>
+          </a>
+          <p className="mt-4 text-sm text-fg-muted">Ti risponde {azienda.titolare}, il titolare.</p>
+        </div>
       </div>
     </header>
   );
