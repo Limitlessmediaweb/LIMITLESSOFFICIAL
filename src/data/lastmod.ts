@@ -4,7 +4,7 @@
  * aggiorna qui la sua data: Google si fida dei lastmod solo se non sono tutti uguali.
  */
 export const LASTMOD: Record<string, string> = {
-  "/": "2026-12-17",
+  "/": "2026-12-22",
   "/lavori": "2026-12-17",
   "/servizi": "2026-12-17",
   "/analisi-gratuita": "2026-12-15",
