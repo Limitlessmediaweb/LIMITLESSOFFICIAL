@@ -74,7 +74,7 @@ export default function HubPage() {
             descrizione={hubApertura.spot.descrizione}
             didascalia={hubApertura.spot.didascalia}
             formato="9/16"
-            className="max-w-[20rem]"
+            className="max-w-[20rem] lg:ml-auto"
           />
         }
       >

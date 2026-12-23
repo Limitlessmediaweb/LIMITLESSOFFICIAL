@@ -63,7 +63,7 @@ export default function ImpiantiPage() {
             descrizione={impiantiApertura.demo.descrizione}
             didascalia={impiantiApertura.demo.didascalia}
             formato="9/16"
-            className="max-w-[20rem]"
+            className="max-w-[20rem] lg:ml-auto"
           />
         }
       >

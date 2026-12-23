@@ -38,6 +38,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // non dichiarare la tecnologia usata
   poweredByHeader: false,
+  // su un PC con poca memoria libera la build si può limitare: NEXT_CPUS=4 npm run build
+  ...(process.env.NEXT_CPUS ? { experimental: { cpus: Number(process.env.NEXT_CPUS) } } : {}),
   // la cookie policy è dentro la privacy
   async redirects() {
     return [{ source: "/cookie", destination: "/privacy#cookie", permanent: true }];

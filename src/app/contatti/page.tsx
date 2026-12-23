@@ -28,7 +28,7 @@ export default function ContattiPage() {
         largo
         titolo={
           <>
-            Scrivi o chiama. <br className="hidden sm:block" />
+            Scrivi o chiama. <br />
             Ti risponde {nome}.
           </>
         }

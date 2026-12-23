@@ -26,8 +26,8 @@ export default function Home() {
         largo
         titolo={
           <>
-            Il tuo lavoro è buono. <br className="hidden lg:block" />
-            Facciamo che ti trovino.
+            Il tuo lavoro è buono. <br />
+            Facciamo che ti&nbsp;trovino.
           </>
         }
         attacco={apertura.attacco}

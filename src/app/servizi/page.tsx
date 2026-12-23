@@ -193,7 +193,7 @@ export default function ServiziPage() {
             didascalia={
               <>
                 <span className="link font-semibold text-fg">Osteria del Borgo</span>
-                <span className="mt-12 block">Sito dimostrativo per un&rsquo;osteria</span>
+                <span className="block">Sito dimostrativo per un&rsquo;osteria</span>
               </>
             }
           />
