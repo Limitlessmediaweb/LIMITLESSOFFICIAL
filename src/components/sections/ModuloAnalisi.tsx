@@ -23,6 +23,12 @@ export function ModuloAnalisi({ etichettaDa }: { etichettaDa?: string }) {
   const href = waLink(messaggioAnalisi(d));
   const errNome = provato && manca.nome;
   const errAttivita = provato && manca.attivita;
+  // sulla tastiera del telefono il tasto dice «Avanti»: Invio porta al campo seguente, non invia il modulo
+  const avanti = (id: string) => (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    document.getElementById(id)?.focus();
+  };
 
   return (
     <form
@@ -62,6 +68,7 @@ export function ModuloAnalisi({ etichettaDa }: { etichettaDa?: string }) {
             maxLength={60}
             value={d.nome}
             onChange={set("nome")}
+            onKeyDown={avanti("an-attivita")}
             className="campo py-3"
             aria-invalid={errNome}
             aria-describedby={errNome ? "err-nome" : undefined}
@@ -86,6 +93,7 @@ export function ModuloAnalisi({ etichettaDa }: { etichettaDa?: string }) {
             maxLength={120}
             value={d.attivita}
             onChange={set("attivita")}
+            onKeyDown={avanti("an-link")}
             className="campo py-3"
             aria-invalid={errAttivita}
             aria-describedby={errAttivita ? "err-attivita" : "aiuto-attivita"}

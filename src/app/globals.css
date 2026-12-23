@@ -112,6 +112,12 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
   }
+  /* sotto i 1024px c’è la barra fissa in basso: un elemento a fuoco non deve finirci sotto */
+  @media (max-width: 1023.98px) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+  }
   body {
     font-family: var(--font-sans);
     font-size: 1.125rem;
@@ -272,11 +278,13 @@
     border-color: var(--accent);
     color: var(--accent-ink);
   }
-  .btn-accent:hover {
+  .btn-accent:hover,
+  .btn-accent:active {
     background: var(--fg-muted);
     border-color: var(--fg-muted);
   }
-  .scuro .btn-accent:hover {
+  .scuro .btn-accent:hover,
+  .scuro .btn-accent:active {
     background: var(--bianco);
     border-color: var(--bianco);
   }
@@ -287,6 +295,7 @@
     background: transparent;
   }
   .btn-ghost:hover,
+  .btn-ghost:active,
   .btn-on-media:hover {
     background: var(--fg);
     color: var(--bg);
@@ -407,6 +416,16 @@
 }
 .domanda[open] > summary::after {
   background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+.domanda > summary:active {
+  color: var(--fg-muted);
+}
+/* con i colori forzati (alto contrasto) gli sfondi spariscono: il segno resta */
+@media (forced-colors: active) {
+  .domanda > summary::after {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

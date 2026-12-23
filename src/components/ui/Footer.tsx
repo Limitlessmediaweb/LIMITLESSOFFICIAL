@@ -67,10 +67,10 @@ export function Footer() {
 
         <nav aria-label="Pagine" className="lg:col-span-2 lg:col-start-5">
           <h2 className="font-sans text-sm font-semibold">Pagine</h2>
-          <ul className="mt-4 flex flex-col gap-3 text-sm">
+          <ul className="mt-2 flex flex-col text-sm">
             {[...NAV, { href: "/contatti", label: "Contatti" }].map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="link">
+                <Link href={n.href} className="link inline-flex min-h-11 items-center">
                   {n.label}
                 </Link>
               </li>
@@ -80,10 +80,10 @@ export function Footer() {
 
         <nav aria-label="Per il tuo settore" className="lg:col-span-3">
           <h2 className="font-sans text-sm font-semibold">Per il tuo settore</h2>
-          <ul className="mt-4 flex flex-col gap-3 text-sm">
+          <ul className="mt-2 flex flex-col text-sm">
             {PAGINE.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="link">
+                <Link href={n.href} className="link inline-flex min-h-11 items-center">
                   {n.label}
                 </Link>
               </li>
@@ -93,24 +93,24 @@ export function Footer() {
 
         <div className="lg:col-span-3">
           <h2 className="font-sans text-sm font-semibold">Contatti</h2>
-          <ul className="mt-4 flex flex-col gap-3 text-sm">
+          <ul className="mt-2 flex flex-col text-sm">
             <li>
-              <a href={telHref} className="link">
+              <a href={telHref} className="link inline-flex min-h-11 items-center">
                 Telefono e WhatsApp {azienda.telefonoBreve}
               </a>
             </li>
             <li>
-              <a href={`mailto:${azienda.email}`} className="link break-all">
+              <a href={`mailto:${azienda.email}`} className="link inline-flex min-h-11 items-center break-all">
                 {azienda.email}
               </a>
             </li>
             <li>
-              <SocialLink rete="instagram" posizione="footer" className="link">
+              <SocialLink rete="instagram" posizione="footer" className="link inline-flex min-h-11 items-center">
                 Instagram
               </SocialLink>
             </li>
             <li>
-              <SocialLink rete="tiktok" posizione="footer" className="link">
+              <SocialLink rete="tiktok" posizione="footer" className="link inline-flex min-h-11 items-center">
                 TikTok
               </SocialLink>
             </li>
@@ -128,13 +128,13 @@ export function Footer() {
             .
           </p>
           <nav aria-label="Note legali" className="flex shrink-0 gap-6">
-            <Link href="/privacy" className="link">
+            <Link href="/privacy" className="link inline-flex min-h-11 items-center">
               Privacy
             </Link>
-            <Link href="/termini" className="link">
+            <Link href="/termini" className="link inline-flex min-h-11 items-center">
               Termini
             </Link>
-            <Link href="/privacy#cookie" className="link">
+            <Link href="/privacy#cookie" className="link inline-flex min-h-11 items-center">
               Cookie
             </Link>
           </nav>

@@ -16,7 +16,7 @@ export function BarraTelefono() {
   return (
     <aside aria-label="Contatto rapido" className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="grid grid-cols-2">
-        <a href={telHref} className="flex min-h-14 items-center justify-center gap-2 border-r border-line font-semibold">
+        <a href={telHref} className="flex min-h-14 items-center justify-center gap-2 border-r border-line font-semibold active:bg-nebbia">
           <Phone size={20} strokeWidth={1.75} aria-hidden />
           Chiama
         </a>
@@ -25,7 +25,7 @@ export function BarraTelefono() {
           target="_blank"
           rel="noopener"
           onClick={() => track("whatsapp_click", { posizione: impianti ? "impianti_barra" : "barra_mobile" })}
-          className="flex min-h-14 items-center justify-center gap-2 font-semibold"
+          className="flex min-h-14 items-center justify-center gap-2 font-semibold active:bg-nebbia"
         >
           <MessageCircle size={20} strokeWidth={1.75} aria-hidden />
           WhatsApp

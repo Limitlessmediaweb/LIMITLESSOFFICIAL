@@ -26,7 +26,7 @@ export function VideoIntero({
 }) {
   return (
     <figure className={className}>
-      <VideoPigro src={src} poster={poster ? leggera(poster) : ""} descrizione={descrizione} rapporto={`${w} / ${h}`} intero />
+      <VideoPigro src={src} poster={poster ? leggera(poster) : undefined} descrizione={descrizione} rapporto={`${w} / ${h}`} intero />
       {didascalia && <figcaption className="mt-3 text-sm text-fg-muted">{didascalia}</figcaption>}
     </figure>
   );

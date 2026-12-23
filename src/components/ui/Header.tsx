@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { azienda, telHref } from "@/data/azienda";
 import { NAV } from "@/data/nav";
@@ -15,6 +15,7 @@ export function Header() {
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
   const chiudi = () => setOpenAt(null);
+  const bottone = useRef<HTMLButtonElement>(null);
 
   // con il menu aperto il resto della pagina è inerte: il focus resta nel menu
   useEffect(() => {
@@ -29,7 +30,12 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenAt(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenAt(null);
+      // il fuoco torna sul pulsante che ha aperto il menu
+      bottone.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -58,6 +64,7 @@ export function Header() {
         </a>
 
         <button
+          ref={bottone}
           type="button"
           className="-mr-2 inline-flex min-h-12 items-center gap-2 px-2 text-sm font-semibold lg:hidden"
           aria-expanded={open}
@@ -69,7 +76,7 @@ export function Header() {
         </button>
       </div>
 
-      <div id="menu-telefono" hidden={!open} className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-line bg-bg lg:hidden">
+      <div id="menu-telefono" hidden={!open} className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto overscroll-contain border-t border-line bg-bg lg:hidden">
         <nav aria-label="Menu" className="wrap righe pt-4">
           {[{ href: "/", label: "Home" }, ...NAV, { href: "/contatti", label: "Contatti" }].map((n) => (
             <Link
@@ -77,7 +84,7 @@ export function Header() {
               href={n.href}
               aria-current={n.href === "/" ? (path === "/" ? "page" : undefined) : corrente(n.href)}
               onClick={chiudi}
-              className="block text-[1.375rem] leading-tight aria-[current=page]:font-semibold"
+              className="block text-[1.375rem] leading-tight active:text-fg-muted aria-[current=page]:font-semibold"
             >
               {n.label}
             </Link>
