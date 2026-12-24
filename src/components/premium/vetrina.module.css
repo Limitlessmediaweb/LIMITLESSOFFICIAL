@@ -259,6 +259,47 @@
     margin-top: 0.25rem;
   }
 }
+/* tablet e portatili piccoli: titolo sopra l'insegna, il resto sotto, così il nome resta sempre libero */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .dentro {
+    justify-content: flex-start;
+    padding-top: 6.5rem;
+    padding-bottom: 2rem;
+  }
+  .titolo {
+    max-width: none;
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+  }
+  .titolo br {
+    display: none;
+  }
+  .attacco {
+    max-width: 44rem;
+    margin-top: auto;
+  }
+  .modulo {
+    margin-top: 1rem;
+  }
+  .invito {
+    margin-top: 0.5rem;
+  }
+  .velo {
+    background:
+      linear-gradient(180deg, rgb(11 18 38 / 0.9) 0, rgb(11 18 38 / 0.66) 18%, rgb(11 18 38 / 0) 32%),
+      linear-gradient(0deg, rgb(11 18 38 / 0.96) 0, rgb(11 18 38 / 0.86) 34%, rgb(11 18 38 / 0) 56%);
+  }
+}
+/* sotto i 1024 c'è la barra Chiama/WhatsApp in fondo */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dentro {
+    padding-bottom: 5.5rem;
+  }
+}
+@media (max-width: 359px) {
+  .tipi {
+    font-size: 0.8125rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .tela {
     transition: none;

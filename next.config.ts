@@ -42,7 +42,11 @@ const nextConfig: NextConfig = {
   ...(process.env.NEXT_CPUS ? { experimental: { cpus: Number(process.env.NEXT_CPUS) } } : {}),
   // la cookie policy è dentro la privacy
   async redirects() {
-    return [{ source: "/cookie", destination: "/privacy#cookie", permanent: true }];
+    return [
+      { source: "/cookie", destination: "/privacy#cookie", permanent: true },
+      // il calendario delle chiamate sta in LIMITLESS OS, come già sul sito in linea
+      { source: "/prenota", destination: "https://limitless-os-ruby.vercel.app/prenota", permanent: false },
+    ];
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

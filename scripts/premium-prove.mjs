@@ -58,7 +58,7 @@ const prove = {
     await p.keyboard.press("Escape"); fine(p);
   },
   async larghezze() {
-    for (const x of [320, 768, 1024, 1920]) {
+    for (const x of (process.env.L ?? "320,768,1024,1280,1920").split(",").map(Number)) {
       const p = await apri(x); await p.waitForSelector('canvas[data-pronta="true"]').catch(() => {}); await p.waitForTimeout(2500);
       await p.screenshot({ path: `${dir}/primo-${x}.png` });
       di(x, "scorrimento laterale:", await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)); fine(p); await p.close();

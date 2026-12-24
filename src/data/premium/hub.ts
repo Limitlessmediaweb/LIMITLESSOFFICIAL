@@ -122,7 +122,7 @@ export const giornate: Record<Settore, Giornata> = {
     persone: [
       { nome: "Chiara", ruolo: "negozio" },
       { nome: "Matteo", ruolo: "magazzino" },
-      { nome: "Giada", ruolo: "spedizioni" },
+      { nome: "Irene", ruolo: "spedizioni" },
     ],
     lavori: [
       { id: "apertura", chi: 0, ora: "09:00", durata: 60, titolo: "Apertura del negozio", dettaglio: "Luci, musica e camerini in ordine.", motivi: ["Una luce non va", "Serranda bloccata", "Manca una chiave"], stato: "fatto" },

@@ -6,8 +6,8 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const fontDir = join(process.cwd(), "src", "assets", "fonts");
 
-const INCHIOSTRO = "#111512";
-const GRAFITE = "#4b514d";
+const INCHIOSTRO = "#0f1830";
+const GRAFITE = "#4a5471";
 const LIME = "#e8ff3a";
 
 async function asDataUri(publicPath: string | null | undefined) {

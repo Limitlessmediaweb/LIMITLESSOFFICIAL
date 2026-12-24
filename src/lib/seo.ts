@@ -114,7 +114,7 @@ export function organizationJsonLd() {
         vatID: azienda.vatID,
         url: SITE_URL,
         logo,
-        image: `${SITE_URL}/opengraph-image`,
+        image: `${SITE_URL}/opengraph-image.jpg`,
         description:
           "Siti web, spot e video promozionali, video walk tour, automazioni e gestionali su misura (HUB) per aziende e attività di Pavia, Lodi, Piacenza e Milano; online in tutta Italia. Consulenza e preventivo gratuiti.",
         telephone,
