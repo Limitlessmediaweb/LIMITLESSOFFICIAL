@@ -5,8 +5,9 @@ import { chromium } from "playwright";
 import lighthouse from "lighthouse";
 import { writeFileSync, mkdirSync } from "node:fs";
 mkdirSync("docs/lighthouse", { recursive: true });
-const b = await chromium.launch({ args: ["--remote-debugging-port=9334"] });
-for (const [name, path] of [["home", "/"], ["nottea", "/lavori/nottea"]]) {
+const b = await chromium.launch({ args: ["--remote-debugging-port=9334", ...(process.env.GPU ? ["--use-angle=d3d11", "--ignore-gpu-blocklist"] : [])] });
+const PAGINE = [["home", "/"], ["nottea", "/lavori/nottea"], ["servizi", "/servizi"]].filter(([n]) => !process.env.SOLO || process.env.SOLO === n);
+for (const [name, path] of PAGINE) {
   const t0 = Date.now();
   const r = await lighthouse(`${BASE}${path}`, { port: 9334, output: ["html", "json"], logLevel: "error", formFactor: "mobile", maxWaitForLoad: 30000 });
   writeFileSync(`docs/lighthouse/${name}.html`, r.report[0]);

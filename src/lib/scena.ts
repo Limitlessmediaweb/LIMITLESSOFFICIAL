@@ -155,7 +155,8 @@ export async function avviaScena(
   opzioni: { vista: Vista; base: string; scale: [number, number, number]; ferma: boolean; accesa: boolean; prima: Scritta; alPrimoQuadro: () => void; segnale: AbortSignal },
 ): Promise<Motore | null> {
   const { vista, base, scale, ferma, segnale } = opzioni;
-  const gl = tela.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
+  // senza una scheda grafica vera la scena bloccherebbe la pagina: in quel caso si usa la versione ferma
+  const gl = tela.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
   const m = MISURE[vista];
 

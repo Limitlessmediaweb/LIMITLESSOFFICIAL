@@ -32,6 +32,29 @@
 .tela[data-pronta="true"] {
   opacity: 1;
 }
+/* anche senza scena dal vivo l'insegna si spegne mentre scrivi e si riaccende */
+.ferma img {
+  transition: opacity 0.5s ease-out;
+  animation: accende 0.9s ease-out;
+}
+.ferma[data-accesa="false"] img {
+  opacity: 0;
+}
+.ferma[data-accesa="false"] .scritta {
+  color: #7f879c;
+  text-shadow: none;
+}
+@keyframes accende {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ferma img {
+    transition: none;
+    animation: none;
+  }
+}
 .scritta {
   position: absolute;
   display: grid;

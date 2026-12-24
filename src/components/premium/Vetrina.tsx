@@ -101,7 +101,7 @@ export function Vetrina() {
         <img src={`${BASE}/desktop-spenta.avif`} alt="" width={1920} height={1080} fetchPriority="high" decoding="async" />
       </picture>
       <canvas ref={tela} className={s.tela} data-pronta={pronta} aria-hidden />
-      {ripiego && <InsegnaFerma vista={ripiego} testo={nome} famiglia={insegna.famiglia} />}
+      {ripiego && <InsegnaFerma vista={ripiego} accesa={accesa} testo={nome} famiglia={insegna.famiglia} />}
       <div className={s.velo} aria-hidden />
 
       <div className={`wrap ${s.dentro}`}>
@@ -171,7 +171,7 @@ export function Vetrina() {
 }
 
 /** Se il browser non regge la scena dal vivo: la stessa via, già accesa, con il nome scritto sopra. */
-function InsegnaFerma({ vista, testo, famiglia }: { vista: Vista; testo: string; famiglia: string }) {
+function InsegnaFerma({ vista, accesa, testo, famiglia }: { vista: Vista; accesa: boolean; testo: string; famiglia: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [r, setR] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
   useEffect(() => {
@@ -188,7 +188,7 @@ function InsegnaFerma({ vista, testo, famiglia }: { vista: Vista; testo: string;
   }, [vista]);
   const f = MISURE[vista].fuoco;
   return (
-    <div ref={box} className={s.ferma} aria-hidden>
+    <div ref={box} className={s.ferma} data-accesa={accesa} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`${BASE}/${vista}-accesa.avif`} alt="" style={{ objectPosition: `${f[0] * 100}% ${f[1] * 100}%` }} />
       {r && (
