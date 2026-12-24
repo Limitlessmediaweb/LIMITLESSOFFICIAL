@@ -86,7 +86,7 @@ export default function Home() {
       <section id="domande" aria-labelledby="domande-t" className={`${s.chiara} ${s.parte}`}>
         <div className={`wrap ${s.due}`}>
           <h2 id="domande-t" className={s.titolo}>
-            Quello che ci chiedono di solito.
+            Quello che vorresti chiederci.
           </h2>
           <div className={s.domande}>
             <Domande items={domande} />

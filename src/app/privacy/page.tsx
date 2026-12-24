@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   const pec = <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a>;
   return (
     <>
-    <LegalPage title="Privacy" updated="6 dicembre 2026">
+    <LegalPage title="Privacy" updated="24 dicembre 2026">
       <h2>1. Titolare del trattamento</h2>
       <p>
         Il titolare del trattamento è <strong>{azienda.ragioneSociale}</strong>, P.IVA {azienda.piva}, con sede a {azienda.sede.comune} (
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
       <h2>2. Quali dati trattiamo</h2>
       <p>
-        Questo sito non ha moduli, non chiede di registrarsi e non usa cookie di profilazione. Trattiamo solo i dati che ci mandi tu, volontariamente,
+        Questo sito non chiede di registrarsi e non usa cookie di profilazione. Trattiamo solo i dati che ci mandi tu, volontariamente,
         quando ci contatti:
       </p>
       <ul>
@@ -37,6 +37,16 @@ export default function PrivacyPage() {
       <p>
         Il modulo &ldquo;Analisi gratuita&rdquo; prepara solo il testo di un messaggio WhatsApp sul tuo dispositivo: non salva e non invia niente
         finché non decidi tu di inviarlo.
+      </p>
+      <p>
+        Il nome dell&rsquo;attività che scrivi in home per accendere l&rsquo;insegna resta nella memoria del tuo browser finché chiudi la scheda. Se apri un
+        link che contiene già un nome, quel nome fa parte dell&rsquo;indirizzo della pagina.
+      </p>
+      <p>
+        Se controlli un sito con lo strumento in home, l&rsquo;indirizzo che scrivi arriva al nostro server, che apre la pagina pubblica, la controlla e ti
+        risponde. Non salviamo né l&rsquo;indirizzo né il risultato. Per contare i controlli ed evitare abusi teniamo in memoria l&rsquo;indirizzo IP per
+        un minuto circa. Per il voto di velocità passiamo a Google il solo indirizzo del sito, senza dati tuoi. Base giuridica: risposta a una tua
+        richiesta (art. 6.1.b GDPR) e legittimo interesse a proteggere il servizio (art. 6.1.f GDPR).
       </p>
 
       <h2>3. Perché li trattiamo (finalità e base giuridica)</h2>
@@ -82,7 +92,7 @@ export default function PrivacyPage() {
           <strong>Plausible Insights OÜ</strong>: statistiche anonime, server nell&rsquo;Unione Europea.
         </li>
         <li>
-          <strong>Google (Gmail)</strong>: gestisce la nostra casella email.
+          <strong>Google</strong>: gestisce la nostra casella email (Gmail) e misura la velocità dei siti che ci chiedi di controllare (PageSpeed Insights).
         </li>
         <li>
           <strong>Aruba PEC S.p.A.</strong>: gestisce la nostra casella PEC, server in Italia.
