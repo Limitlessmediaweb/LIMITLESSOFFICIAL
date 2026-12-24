@@ -47,8 +47,10 @@ Stato: finita in anteprima. Main, dominio e produzione non sono stati toccati.
 5. **Conferma di due frasi**: «Confermi con metà dell'importo» e «due giri di modifiche sono compresi». Le ho prese dai testi già sul sito.
 
 ## 5. Cosa propongo dopo
-- **Usare i link già vestiti nei messaggi ai lead**: il titolare apre e trova la sua insegna accesa. Partirei con 10 attività e conterei quante rispondono.
+- **Usare i link già vestiti nei messaggi ai lead**: il titolare apre e trova la sua insegna accesa. Partirei con 10 attività e conterei quante rispondono. Prima però il sito va messo online: l'anteprima chiede il login, un lead non la vede.
 - Un video verticale di 10 secondi dell'insegna che si accende, da mandare insieme al link.
 - Se dici sì: portare lo stesso livello su Servizi, Lavori e HUB, poi andare in produzione.
 
 **Voto severo.** L'apertura con il proprio nome è il passo che ieri mancava: è la parte per cui un titolare può dire «lo voglio». Le parti più normali sono i 4 passi e le domande. Il giudizio vero lo dà un titolare con il telefono in mano.
+
+Email: l'invio automatico non era autorizzato, c'è una bozza in Gmail.
