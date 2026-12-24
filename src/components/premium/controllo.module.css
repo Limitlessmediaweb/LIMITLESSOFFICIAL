@@ -1,0 +1,329 @@
+/* «Com'è il tuo sito?»: una facciata di notte. Va dentro una sezione .scuro. */
+
+.controllo {
+  container-type: inline-size;
+  --spenta: #7d8ab0; /* contorno delle finestre: 5:1 sulla Notte */
+}
+
+/* ── modulo ── */
+.modulo {
+  max-width: 46rem;
+}
+.etichetta {
+  display: block;
+  font-weight: 600;
+}
+.riga {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.campo {
+  margin-top: 0;
+}
+/* sulla Notte il contorno di fuoco di .campo non si vedrebbe */
+.campo:focus-visible,
+.invia:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+.campo[aria-invalid="true"] {
+  border-color: var(--lampada);
+  border-width: 3px;
+}
+.invia[aria-disabled="true"] {
+  cursor: progress;
+}
+.errore {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── testata: invito, passo in corso, conto ── */
+.testata {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 8.5rem;
+  margin-top: 2.5rem;
+}
+.nascosto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.invito,
+.passo {
+  max-width: 34ch;
+  font-size: var(--text-voce);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.invito {
+  color: var(--fg-muted);
+}
+.conto,
+.fermo {
+  font-size: clamp(2.25rem, 1.4rem + 4.2cqi, 4.25rem);
+  font-weight: 650;
+  font-stretch: 118%;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.fermo {
+  font-size: var(--text-title);
+}
+.conto:focus,
+.fermo:focus {
+  outline: none;
+}
+.numero {
+  color: var(--lampada);
+  font-variant-numeric: tabular-nums;
+}
+.sito {
+  max-width: 62ch;
+  margin-top: 0.75rem;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+.chiedi {
+  align-self: flex-start;
+  margin-top: 1.5rem;
+}
+
+/* ── la facciata ── */
+.vetrina {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.posto {
+  display: grid;
+  gap: 0.625rem;
+  justify-items: center;
+}
+.finestra {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--spenta);
+  border-radius: 3px;
+}
+/* luce e telaio stanno su due strati: la luce sale in opacità, il telaio resta davanti */
+.finestra::before,
+.finestra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.finestra::before {
+  background: linear-gradient(to top, var(--lampada-viva), var(--lampada) 70%);
+  box-shadow: 0 0 2.75rem rgb(255 181 71 / 0.38);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out-3);
+}
+.finestra::after {
+  background:
+    linear-gradient(var(--telaio), var(--telaio)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--telaio), var(--telaio)) 0 36% / 100% 2px no-repeat;
+  --telaio: var(--line);
+}
+.finestra[data-esito="bene"] {
+  border-color: var(--lampada);
+}
+.finestra[data-esito="bene"]::before {
+  opacity: 1;
+}
+.finestra[data-esito="bene"]::after {
+  --telaio: var(--bg);
+}
+/* persiana abbassata: non misurata */
+.finestra[data-esito="non-misurato"] {
+  border-style: dashed;
+}
+.finestra[data-esito="non-misurato"]::after {
+  background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 11px);
+}
+.nome {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--fg-muted);
+  text-align: center;
+}
+
+/* in corso: qualcuno passa davanti alle finestre con una torcia. Nessuna si accende prima del responso. */
+@media (prefers-reduced-motion: no-preference) {
+  .vetrina[data-fase="in-corso"] .finestra {
+    animation: torcia 2.25s calc(var(--i) * 0.25s) infinite both;
+  }
+  .inArrivo {
+    animation: respiro 2.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes torcia {
+  0%,
+  30%,
+  100% {
+    border-color: var(--spenta);
+  }
+  12% {
+    border-color: var(--fg);
+  }
+}
+@keyframes respiro {
+  from {
+    color: var(--fg-muted);
+  }
+  to {
+    color: var(--fg);
+  }
+}
+@media (forced-colors: active) {
+  .finestra::before {
+    forced-color-adjust: none;
+  }
+}
+
+.legenda {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+
+/* ── dettagli ── */
+.gruppo {
+  margin-top: 3.5rem;
+}
+.titoletto {
+  font-size: var(--text-voce);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.2;
+}
+.titoletto:last-child {
+  margin-bottom: 1.25rem;
+}
+.righe {
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.voce {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.voceTitolo {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.fatto {
+  overflow-wrap: anywhere;
+}
+.perche {
+  margin-top: 0.5rem;
+  color: var(--fg-muted);
+}
+.bene {
+  border-block: 1px solid var(--line);
+}
+.bene > .righe {
+  margin-top: 0;
+}
+.nonMisurato {
+  max-width: 62ch;
+  margin-top: 1rem;
+  color: var(--fg-muted);
+}
+.nonMisurato strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ── voto di Google ── */
+.attesaVoto {
+  max-width: 62ch;
+  margin-top: 1rem;
+  color: var(--fg-muted);
+}
+.velocita {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.voto {
+  font-size: var(--text-title);
+  font-weight: 650;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+.fatti {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.problemi {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+/* ── chiusura ── */
+.chiusura {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.chiusura > p {
+  max-width: 52ch;
+}
+.ricevi {
+  width: 100%;
+}
+.nota {
+  max-width: 62ch;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+
+@container (min-width: 34rem) {
+  .riga {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ricevi {
+    width: auto;
+  }
+}
+@container (min-width: 52rem) {
+  .vetrina {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .finestra {
+    aspect-ratio: 3 / 4;
+  }
+  .voce,
+  .velocita {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 2.5rem;
+  }
+}
