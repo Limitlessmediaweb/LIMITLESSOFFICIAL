@@ -53,4 +53,4 @@ Stato: finita in anteprima. Main, dominio e produzione non sono stati toccati.
 
 **Voto severo.** L'apertura con il proprio nome è il passo che ieri mancava: è la parte per cui un titolare può dire «lo voglio». Le parti più normali sono i 4 passi e le domande. Il giudizio vero lo dà un titolare con il telefono in mano.
 
-Email: l'invio automatico non era autorizzato, c'è una bozza in Gmail.
+Email: non inviata. In questa sessione Gmail non è autorizzato né per l'invio né per le bozze, e sul PC non ho trovato uno script che mandi email (quelli esistenti scrivono solo in LIMITLESS OS). Il report è in LIMITLESS OS, dove la riga finale parla per errore di una bozza in Gmail: non c'è.
