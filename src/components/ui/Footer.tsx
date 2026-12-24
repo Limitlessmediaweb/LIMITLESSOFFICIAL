@@ -53,7 +53,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="scuro pb-14 lg:pb-0">
-      <SoloFuoriDa pagine={["/contatti"]}>
+      <SoloFuoriDa pagine={["/", "/contatti"]}>
         <FasciaContatti />
       </SoloFuoriDa>
 

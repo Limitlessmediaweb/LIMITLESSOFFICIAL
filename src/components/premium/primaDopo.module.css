@@ -1,0 +1,644 @@
+.titolo {
+  max-width: 17em;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-stretch: 116%;
+  overflow-wrap: break-word;
+}
+.attacco {
+  max-width: 40em;
+  margin-top: 1.25rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--grafite);
+}
+.confronto {
+  position: relative;
+  margin-top: 0.75rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  container-type: inline-size;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  background: var(--inchiostro);
+  box-shadow: 0 2.5rem 5rem -2.5rem rgb(15 24 48 / 0.55);
+}
+.dopo,
+.prima {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.prima {
+  clip-path: inset(0 0 0 var(--x));
+}
+.confine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--lampada);
+}
+.maniglia {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: -2rem 0 0 -2rem;
+  border-radius: 50%;
+  background: var(--lampada);
+  color: var(--su-lampada);
+  box-shadow: 0 0 0 0.5rem rgb(255 181 71 / 0.25);
+}
+/* l'invito: una sola volta, quando la sezione entra nello schermo */
+@property --passo {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.confronto[data-invito="si"][data-toccato="false"] {
+  animation: invito 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s;
+}
+.confronto[data-invito="si"][data-toccato="false"] .prima {
+  clip-path: inset(0 0 0 calc(var(--x) + var(--passo)));
+}
+.confronto[data-invito="si"][data-toccato="false"] .confine {
+  left: calc(var(--x) + var(--passo));
+}
+@keyframes invito {
+  30% {
+    --passo: -46%;
+  }
+  72% {
+    --passo: 14%;
+  }
+}
+.targhe {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2.25rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+.cursore {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.confronto:has(.cursore:focus-visible) {
+  outline: 3px solid var(--inchiostro);
+  outline-offset: 4px;
+}
+.nota {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--grafite);
+}
+
+/* ── il sito nuovo: misure in cqw, così resta in proporzione a ogni larghezza ── */
+.sito {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  background: #17110c;
+  --tinta: #e8b36a;
+  --su: #1b1006;
+}
+.fotoA {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.testata {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  padding: 2.6cqw 3.4cqw;
+}
+.logo {
+  font-family: var(--insegna);
+  font-size: 2.1cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+.voci {
+  display: flex;
+  gap: 2.4cqw;
+  font-size: 1.25cqw;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.centro {
+  position: absolute;
+  left: 3.4cqw;
+  bottom: 4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 52cqw;
+}
+.frase {
+  font-family: var(--insegna);
+  font-size: 5.6cqw;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sotto {
+  margin-top: 1.4cqw;
+  font-size: 1.55cqw;
+}
+.azione {
+  margin-top: 2.2cqw;
+  padding: 1.25cqw 2.2cqw;
+  border-radius: 0.5cqw;
+  background: var(--tinta);
+  color: var(--su);
+  font-size: 1.4cqw;
+  font-weight: 650;
+}
+.piatti {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 4cqw;
+  display: flex;
+  gap: 1.4cqw;
+}
+.piatto {
+  display: block;
+  width: 13.5cqw;
+}
+.fotoP {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.5cqw;
+}
+.piatto b,
+.piatto i {
+  display: block;
+  font-style: normal;
+  font-size: 1.15cqw;
+  line-height: 1.35;
+}
+.piatto b {
+  margin-top: 0.8cqw;
+  font-weight: 650;
+}
+.piatto i {
+  opacity: 0.82;
+}
+
+.piena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.piena > div {
+  z-index: 1;
+}
+.ristorante::after {
+  background: linear-gradient(0deg, rgb(16 9 4 / 0.86), rgb(16 9 4 / 0.2) 62%, rgb(16 9 4 / 0.5));
+}
+.cantina {
+  --tinta: #fff;
+  --su: #3a0d1c;
+}
+.cantina::after {
+  background: linear-gradient(0deg, rgb(28 12 14 / 0.94), rgb(28 12 14 / 0.6) 34%, rgb(28 12 14 / 0.08) 68%, rgb(28 30 44 / 0.42));
+}
+.cantina .frase {
+  font-size: 6.2cqw;
+}
+
+.luce {
+  background: #f3efe9;
+  color: #2b2a26;
+  --tinta: #2f4a3c;
+  --su: #fff;
+}
+.luce .fotoA {
+  inset: 0 0 0 auto;
+  width: 60cqw;
+}
+.luce .testata .voci {
+  color: #fff;
+  text-shadow: 0 0 1cqw rgb(0 0 0 / 0.55);
+}
+.luce .centro {
+  bottom: auto;
+  top: 13cqw;
+  width: 44cqw;
+}
+.luce .frase {
+  width: 34cqw;
+  font-size: 5.1cqw;
+}
+.luce .sotto {
+  width: 29cqw;
+}
+.luce .piatti {
+  bottom: 3cqw;
+}
+.luce .piatto {
+  width: 11.5cqw;
+  padding: 0.7cqw;
+  border-radius: 0.6cqw;
+  background: #f3efe9;
+}
+
+.nera {
+  background: #050506;
+  --tinta: #ff4b1f;
+  --su: #160500;
+}
+.nera .fotoA {
+  inset: 0 0 0 auto;
+  left: 34cqw;
+  width: 42cqw;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent);
+}
+.gigante {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: var(--insegna);
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1;
+}
+.nera .gigante {
+  top: 8.5cqw;
+  font-size: min(16cqw, calc(172cqw / var(--n)));
+  color: transparent;
+  -webkit-text-stroke: 0.14cqw rgb(255 255 255 / 0.5);
+}
+.nera .centro {
+  width: 40cqw;
+}
+.nera .frase {
+  font-size: 5cqw;
+  letter-spacing: 0;
+}
+.nera .sotto {
+  width: 30cqw;
+}
+
+.muro {
+  background: #d9d8d3;
+  color: #14140f;
+  --tinta: #14140f;
+  --su: #fff;
+}
+.muro .fotoA {
+  display: none;
+}
+.fotoSopra {
+  position: absolute;
+  bottom: 0;
+  left: 35cqw;
+  width: 30cqw;
+  height: 38cqw;
+  object-fit: cover;
+  object-position: 50% 4%;
+}
+.muro .gigante {
+  top: 6.4cqw;
+  font-size: min(15cqw, calc(118cqw / var(--n)));
+  letter-spacing: -0.05em;
+}
+.muro .centro {
+  width: 27cqw;
+}
+.muro .frase {
+  font-family: inherit;
+  font-size: 3.3cqw;
+  font-weight: 650;
+  font-stretch: 115%;
+  letter-spacing: -0.04em;
+}
+.muro .piatto {
+  width: 12.4cqw;
+}
+
+/* ── il sito vecchio ── */
+.vecchio {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 1.6cqw 9cqw 0;
+  background: #b9cfe4 repeating-linear-gradient(45deg, #b3cae0 0 6px, #bdd3e7 6px 12px);
+  color: #222;
+  font-family: "Times New Roman", Times, serif;
+}
+.vTesta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.8cqw;
+  border: 1px solid #1b3f77;
+  background: linear-gradient(#7fa8dc, #2b5ba3 50%, #1c4585 51%, #4a7cc4);
+  color: #ffef5e;
+  text-shadow: 0.15cqw 0.15cqw 0 #06204a;
+}
+.vTesta b {
+  font-size: min(4.2cqw, calc(96cqw / 20));
+  font-style: italic;
+  line-height: 1.1;
+  text-align: center;
+}
+.vTesta i {
+  color: #fff;
+  font-size: 1.7cqw;
+}
+.vCorpo {
+  display: grid;
+  grid-template-columns: 1fr 17cqw;
+  background: #fff;
+  border: 1px solid #1b3f77;
+  border-top: 0;
+}
+.vMenu {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35cqw;
+  padding: 0.8cqw;
+  background: #dfe8f3;
+}
+.vMenu span {
+  padding: 0.75cqw 1cqw;
+  border: 1px solid #7c8da5;
+  border-radius: 0.4cqw;
+  background: linear-gradient(#fff, #c4d2e4);
+  color: #06308f;
+  font: 700 1.3cqw Verdana, Tahoma, sans-serif;
+}
+.vTesto {
+  padding: 1.6cqw 2cqw 6cqw;
+  font-size: 1.5cqw;
+  line-height: 1.3;
+  text-align: center;
+}
+.vTesto > b {
+  color: #b00;
+  font-size: 2.2cqw;
+  text-decoration: underline;
+}
+.vTesto img {
+  display: block;
+  width: 30cqw;
+  height: 13cqw;
+  margin: 1cqw auto;
+  border: 0.35cqw ridge #aaa;
+  object-fit: fill;
+  image-rendering: pixelated;
+  filter: saturate(0.6) contrast(0.85) blur(0.5px);
+}
+.vTesto p {
+  margin-top: 0.7cqw;
+}
+.vTesto u {
+  color: #00e;
+}
+.vTesto em {
+  color: #b00;
+}
+.vPiede {
+  position: absolute;
+  inset: auto 9cqw 0;
+  padding: 0.9cqw;
+  background: #1c4585;
+  color: #dfe8f3;
+  font: 1.05cqw Verdana, sans-serif;
+  text-align: center;
+}
+
+.cambia {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+.cambia dt {
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.cambia dd {
+  max-width: 34em;
+  margin-top: 0.5rem;
+  color: var(--grafite);
+}
+
+.aperti {
+  margin-top: 5rem;
+}
+.aperti h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.aperti > p {
+  margin-top: 0.75rem;
+  color: var(--grafite);
+}
+.aperti ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  margin-top: 2rem;
+}
+.aperti a {
+  display: block;
+}
+.quadro {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--inchiostro);
+}
+.quadro img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out-3);
+}
+.aperti a:hover .quadro img {
+  transform: scale(1.035);
+}
+.nomeSito {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+.aperti a:hover .nomeSito {
+  text-decoration-thickness: 2px;
+}
+.cosaSito {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--grafite);
+}
+@media (min-width: 900px) {
+  .cambia {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .aperti ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── telefono: i due siti si vedono come su un telefono ── */
+@media (max-width: 767px) {
+  .confronto {
+    margin-inline: -0.5rem;
+    aspect-ratio: 4 / 5.4;
+  }
+  .maniglia {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: -1.75rem 0 0 -1.75rem;
+  }
+  .testata {
+    padding: 5cqw;
+  }
+  .logo {
+    font-size: 5.4cqw;
+  }
+  .voci {
+    display: none;
+  }
+  .centro,
+  .luce .centro,
+  .nera .centro,
+  .muro .centro {
+    left: 5cqw;
+    right: 5cqw;
+    top: auto;
+    bottom: 13cqw;
+    width: auto;
+  }
+  .frase,
+  .luce .frase,
+  .nera .frase,
+  .cantina .frase {
+    width: auto;
+    font-size: 11.6cqw;
+  }
+  .sotto,
+  .luce .sotto,
+  .nera .sotto {
+    width: auto;
+    margin-top: 3cqw;
+    font-size: 4.4cqw;
+    line-height: 1.35;
+  }
+  .azione {
+    margin-top: 4.5cqw;
+    padding: 4cqw 6cqw;
+    border-radius: 2cqw;
+    font-size: 4.4cqw;
+  }
+  .piatti {
+    display: none;
+  }
+  .luce .fotoA {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 56cqw;
+  }
+  .luce .logo {
+    color: #fff;
+    text-shadow: 0 0 3cqw rgb(0 0 0 / 0.6);
+  }
+  .nera .fotoA {
+    inset: 0;
+    width: 100%;
+    height: 86cqw;
+    object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .nera .gigante {
+    top: 17cqw;
+    font-size: min(22cqw, calc(168cqw / var(--n)));
+  }
+  .fotoSopra {
+    left: 38cqw;
+    bottom: 56cqw;
+    width: 57cqw;
+    height: 64cqw;
+  }
+  .muro .gigante {
+    display: none;
+  }
+  .muro .frase {
+    font-size: 9cqw;
+  }
+  .vecchio {
+    padding-inline: 2cqw;
+  }
+  .vTesta b {
+    font-size: 6.4cqw;
+  }
+  .vTesta i {
+    font-size: 3.4cqw;
+  }
+  .vCorpo {
+    grid-template-columns: 1fr 30cqw;
+  }
+  .vMenu span {
+    padding: 1.4cqw;
+    font-size: 2.7cqw;
+  }
+  .vTesto {
+    padding-bottom: 40cqw;
+    font-size: 3cqw;
+  }
+  .vTesto > b {
+    font-size: 4.2cqw;
+  }
+  .vTesto img {
+    width: 56cqw;
+    height: 26cqw;
+  }
+  .vPiede {
+    inset-inline: 2cqw;
+    padding-bottom: 14cqw;
+    font-size: 2.3cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confronto {
+    animation: none !important;
+  }
+}

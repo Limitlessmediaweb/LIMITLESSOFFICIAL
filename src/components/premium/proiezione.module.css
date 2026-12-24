@@ -1,0 +1,138 @@
+.sala {
+  display: grid;
+  gap: 2.5rem;
+}
+.testo h2 {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-stretch: 116%;
+}
+.attacco {
+  max-width: 32em;
+  margin-top: 1.25rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.elenco {
+  margin-top: 2rem;
+}
+.elenco button {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
+  text-align: left;
+  cursor: pointer;
+  color: #8d98b8;
+  transition: color 0.2s;
+}
+.nome {
+  font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.35rem);
+  line-height: 1.15;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+}
+.cosa {
+  display: none;
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+.elenco button:hover {
+  color: #fff;
+}
+.elenco button[aria-pressed="true"] {
+  color: var(--lampada);
+}
+.elenco button[aria-pressed="true"] .cosa {
+  display: inline;
+}
+.nota {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+.schermo {
+  display: grid;
+  place-items: center;
+}
+.telo {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #050812;
+  box-shadow: 0 0 9rem -1rem rgb(255 181 71 / 0.28);
+}
+.schermo[data-largo="true"] .telo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+.telo img,
+.telo video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pausa {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 10px;
+  background: rgb(11 18 38 / 0.78);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pausa:hover {
+  background: rgb(11 18 38 / 0.95);
+}
+@media (min-width: 1024px) {
+  .sala {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: center;
+    column-gap: 4rem;
+  }
+  .schermo {
+    min-height: 44rem;
+  }
+}
+@media (max-width: 1023px) {
+  .sala {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .testo {
+    display: contents;
+  }
+  .schermo {
+    order: 1;
+    margin-top: 2rem;
+  }
+  .elenco {
+    order: 2;
+    margin-top: 1.5rem;
+  }
+  .nota {
+    order: 3;
+  }
+  .telo {
+    width: min(76vw, 22rem);
+  }
+  .elenco button {
+    min-height: 3rem;
+    padding: 0.3rem 0;
+  }
+}

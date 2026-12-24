@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { azienda, telHref } from "@/data/azienda";
 import { NAV } from "@/data/nav";
+import { cn } from "@/lib/cn";
 import { Logo } from "./Logo";
 
-/** Intestazione: bianca, ferma in alto. Logo, quattro pagine, il numero di telefono. */
+/** Intestazione: ferma in alto. Bianca nelle pagine interne; in home sta sulla scena e diventa Notte appena si scorre. */
 export function Header() {
   const path = usePathname();
   // il menu resta aperto solo sulla pagina in cui è stato aperto: cambiando pagina si chiude
@@ -40,10 +41,23 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const home = path === "/";
+  const [scesa, setScesa] = useState(false);
+  useEffect(() => {
+    if (!home) return;
+    const guarda = () => setScesa(window.scrollY > 24);
+    guarda();
+    window.addEventListener("scroll", guarda, { passive: true });
+    return () => window.removeEventListener("scroll", guarda);
+  }, [home]);
+
   const corrente = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
-    <header className="sticky top-0 z-[70] border-b border-line bg-bg">
+    <header
+      className={cn("sticky top-0 z-[70] border-b", home ? "scuro transition-colors duration-200" : "border-line bg-bg")}
+      style={home ? { background: scesa || open ? "var(--bg)" : "transparent", borderColor: scesa || open ? "var(--line)" : "transparent" } : undefined}
+    >
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <Link href="/" className="-m-2 p-2" aria-label="LIMITLESS, vai alla home" onClick={chiudi}>
           <Logo />

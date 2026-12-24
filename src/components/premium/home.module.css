@@ -1,0 +1,89 @@
+.chiara {
+  background: var(--nebbia);
+}
+.parte {
+  padding-block: 5rem;
+}
+.titolo {
+  max-width: 15em;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-stretch: 116%;
+}
+.attacco {
+  max-width: 38em;
+  margin: 1.25rem 0 2.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+/* i quattro passi: una linea che si accende scendendo */
+.passi {
+  position: relative;
+  margin-top: 3rem;
+}
+.passi li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  padding-bottom: 2.75rem;
+}
+.passi li::before {
+  content: "";
+  position: absolute;
+  left: 1.0625rem;
+  top: 2.25rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--linea);
+}
+.passi li:last-child {
+  padding-bottom: 0;
+}
+.passi li:last-child::before {
+  display: none;
+}
+.numero {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--inchiostro);
+  color: var(--lampada);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.passi h3 {
+  font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.passi p {
+  max-width: 36em;
+  margin-top: 0.5rem;
+  color: var(--grafite);
+}
+.domande {
+  margin-top: 2rem;
+}
+@media (min-width: 1024px) {
+  .parte {
+    padding-block: 8.5rem;
+  }
+  .due {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 5rem;
+  }
+  .due > :first-child {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+  }
+  .passi,
+  .domande {
+    margin-top: 0.4rem;
+  }
+}
