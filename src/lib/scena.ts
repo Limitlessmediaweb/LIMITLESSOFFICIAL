@@ -150,6 +150,9 @@ export type Motore = {
   distruggi: () => void;
 };
 
+/** Un respiro tra un lavoro e l’altro, così la pagina non si blocca mai. */
+const respiro = () => new Promise<void>((r) => setTimeout(r, 16));
+
 export async function avviaScena(
   tela: HTMLCanvasElement,
   opzioni: { vista: Vista; base: string; scale: [number, number, number]; ferma: boolean; accesa: boolean; prima: Scritta; alPrimoQuadro: () => void; segnale: AbortSignal },
@@ -158,6 +161,12 @@ export async function avviaScena(
   // senza una scheda grafica vera la scena bloccherebbe la pagina: in quel caso si usa la versione ferma
   const gl = tela.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const scheda = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(scheda)) {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return null;
+  }
   const m = MISURE[vista];
 
   const carica = async (nome: string) => {
@@ -180,6 +189,12 @@ export async function avviaScena(
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
+  // la scheda prepara la scena per conto suo: intanto la pagina resta libera di rispondere
+  const parallela = gl.getExtension("KHR_parallel_shader_compile");
+  while (parallela && !gl.isContextLost() && !gl.getProgramParameter(prog, parallela.COMPLETION_STATUS_KHR)) {
+    await respiro();
+    if (segnale.aborted) return null;
+  }
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
     console.error("scena:", gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog));
     return null;
@@ -203,12 +218,14 @@ export async function avviaScena(
     ])
       gl.texParameteri(gl.TEXTURE_2D, k, val);
   };
-  ["sera", "insegna", "interno", "mappa"].forEach((n, i) => {
+  for (const [i, n] of ["sera", "insegna", "interno", "mappa"].entries()) {
+    await respiro();
+    if (segnale.aborted) return null;
     prepara(i);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, immagini[i]);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, immagini[i]);
     immagini[i].close();
     gl.uniform1i(u(n), i);
-  });
+  }
   prepara(4);
   gl.uniform1i(u("testo"), 4);
   gl.uniform4fv(u("rett"), m.insegna);

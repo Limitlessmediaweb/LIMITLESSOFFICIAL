@@ -55,7 +55,12 @@ export function Vetrina() {
         if (!controllo.signal.aborted) setRipiego(vista);
       }
     };
-    const attesa = "requestIdleCallback" in window ? requestIdleCallback(() => void avvia(), { timeout: 1200 }) : (setTimeout(() => void avvia(), 300) as unknown as number);
+    let attesa = 0;
+    const quandoLibera = () => {
+      attesa = "requestIdleCallback" in window ? requestIdleCallback(() => void avvia(), { timeout: 1200 }) : (setTimeout(() => void avvia(), 200) as unknown as number);
+    };
+    if (document.readyState === "complete") quandoLibera();
+    else window.addEventListener("load", quandoLibera, { once: true });
 
     const muovi = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -63,6 +68,7 @@ export function Vetrina() {
     };
     if (!ferma) window.addEventListener("pointermove", muovi, { passive: true });
     return () => {
+      window.removeEventListener("load", quandoLibera);
       if ("cancelIdleCallback" in window) cancelIdleCallback(attesa);
       clearTimeout(attesa);
       clearTimeout(timer);

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Mona_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
@@ -9,7 +9,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { ALLOW_INDEXING, SITE_URL, organizationJsonLd } from "@/lib/seo";
 
 // Un carattere solo: Mona Sans, con la larghezza variabile (largo nei titoli, normale nei testi).
-const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
+// Il file (licenza OFL) contiene solo le lettere, i pesi (400-800) e le larghezze (100-118%) che usiamo: meno della metà del peso.
+const mona = localFont({
+  src: "../assets/fonts/MonaSans-ridotto.woff2",
+  weight: "400 800",
+  declarations: [{ prop: "font-stretch", value: "100% 118%" }],
+  variable: "--font-mona",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

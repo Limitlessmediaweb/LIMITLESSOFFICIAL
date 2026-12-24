@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 const BASE = process.env.BASE ?? "http://localhost:3510";
 const [cosa = "nome", larg = "390"] = process.argv.slice(2);
-const w = Number(larg), mobile = w < 768, dir = ".cache/prove";
+const w = Number(larg), dir = ".cache/prove";
 mkdirSync(dir, { recursive: true });
 const b = await chromium.launch({ args: process.env.SENZA_GPU ? [] : ["--use-angle=d3d11", "--ignore-gpu-blocklist"] });
 const apri = async (width, opz = {}, q = "/") => {
