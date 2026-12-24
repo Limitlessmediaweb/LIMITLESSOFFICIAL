@@ -1,0 +1,843 @@
+/* «HUB in azione»: il pannello è una facciata di notte, ogni lavoro è una finestra.
+   Quando qualcuno tocca Inizio sul telefono, la sua finestra si accende. */
+
+.radice {
+  --notte-2: #1d294b;
+  --notte-3: #46537d;
+  --chiaro: #f3f5fb;
+  --tenue: #b3bdd8;
+  --rosso: #b4371f;
+  --arrivo: 0.24s; /* il tempo che il raggio impiega ad arrivare */
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  container-type: inline-size;
+  color: var(--inchiostro);
+}
+.radice p,
+.radice ul,
+.radice ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scena {
+  position: relative;
+  max-width: 35rem;
+  margin-inline: auto;
+}
+.nascosto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* In Mona Sans le cifre tabellari hanno lo zero barrato, da macchina: qui si usano quelle normali
+   e gli orari si allineano a destra in una colonna di larghezza fissa (.quando). */
+/* ── Segni di stato: anello, disco, spunta, quadrato ── */
+.segno {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  line-height: 1;
+}
+.segno[data-stato="da-fare"]::before,
+.segno[data-stato="in-corso"]::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.segno[data-stato="in-corso"]::before {
+  background: currentColor;
+}
+.segno[data-stato="fermo"] {
+  border-radius: 3px;
+  background: var(--rosso);
+  color: var(--bianco);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+/* ── Schermo del titolare, compatto (telefono) ── */
+.pannello {
+  padding: 0.875rem 0.875rem 1.625rem;
+  border-radius: 18px;
+  background: var(--inchiostro);
+  color: var(--chiaro);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.testata {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.insegna {
+  min-width: 0;
+}
+.nome {
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-stretch: 112%;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.nome[data-lungo] {
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  line-height: 1.4;
+}
+.posto {
+  color: var(--tenue);
+}
+.orologio {
+  min-width: 3.2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: right;
+}
+.conto {
+  display: flex;
+  gap: 1.125rem;
+  margin-top: 0.625rem !important;
+}
+.conto li {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+.conto li[data-stato="in-corso"] .segno {
+  color: var(--lampada);
+}
+.conto li[data-zero] .segno[data-stato="fermo"] {
+  background: var(--notte-3);
+}
+.conto b {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.conto li > span:last-child {
+  white-space: nowrap;
+  color: var(--tenue);
+}
+
+.tempo {
+  position: relative;
+  margin-top: 0.625rem;
+  padding-bottom: 1.375rem;
+}
+.persona {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  align-items: center;
+  height: 2.125rem;
+}
+.chi b {
+  font-weight: 600;
+}
+.chi span {
+  display: none;
+}
+.corsia {
+  position: relative;
+  height: 100%;
+  border-top: 1px solid var(--notte-2);
+}
+.lavoro {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(var(--da) * 100%);
+  width: calc(var(--per) * 100% - 3px);
+  border-radius: 6px;
+  color: var(--chiaro);
+}
+.luce {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--notte-3);
+  border-radius: inherit;
+  transform-origin: 50% 100%;
+}
+.dentro {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.parole {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lavoro[data-stato="fatto"] {
+  color: var(--tenue);
+}
+.lavoro[data-stato="fatto"] .luce {
+  border-color: transparent;
+  background: var(--notte-2);
+}
+.lavoro[data-stato="in-corso"] {
+  color: var(--su-lampada);
+}
+.lavoro[data-stato="in-corso"] .luce {
+  border-color: transparent;
+  background: var(--lampada);
+}
+.lavoro[data-stato="fermo"] {
+  color: var(--rosso);
+}
+.lavoro[data-stato="fermo"] .luce {
+  border-color: transparent;
+  background: var(--bianco);
+}
+.ore {
+  position: absolute;
+  inset: auto 0 0 4.75rem;
+  height: 1.25rem;
+  color: var(--tenue);
+}
+.ore span {
+  position: absolute;
+  left: calc(var(--da) * 100%);
+  transform: translateX(-50%);
+}
+.ore span:first-child {
+  transform: none;
+}
+.ore span:last-child {
+  transform: translateX(-100%);
+}
+.ore i {
+  display: none;
+}
+.novita {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-top: 0.5rem;
+}
+.novita p {
+  display: flex;
+  gap: 0.625rem;
+}
+.novita p > span {
+  text-wrap: balance;
+}
+.novita b {
+  color: var(--lampada);
+  font-weight: 700;
+}
+.novita p > span:only-child {
+  color: var(--tenue);
+}
+
+/* ── Telefono ── */
+.telefono {
+  position: relative;
+  margin: -0.875rem 0.625rem 0;
+  padding: 6px;
+  border-radius: 30px;
+  background: #070d1e;
+  box-shadow:
+    0 0 0 1px var(--notte-3),
+    0 18px 36px -18px rgb(15 24 48 / 0.55);
+}
+.vetro {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--bianco);
+}
+.pagina {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.saluto {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 0.25rem;
+}
+.saluto > div {
+  min-width: 0;
+}
+.ciao {
+  font-size: 1.125rem;
+  font-weight: 650;
+  font-stretch: 108%;
+  line-height: 1.2;
+}
+.dove {
+  color: var(--grafite);
+  overflow-wrap: anywhere;
+}
+.oraTelefono {
+  color: var(--grafite);
+  line-height: 1.35;
+}
+.elenco {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.5rem !important;
+}
+.riga {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 10px;
+  color: var(--inchiostro);
+  text-align: left;
+  cursor: pointer;
+}
+.riga[aria-pressed="true"] {
+  background: var(--nebbia);
+  font-weight: 650;
+}
+.riga[data-stato="fatto"] {
+  color: var(--grafite);
+}
+.riga[data-stato="in-corso"] {
+  background: var(--lampada);
+  color: var(--su-lampada);
+}
+.cosa {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.riga:focus-visible,
+.tasto:focus-visible,
+.motivo:focus-visible,
+.chiudi:focus-visible,
+.ricomincia:focus-visible {
+  outline: 3px solid var(--inchiostro);
+  outline-offset: 2px;
+}
+
+.adesso {
+  display: flex;
+  flex-direction: column;
+  min-height: 5.5rem;
+  padding: 0.625rem 0.25rem 0.25rem;
+}
+.titolo {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.dettaglio {
+  margin-top: 0.25rem !important;
+  text-wrap: balance;
+}
+.misura {
+  display: none;
+}
+
+.comandi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.invito,
+.conferma {
+  grid-column: 1 / -1;
+  padding-inline: 0.25rem;
+  min-height: 1.375rem;
+}
+.invito {
+  font-weight: 650;
+}
+.conferma {
+  color: var(--grafite);
+}
+.tasto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.75rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  cursor: pointer;
+  transition: transform 0.12s var(--curva);
+}
+.tasto:active,
+.motivo:active {
+  transform: scale(0.965);
+}
+.inizio {
+  background: var(--lampada);
+  color: var(--su-lampada);
+}
+.fatto {
+  background: var(--inchiostro);
+  color: var(--bianco);
+}
+.problema {
+  grid-column: 1 / -1;
+  min-height: 3.5rem;
+  border-color: var(--rosso);
+  background: var(--bianco);
+  color: var(--rosso);
+}
+.tasto[aria-disabled="true"] {
+  border-color: transparent;
+  background: var(--nebbia);
+  color: var(--grafite);
+  font-weight: 600;
+  cursor: default;
+  transform: none;
+}
+.tasto[aria-disabled="true"] .segno {
+  background: var(--grafite);
+}
+
+/* i tre motivi: un foglio che sale dal fondo del telefono */
+.foglio {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 20px 20px 0 0;
+  background: var(--rosso);
+  color: var(--bianco);
+  animation: sale 0.26s var(--curva);
+}
+.foglioTesta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 106%;
+}
+.chiudi {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: -0.5rem -0.5rem -0.25rem 0;
+  cursor: pointer;
+}
+.motivo {
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 14px;
+  background: var(--bianco);
+  color: var(--inchiostro);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s var(--curva);
+}
+.foglio :focus-visible {
+  outline-color: var(--lampada);
+}
+
+/* ── Sotto i due schermi ── */
+.piede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  max-width: 35rem;
+  margin: 0.75rem auto 0;
+  color: var(--grafite);
+  font-size: 1rem;
+}
+.ricomincia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  color: var(--inchiostro);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.ricomincia:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ── Movimento: parte solo da un tocco ── */
+.raggio {
+  position: absolute;
+  z-index: 3;
+  height: 6px;
+  margin-top: -3px;
+  overflow: hidden;
+  border-radius: 3px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.raggio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 30%, var(--lampada) 70%, #fff3dc);
+  animation: raggio 0.42s cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+.raggio[data-stato="fatto"]::before {
+  background: linear-gradient(90deg, transparent 30%, #8e9cc6 70%, var(--bianco));
+}
+.raggio[data-stato="fermo"]::before {
+  background: linear-gradient(90deg, transparent 30%, #d9543a 70%, #ffd9cf);
+}
+.lavoro[data-toccato] .luce {
+  animation: accendi 0.36s var(--arrivo) var(--curva) both;
+}
+.lavoro[data-toccato] .dentro {
+  animation: appare 0.2s calc(var(--arrivo) + 0.1s) linear both;
+}
+.lavoro[data-toccato] .luce::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--lampada);
+  border-radius: inherit;
+  opacity: 0;
+  animation: onda 0.6s calc(var(--arrivo) + 0.12s) ease-out;
+}
+.scatto {
+  animation: scatto 0.36s var(--arrivo) var(--curva) backwards;
+}
+.arriva {
+  animation: arriva 0.32s var(--arrivo) var(--curva) both;
+}
+.adesso[data-muovi] {
+  animation: arriva 0.28s var(--curva);
+}
+.conferma {
+  animation: appare 0.25s calc(var(--arrivo) + 0.2s) linear both;
+}
+@keyframes raggio {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes accendi {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes accendi-lato {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes appare {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes onda {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.12, 1.5);
+  }
+}
+@keyframes scatto {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+@keyframes arriva {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@keyframes sale {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ── Telefoni molto stretti ── */
+@container (max-width: 330px) {
+  .conto {
+    gap: 0.625rem;
+  }
+  .riga {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ── Affiancati: il telefono sta davanti e copre il bordo del pannello ── */
+@container (min-width: 1100px) {
+  .scena {
+    max-width: none;
+    padding-left: 17.5rem;
+    padding-bottom: 2rem;
+  }
+  .piede {
+    max-width: none;
+    margin-top: 0.5rem;
+    padding-left: 23.75rem;
+  }
+
+  .pannello {
+    padding: 1.5rem 1.75rem 1.25rem 6.25rem;
+    border-radius: 22px;
+  }
+  .testata {
+    align-items: baseline;
+  }
+  .nome,
+  .nome[data-lungo] {
+    font-size: 1.75rem;
+    font-stretch: 114%;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .posto {
+    margin-top: 0.25rem !important;
+    font-size: 1rem;
+  }
+  .orologio {
+    font-size: 1.75rem;
+  }
+  .conto {
+    gap: 2.25rem;
+    margin-top: 1rem !important;
+    font-size: 1rem;
+  }
+  .conto li {
+    gap: 0.5rem;
+  }
+  .conto b {
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  .tempo {
+    --alto: 26rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin-top: 1rem;
+    padding: 0 0 0 3.25rem;
+  }
+  .persona {
+    position: relative;
+    display: block;
+    height: auto;
+  }
+  .chi {
+    height: 2rem;
+    font-size: 1rem;
+  }
+  .chi b {
+    font-size: 1.125rem;
+  }
+  .chi span {
+    display: inline;
+    margin-left: 0.25rem;
+    color: var(--tenue);
+  }
+  .corsia {
+    height: var(--alto);
+    border: 0;
+  }
+  .lavoro {
+    top: calc(var(--da) * 100% + 1px);
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: calc(var(--per) * 100% - 3px);
+    border-radius: 8px;
+  }
+  .luce {
+    border-width: 1px;
+    background: var(--inchiostro);
+    transform-origin: 0 50%;
+  }
+  .lavoro[data-toccato] .luce {
+    animation-name: accendi-lato;
+  }
+  .dentro {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem 0 0.625rem;
+  }
+  .parole {
+    position: static;
+    display: block;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    clip-path: none;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .parole > * {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .parole b {
+    font-weight: 650;
+  }
+  .ore {
+    inset: 2rem 0 auto 0;
+    height: var(--alto);
+  }
+  .ore span,
+  .ore span:first-child,
+  .ore span:last-child {
+    top: calc(var(--da) * 100%);
+    right: 0;
+    left: 0;
+    border-top: 1px solid var(--notte-2);
+    line-height: 1;
+    transform: none;
+  }
+  .ore span {
+    padding-top: 0.3rem;
+  }
+  .ore span:last-child {
+    height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .ore i {
+    display: inline;
+    font-style: normal;
+  }
+  .novita {
+    min-height: 2.75rem;
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .telefono {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 21.75rem;
+    margin: 0;
+    padding: 9px;
+    border-radius: 44px;
+    box-shadow:
+      0 0 0 1px var(--notte-3),
+      0 32px 56px -20px rgb(7 13 30 / 0.7);
+  }
+  .vetro {
+    border-radius: 35px;
+  }
+  .pagina {
+    padding: 1.25rem 1rem 1rem;
+  }
+  .ciao {
+    font-size: 1.375rem;
+  }
+  .elenco {
+    grid-template-columns: none;
+    gap: 0.125rem;
+    margin-top: 0.875rem !important;
+  }
+  .riga {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+  }
+  .quando {
+    min-width: 2.75rem;
+    text-align: right;
+  }
+  .cosa {
+    position: static;
+    flex: 1;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .adesso {
+    min-height: 9.25rem;
+    padding: 1.125rem 0.25rem 0.5rem;
+  }
+  .titolo {
+    font-size: 1.5rem;
+  }
+  .dettaglio {
+    margin-top: 0.375rem !important;
+    font-size: 1.0625rem;
+  }
+  .misura {
+    display: block;
+    margin-top: 0.25rem !important;
+    color: var(--grafite);
+  }
+  .tasto {
+    min-height: 4.25rem;
+  }
+  .problema {
+    min-height: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raggio {
+    display: none;
+  }
+  .radice *,
+  .radice *::before,
+  .radice *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .luce,
+  .riga[aria-pressed="true"],
+  .tasto,
+  .motivo {
+    border: 2px solid CanvasText;
+  }
+}
