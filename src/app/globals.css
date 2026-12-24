@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────────────────────
-   LIMITLESS · «A fuoco» (22/12/2026)
-   Regole complete in BRAND.md. In breve:
-   - cinque tinte: Bianco, Nebbia, Inchiostro, Grafite, Linea, più il Lime del logo
-   - il Lime è un punto o una riga sottile, solo su fondo scuro (e nel logo)
-   - due caratteri: Newsreader per i titoli, Instrument Sans per tutto il resto
-   - distanze dalla scala 4 · 8 · 16 · 24 · 32 · 48 · 72 · 112
-   - scorrendo non si muove niente
+   LIMITLESS · «Ora blu» (24/12/2026)
+   L'idea: una vetrina che si accende. Le tinte vengono dalla scena di apertura.
+   - Notte e Intonaco fanno il fondo, Lampada è la luce: sta dove si agisce
+   - il Lime resta solo nel punto del logo
+   - un carattere solo, Mona Sans: largo nei titoli (come le insegne), normale nei testi
    ─────────────────────────────────────────────────────────────── */
 
 :root {
   --bianco: #ffffff;
-  --nebbia: #f0f2ef;
-  --inchiostro: #111512;
-  --grafite: #4b514d;
-  --linea: #d5d9d5;
+  --nebbia: #e9ecf3; /* Intonaco */
+  --inchiostro: #0f1830; /* Notte */
+  --grafite: #4a5471;
+  --linea: #cdd3e0;
+  --lampada: #ffb547;
+  --lampada-viva: #ffc873;
+  --su-lampada: #1f1402;
   --lime: #e8ff3a;
 
   /* nomi storici, usati dalle pagine: puntano alle tinte nuove */
@@ -31,7 +32,7 @@
   --accent: var(--inchiostro);
   --accent-ink: var(--bianco);
   --accent-text: var(--inchiostro);
-  --scrim: rgb(17 21 18 / 0.6);
+  --scrim: rgb(15 24 48 / 0.6);
   --frame: var(--inchiostro);
   --rec: #b3261e;
   color-scheme: light;
@@ -40,15 +41,15 @@
 /* Fascia Inchiostro (contatti, piè di pagina): le stesse classi, a tinte invertite */
 .scuro {
   --bg: var(--inchiostro);
-  --bg-raised: #1b201c;
-  --fg: #f4f6f2;
-  --fg-muted: #a9b0aa;
-  --fg-faint: #a9b0aa;
-  --line: #2c322e;
-  --line-strong: #f4f6f2;
-  --accent: #f4f6f2;
-  --accent-ink: var(--inchiostro);
-  --accent-text: #f4f6f2;
+  --bg-raised: #1a2544;
+  --fg: #f3f5fb;
+  --fg-muted: #aab4d0;
+  --fg-faint: #aab4d0;
+  --line: #2c385c;
+  --line-strong: #f3f5fb;
+  --accent: var(--lampada);
+  --accent-ink: var(--su-lampada);
+  --accent-text: var(--lampada);
   background: var(--bg);
   color: var(--fg);
 }
@@ -69,28 +70,30 @@
   --color-frame: var(--frame);
   --color-rec: var(--rec);
   --color-lime: var(--lime);
+  --color-lampada: var(--lampada);
+  --color-su-lampada: var(--su-lampada);
   --color-bianco: var(--bianco);
   --color-grafite: var(--grafite);
   --color-nebbia: var(--nebbia);
   --color-inchiostro: var(--inchiostro);
 
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-instrument), system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-mona), system-ui, "Segoe UI", sans-serif;
+  --font-sans: var(--font-mona), system-ui, "Segoe UI", sans-serif;
   /* niente monospazio nel sistema: chi lo chiede riceve il carattere dei testi */
-  --font-mono: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-mona), system-ui, sans-serif;
 
   --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1);
 
   /* Scala tipografica (BRAND.md 3.3): telefono → computer */
   --text-display-xl: clamp(2.5rem, 1.62rem + 3.75vw, 4.25rem); /* 40 → 68 */
   --text-display-xl--line-height: 1.04;
-  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-xl--letter-spacing: -0.035em;
   --text-display: clamp(2.5rem, 1.62rem + 3.75vw, 4.25rem);
   --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--letter-spacing: -0.035em;
   --text-title: clamp(1.9375rem, 1.53rem + 1.74vw, 2.75rem); /* 31 → 44 */
   --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.015em;
+  --text-title--letter-spacing: -0.028em;
   --text-voce: clamp(1.4375rem, 1.34rem + 0.4vw, 1.625rem); /* 23 → 26 */
   --text-voce--line-height: 1.2;
   --text-lead: clamp(1.1875rem, 1.125rem + 0.27vw, 1.3125rem); /* 19 → 21 */
@@ -139,11 +142,12 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
+    font-stretch: 112%;
     text-wrap: balance;
   }
   h3 {
-    font-weight: 500;
+    font-stretch: 106%;
   }
   p,
   li,
@@ -262,7 +266,7 @@
     min-height: 3.5rem;
     padding: 0.75rem 1.5rem;
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 10px;
     font-weight: 600;
     font-size: 1.125rem;
     line-height: 1.2;
@@ -285,8 +289,8 @@
   }
   .scuro .btn-accent:hover,
   .scuro .btn-accent:active {
-    background: var(--bianco);
-    border-color: var(--bianco);
+    background: var(--lampada-viva);
+    border-color: var(--lampada-viva);
   }
   .btn-ghost,
   .btn-on-media {
@@ -329,7 +333,7 @@
     margin-top: 0.5rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--grafite);
-    border-radius: 2px;
+    border-radius: 10px;
     background: var(--bianco);
     color: var(--inchiostro);
     font-size: 1.125rem;

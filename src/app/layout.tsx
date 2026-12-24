@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
@@ -8,9 +8,8 @@ import { BarraTelefono } from "@/components/ui/BarraTelefono";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ALLOW_INDEXING, SITE_URL, organizationJsonLd } from "@/lib/seo";
 
-// Due caratteri (BRAND.md 3.3): Newsreader per i titoli, Instrument Sans per tutto il resto.
-const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-newsreader", display: "swap" });
-const instrument = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-instrument", display: "swap" });
+// Un carattere solo: Mona Sans, con la larghezza variabile (largo nei titoli, normale nei testi).
+const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0f1830",
   colorScheme: "light",
 };
 
@@ -31,7 +30,7 @@ const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" className={`${newsreader.variable} ${instrument.variable}`}>
+    <html lang="it" className={mona.variable}>
       <body>
         <a
           href="#contenuto"
